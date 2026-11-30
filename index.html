@@ -702,11 +702,11 @@
                 🌐 Firebase
             </button>
 
-            <!-- Active User Balance -->
-            <div id="userBalanceBox" class="wallet-box hidden" style="border-color:rgba(14,203,129,0.5);">
+            <!-- Active Account Balance -->
+            <div id="userBalanceBox" class="wallet-box hidden">
                 <div>
-                    <div class="wallet-label" id="balanceBoxLabel">Balans</div>
-                    <div class="wallet-amount green" id="activeBalanceHeader">$0.00</div>
+                    <div id="balanceBoxLabel" class="wallet-label">Balans</div>
+                    <div id="activeBalanceHeader" class="wallet-amount green">$0.00</div>
                 </div>
             </div>
 
@@ -781,8 +781,8 @@
                     <input type="text" id="signupUsername" class="input-dark" placeholder="Masalan: sardor_uz" autocomplete="username" required>
                 </div>
                 <div>
-                    <label style="font-size:11px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:5px;">Ism yoki ko'rinadigan nom (ixtiyoriy)</label>
-                    <input type="text" id="signupDisplayName" class="input-dark" placeholder="Masalan: Sardor">
+                    <label style="font-size:11px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:5px;">Aloqa yoki eslatma (ixtiyoriy)</label>
+                    <input type="text" id="signupDisplayName" class="input-dark" placeholder="Masalan: Sardor / @sardor">
                 </div>
                 <div>
                     <label style="font-size:11px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:5px;">Parol (kamida 6 belgi)</label>
@@ -1064,12 +1064,12 @@
     <div id="cloudModal" class="modal-backdrop hidden">
         <div class="modal-card">
             <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border-dark);">
-                <h3 style="font-size:15px;font-weight:800;color:#93c5fd;">🌐 Firebase Sinxronlash Sozlamasi</h3>
+                <h3 style="font-size:15px;font-weight:800;color:#93c5fd;">🌐 Cloud / Firebase Sinxronlash</h3>
                 <button onclick="closeCloudModal()" style="background:none;border:none;color:var(--text-muted);font-size:18px;cursor:pointer;">✕</button>
             </div>
 
             <p style="font-size:12px;color:#cbd5e1;margin-top:10px;line-height:1.5;">
-                Boshqa qurilmalardagi foydalanuvchilar ham umumiy chat va Admin e'lonlarini real vaqtda ko'rishlari uchun Firebase Realtime Database URL manzilini kiriting.
+                Bir qurilmadagi barcha tab/oynalar darhol avtomatik sinxronlanadi. Turli qurilmalar yoki brauzerlar o'rtasida ham Sign Up userlar, Admin xabarlari va umumiy chat ko'rinishi uchun Firebase Realtime Database URL manzilini kiriting.
             </p>
 
             <div style="margin-top:12px;">
@@ -1097,6 +1097,7 @@
         // 1. KONSTANTALAR VA HOLAT (STATE)
         // ==========================================
         const STORAGE_KEY = 'uzb_trade_pro_strict_multiuser_v1';
+        const SESSION_STORAGE_KEY = 'uzb_trade_pro_active_session_v1';
         const CHANNEL_NAME = 'uzb_trade_pro_strict_channel_v1';
 
         const ADMIN_USERNAME = 'boburAdmin';
@@ -1122,6 +1123,7 @@
         let totalVolume = 2840500;
         let selectedUserId = null;
         let bannerTimer = null;
+        let lastSeenAnnouncementStamp = 0;
 
         let persistentAdminAnnouncement = {
             text: "Xush kelibsiz! Savdo qilish va umumiy chatda yozish uchun hisobingizga kiring.",
@@ -1193,13 +1195,14 @@
                     const msg = event.data;
                     if (!msg || typeof msg !== 'object') return;
                     if (msg.type === 'ANNOUNCEMENT' && msg.payload) {
-                        applyAnnouncement(msg.payload, false, false);
-                        saveState();
+                        applyAnnouncement(msg.payload, false, false, true);
+                        saveState(false);
                     } else if (msg.type === 'CHAT' && msg.payload) {
                         appendChat(msg.payload, false, false);
-                        saveState();
+                        saveState(false);
                     } else if (msg.type === 'SYNC_USERS_MARKET') {
                         loadState(true);
+                        syncAuthScreen();
                         refreshAllViews();
                     }
                 };
@@ -1208,32 +1211,46 @@
             console.warn('BroadcastChannel xatosi:', err);
         }
 
+        window.addEventListener('storage', (event) => {
+            if (event.key === STORAGE_KEY) {
+                loadState(true);
+                syncAuthScreen();
+                refreshAllViews();
+            }
+        });
+
         // ==========================================
-        // 2. XAVFSIZLIK (PASSWORD HASHING) VA YORDAMCHILAR
+        // 2. YORDAMCHI FUNKSIYALAR VA HASH
         // ==========================================
-        async function hashPassword(password) {
-            const raw = `${password}::uzb_trade_pro_salt_v1`;
+        function nowTime() {
+            const d = new Date();
+            return d.toTimeString().slice(0, 8);
+        }
+
+        function formatUSD(num) {
+            if (typeof num !== 'number' || isNaN(num)) return '$0.00';
+            return '$' + num.toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        async function hashPassword(plainText) {
             try {
-                if (window.crypto && window.crypto.subtle && window.isSecureContext) {
+                if (window.crypto && window.crypto.subtle) {
                     const encoder = new TextEncoder();
-                    const digest = await window.crypto.subtle.digest('SHA-256', encoder.encode(raw));
-                    return Array.from(new Uint8Array(digest))
-                        .map(b => b.toString(16).padStart(2, '0'))
-                        .join('');
+                    const buf = await window.crypto.subtle.digest('SHA-256', encoder.encode(plainText));
+                    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
                 }
-            } catch (e) {
-                // Fallback below
+            } catch (err) {
+                // Fallback if crypto.subtle is unavailable
             }
-            let h1 = 0x811c9dc5;
-            let h2 = 0x01000193;
-            for (let i = 0; i < raw.length; i++) {
-                const code = raw.charCodeAt(i);
-                h1 ^= code;
-                h1 = Math.imul(h1, 0x01000193);
-                h2 ^= code;
-                h2 = Math.imul(h2, 0x85ebca6b);
+            let h = 2166136261;
+            for (let i = 0; i < plainText.length; i++) {
+                h ^= plainText.charCodeAt(i);
+                h = Math.imul(h, 16777619);
             }
-            return `fb_${(h1 >>> 0).toString(16)}_${(h2 >>> 0).toString(16)}`;
+            return (h >>> 0).toString(16);
         }
 
         function isCurrentUserAdmin() {
@@ -1242,35 +1259,23 @@
 
         function getCurrentUserRecord() {
             if (!activeSessionUsername || isCurrentUserAdmin()) return null;
-            return registeredUsers.find(u => u.username === activeSessionUsername) || null;
+            return registeredUsers.find(u => u.username.toLowerCase() === activeSessionUsername.toLowerCase()) || null;
         }
 
         function getActiveBalance() {
-            if (!activeSessionUsername) return 0;
             if (isCurrentUserAdmin()) return adminState.balance;
             const u = getCurrentUserRecord();
             return u ? u.balance : 0;
         }
 
-        function setActiveBalance(newBal) {
-            if (!activeSessionUsername) return;
+        function setActiveBalance(val) {
+            const safeVal = Math.max(0, Number(val) || 0);
             if (isCurrentUserAdmin()) {
-                adminState.balance = Math.max(0, newBal);
+                adminState.balance = safeVal;
             } else {
                 const u = getCurrentUserRecord();
-                if (u) u.balance = Math.max(0, newBal);
+                if (u) u.balance = safeVal;
             }
-        }
-
-        function nowTime() {
-            return new Date().toTimeString().slice(0, 5);
-        }
-
-        function formatUSD(num) {
-            return '$' + Number(num).toLocaleString('en-US', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            });
         }
 
         function formatAxisPrice(num) {
@@ -1287,8 +1292,66 @@
         // ==========================================
         // 3. SAQLASH VA YUKLASH (LOCALSTORAGE)
         // ==========================================
+        function readPersistedSession() {
+            try {
+                return sessionStorage.getItem(SESSION_STORAGE_KEY) || null;
+            } catch (err) {
+                return null;
+            }
+        }
+
+        function writePersistedSession(username) {
+            try {
+                if (username) {
+                    sessionStorage.setItem(SESSION_STORAGE_KEY, username);
+                } else {
+                    sessionStorage.removeItem(SESSION_STORAGE_KEY);
+                }
+            } catch (err) {
+                // Ignore sessionStorage restrictions
+            }
+        }
+
+        function mergeUsersList(incomingUsers) {
+            if (!Array.isArray(incomingUsers)) return;
+            const byUsername = new Map();
+
+            registeredUsers.forEach(u => {
+                if (u && u.username && u.username !== ADMIN_USERNAME) {
+                    byUsername.set(u.username.toLowerCase(), u);
+                }
+            });
+
+            incomingUsers.forEach(u => {
+                if (!u || !u.username || u.username === ADMIN_USERNAME) return;
+                const key = u.username.toLowerCase();
+                const prev = byUsername.get(key);
+                if (!prev) {
+                    byUsername.set(key, {
+                        ...u,
+                        balance: typeof u.balance === 'number' ? u.balance : USER_INITIAL_BALANCE,
+                        banned: Boolean(u.banned),
+                        positions: Array.isArray(u.positions) ? u.positions : [],
+                        history: Array.isArray(u.history) ? u.history : []
+                    });
+                } else {
+                    byUsername.set(key, {
+                        ...prev,
+                        ...u,
+                        balance: typeof u.balance === 'number' ? u.balance : prev.balance,
+                        banned: typeof u.banned === 'boolean' ? u.banned : prev.banned,
+                        positions: Array.isArray(u.positions) ? u.positions : prev.positions,
+                        history: Array.isArray(u.history) ? u.history : prev.history
+                    });
+                }
+            });
+
+            registeredUsers = Array.from(byUsername.values());
+        }
+
         function saveState(notifyTabs = false) {
             try {
+                writePersistedSession(activeSessionUsername);
                 const payload = {
                     activeSessionUsername,
                     adminState,
@@ -1324,7 +1387,12 @@
                 if (!raw) return false;
                 const data = JSON.parse(raw);
 
-                if (!preserveLocalSession && typeof data.activeSessionUsername === 'string') {
+                const localSession = readPersistedSession();
+                if (preserveLocalSession && activeSessionUsername) {
+                    // Keep current tab's activeSessionUsername
+                } else if (localSession) {
+                    activeSessionUsername = localSession;
+                } else if (!preserveLocalSession && typeof data.activeSessionUsername === 'string') {
                     activeSessionUsername = data.activeSessionUsername || null;
                 }
 
@@ -1338,7 +1406,7 @@
                 }
 
                 if (Array.isArray(data.registeredUsers)) {
-                    registeredUsers = data.registeredUsers.filter(u => u && u.username && u.username !== ADMIN_USERNAME);
+                    mergeUsersList(data.registeredUsers);
                 }
 
                 if (typeof data.commissionRate === 'number') commissionRate = data.commissionRate;
@@ -1349,8 +1417,17 @@
                 if (data.activeKey && assets[data.activeKey]) activeKey = data.activeKey;
 
                 if (data.persistentAdminAnnouncement && data.persistentAdminAnnouncement.text) {
+                    const prevStamp = persistentAdminAnnouncement ? (persistentAdminAnnouncement.updatedAt || 0) : 0;
+                    const nextStamp = data.persistentAdminAnnouncement.updatedAt || 0;
                     persistentAdminAnnouncement = data.persistentAdminAnnouncement;
+                    if (nextStamp > prevStamp && nextStamp > lastSeenAnnouncementStamp) {
+                        lastSeenAnnouncementStamp = nextStamp;
+                        showTopBanner(persistentAdminAnnouncement.text, persistentAdminAnnouncement.time, true);
+                    }
+                } else if (data.persistentAdminAnnouncement === null) {
+                    persistentAdminAnnouncement = null;
                 }
+
                 if (data.cloudConfig) {
                     cloudConfig = {
                         dbUrl: data.cloudConfig.dbUrl || '',
@@ -1358,7 +1435,15 @@
                     };
                 }
                 if (Array.isArray(data.chatHistory)) {
-                    chatHistory = data.chatHistory;
+                    const map = new Map();
+                    chatHistory.forEach(m => { if (m && m.id) map.set(m.id, m); });
+                    data.chatHistory.forEach(m => {
+                        if (m) {
+                            const id = m.id || `${m.time || ''}_${m.sender || ''}_${m.text || ''}`;
+                            map.set(id, { ...m, id });
+                        }
+                    });
+                    chatHistory = Array.from(map.values()).slice(-60);
                 }
                 if (data.prices) {
                     Object.keys(assets).forEach(k => {
@@ -1512,6 +1597,19 @@
             document.getElementById('signupPasswordConfirm').value = '';
 
             saveState(true);
+            if (cloudConfig.dbUrl) {
+                pushCloudData('users', {
+                    id: newUser.id,
+                    username: newUser.username,
+                    displayName: newUser.displayName,
+                    passwordHash: newUser.passwordHash,
+                    balance: newUser.balance,
+                    banned: newUser.banned,
+                    color: newUser.color,
+                    createdAt: newUser.createdAt,
+                    updatedAt: Date.now()
+                });
+            }
             syncAuthScreen();
             refreshAllViews();
             showToast(`✅ Ro'yxatdan o'tdingiz! Hisobingizga ${formatUSD(USER_INITIAL_BALANCE)} berildi.`, "success");
@@ -1519,7 +1617,8 @@
 
         function logoutAccount() {
             activeSessionUsername = null;
-            saveState();
+            writePersistedSession(null);
+            saveState(true);
             syncAuthScreen();
             showToast("Hisobdan chiqdingiz.", "info");
         }
@@ -1540,15 +1639,15 @@
             const chatSenderBadge = document.getElementById('chatSenderBadge');
 
             if (!activeSessionUsername) {
-                authSection.classList.remove('hidden');
-                workspace.classList.add('hidden');
-                accountBadge.classList.add('hidden');
-                balBox.classList.add('hidden');
-                treasuryBox.classList.add('hidden');
-                logoutBtn.classList.add('hidden');
-                adminPanel.classList.add('hidden');
-                adminUsersCard.classList.add('hidden');
-                clearAnnBtn.classList.add('hidden');
+                if (authSection) authSection.classList.remove('hidden');
+                if (workspace) workspace.classList.add('hidden');
+                if (accountBadge) accountBadge.classList.add('hidden');
+                if (balBox) balBox.classList.add('hidden');
+                if (treasuryBox) treasuryBox.classList.add('hidden');
+                if (logoutBtn) logoutBtn.classList.add('hidden');
+                if (adminPanel) adminPanel.classList.add('hidden');
+                if (adminUsersCard) adminUsersCard.classList.add('hidden');
+                if (clearAnnBtn) clearAnnBtn.classList.add('hidden');
                 return;
             }
 
@@ -1561,38 +1660,47 @@
                 return;
             }
 
-            authSection.classList.add('hidden');
-            workspace.classList.remove('hidden');
-            accountBadge.classList.remove('hidden');
-            balBox.classList.remove('hidden');
-            logoutBtn.classList.remove('hidden');
+            if (authSection) authSection.classList.add('hidden');
+            if (workspace) workspace.classList.remove('hidden');
+            if (accountBadge) accountBadge.classList.remove('hidden');
+            if (balBox) balBox.classList.remove('hidden');
+            if (logoutBtn) logoutBtn.classList.remove('hidden');
 
             const isAdmin = isCurrentUserAdmin();
-            userLabel.textContent = activeSessionUsername;
-            document.getElementById('tradePanelAccountLabel').textContent = activeSessionUsername;
+            if (userLabel) userLabel.textContent = activeSessionUsername;
+            const tradePanelAccountLabel = document.getElementById('tradePanelAccountLabel');
+            if (tradePanelAccountLabel) tradePanelAccountLabel.textContent = activeSessionUsername;
 
             if (isAdmin) {
-                accountBadge.className = 'active-account-badge is-admin';
-                roleBadge.className = 'role-tag admin';
-                roleBadge.textContent = '👑 ADMIN';
-                balBoxLabel.textContent = 'Admin Balansi';
-                treasuryBox.classList.remove('hidden');
-                adminPanel.classList.remove('hidden');
-                adminUsersCard.classList.remove('hidden');
-                clearAnnBtn.classList.remove('hidden');
-                chatSenderBadge.className = 'role-tag admin';
-                chatSenderBadge.textContent = '👑 ADMIN';
+                if (accountBadge) accountBadge.className = 'active-account-badge is-admin';
+                if (roleBadge) {
+                    roleBadge.className = 'role-tag admin';
+                    roleBadge.textContent = '👑 ADMIN';
+                }
+                if (balBoxLabel) balBoxLabel.textContent = 'Admin Balansi';
+                if (treasuryBox) treasuryBox.classList.remove('hidden');
+                if (adminPanel) adminPanel.classList.remove('hidden');
+                if (adminUsersCard) adminUsersCard.classList.remove('hidden');
+                if (clearAnnBtn) clearAnnBtn.classList.remove('hidden');
+                if (chatSenderBadge) {
+                    chatSenderBadge.className = 'role-tag admin';
+                    chatSenderBadge.textContent = '👑 ADMIN';
+                }
             } else {
-                accountBadge.className = 'active-account-badge is-user';
-                roleBadge.className = 'role-tag user';
-                roleBadge.textContent = '👤 USER';
-                balBoxLabel.textContent = `${curUser.displayName} Balansi`;
-                treasuryBox.classList.add('hidden');
-                adminPanel.classList.add('hidden');
-                adminUsersCard.classList.add('hidden');
-                clearAnnBtn.classList.add('hidden');
-                chatSenderBadge.className = 'role-tag user';
-                chatSenderBadge.textContent = '👤 USER';
+                if (accountBadge) accountBadge.className = 'active-account-badge is-user';
+                if (roleBadge) {
+                    roleBadge.className = 'role-tag user';
+                    roleBadge.textContent = '👤 USER';
+                }
+                if (balBoxLabel) balBoxLabel.textContent = `${curUser.displayName} Balansi`;
+                if (treasuryBox) treasuryBox.classList.add('hidden');
+                if (adminPanel) adminPanel.classList.add('hidden');
+                if (adminUsersCard) adminUsersCard.classList.add('hidden');
+                if (clearAnnBtn) clearAnnBtn.classList.add('hidden');
+                if (chatSenderBadge) {
+                    chatSenderBadge.className = 'role-tag user';
+                    chatSenderBadge.textContent = '👤 USER';
+                }
             }
 
             setTimeout(drawChart, 30);
@@ -1853,24 +1961,42 @@
             const label = document.getElementById('liveStatusLabel');
             const badge = document.getElementById('marketBadge');
 
-            if (isFrozen) {
-                overlay.classList.remove('hidden');
-                if (btn) btn.innerHTML = `<span>▶️ YURGIZISH</span><small>Bozorni ochish</small>`;
-                dot.style.background = 'var(--cyan)';
-                label.textContent = 'MUZLATILGAN';
-                label.style.color = 'var(--cyan)';
-                badge.textContent = '❄️ PAUSE';
-                badge.style.color = 'var(--cyan)';
-                setNews("❄️ Bozor Admin tomonidan muzlatildi.");
-            } else {
-                overlay.classList.add('hidden');
-                if (btn) btn.innerHTML = `<span>❄️ MUZLATISH</span><small>Bozorni to'xtatish</small>`;
-                dot.style.background = 'var(--up-green)';
-                label.textContent = 'BOZOR YURMOQDA';
-                label.style.color = 'var(--up-green)';
-                badge.textContent = '🟢 LIVE';
-                badge.style.color = 'var(--up-green)';
-                setNews("🟢 Bozor jonli yurmoqda.");
+            if (overlay) overlay.classList.toggle('hidden', !isFrozen);
+            if (btn) {
+                btn.innerHTML = isFrozen
+                    ? '<span>🔥 ERITISH</span><small>Bozorni davom ettirish</small>'
+                    : '<span>❄️ MUZLATISH</span><small>Bozorni to\'xtatish</small>';
+            }
+            if (dot) dot.style.background = isFrozen ? 'var(--cyan)' : 'var(--up-green)';
+            if (label) {
+                label.textContent = isFrozen ? 'BOZOR MUZLATILGAN' : 'BOZOR YURMOQDA';
+                label.style.color = isFrozen ? 'var(--cyan)' : 'var(--up-green)';
+            }
+            if (badge) {
+                badge.textContent = isFrozen ? '❄️ FROZEN' : '🟢 LIVE';
+                badge.style.background = isFrozen ? 'rgba(34,211,238,0.16)' : 'var(--up-green-bg)';
+                badge.style.color = isFrozen ? 'var(--cyan)' : 'var(--up-green)';
+            }
+        }
+
+        function applyAnnouncement(ann, shouldBroadcast = false, shouldPushCloud = false, forceBanner = false) {
+            const stamp = ann.updatedAt || Date.now();
+            persistentAdminAnnouncement = {
+                text: ann.text,
+                time: ann.time || nowTime(),
+                updatedAt: stamp
+            };
+            renderPinnedAdminStrip();
+            if (forceBanner || stamp > lastSeenAnnouncementStamp) {
+                lastSeenAnnouncementStamp = stamp;
+                showTopBanner(persistentAdminAnnouncement.text, persistentAdminAnnouncement.time, true);
+            }
+
+            if (shouldBroadcast && broadcastChannel) {
+                broadcastChannel.postMessage({ type: 'ANNOUNCEMENT', payload: persistentAdminAnnouncement });
+            }
+            if (shouldPushCloud && cloudConfig.dbUrl) {
+                pushCloudData('announcements', { ...persistentAdminAnnouncement, _id: `${stamp}_${Math.random().toString(36).slice(2, 7)}` });
             }
         }
 
@@ -1919,19 +2045,6 @@
                 time: ann.time
             }, true, true);
             saveState(true);
-        }
-
-        function applyAnnouncement(ann, shouldBroadcast = false, shouldPushCloud = false) {
-            persistentAdminAnnouncement = ann;
-            renderPinnedAdminStrip();
-            showTopBanner(ann.text, ann.time, true);
-
-            if (shouldBroadcast && broadcastChannel) {
-                broadcastChannel.postMessage({ type: 'ANNOUNCEMENT', payload: ann });
-            }
-            if (shouldPushCloud && cloudConfig.dbUrl) {
-                pushCloudData('announcements', { ...ann, _id: `${ann.updatedAt}_${Math.random().toString(36).slice(2, 7)}` });
-            }
         }
 
         function renderPinnedAdminStrip() {
@@ -2401,14 +2514,31 @@
         async function pullCloudData() {
             if (!cloudConfig.dbUrl) return;
             try {
+                const usersRes = await fetch(`${cloudConfig.dbUrl}/${encodeURIComponent(cloudConfig.room)}/users.json`);
+                if (usersRes.ok) {
+                    const usersObj = await usersRes.json();
+                    if (usersObj && typeof usersObj === 'object') {
+                        const cloudUsers = Object.values(usersObj).filter(u => u && u.username && u.username !== ADMIN_USERNAME);
+                        if (cloudUsers.length > 0) {
+                            mergeUsersList(cloudUsers);
+                            renderRegisteredUsers();
+                        }
+                    }
+                }
+
                 const annRes = await fetch(`${cloudConfig.dbUrl}/${encodeURIComponent(cloudConfig.room)}/announcements.json`);
                 if (annRes.ok) {
                     const annObj = await annRes.json();
                     if (annObj && typeof annObj === 'object') {
-                        const list = Object.values(annObj);
-                        const latest = list[list.length - 1];
-                        if (latest && latest.text && (!persistentAdminAnnouncement || latest.updatedAt > (persistentAdminAnnouncement.updatedAt || 0))) {
-                            applyAnnouncement(latest, false, false);
+                        const list = Object.values(annObj).filter(item => item && item.text);
+                        if (list.length > 0) {
+                            list.sort((a, b) => (a.updatedAt || 0) - (b.updatedAt || 0));
+                            const latest = list[list.length - 1];
+                            const currentStamp = persistentAdminAnnouncement ? (persistentAdminAnnouncement.updatedAt || 0) : 0;
+                            if (latest && latest.text && (latest.updatedAt || 0) > currentStamp) {
+                                applyAnnouncement(latest, false, false, true);
+                                saveState(false);
+                            }
                         }
                     }
                 }
@@ -2420,13 +2550,16 @@
                         const messages = Object.values(chatObj);
                         let addedAny = false;
                         messages.forEach(m => {
-                            if (m && m.text && m.id && !seenCloudMessageIds.has(m.id) && !chatHistory.some(existing => existing.id === m.id)) {
-                                seenCloudMessageIds.add(m.id);
-                                appendChat(m, false, false);
-                                addedAny = true;
+                            if (m && m.text) {
+                                const msgId = m.id || `${m.time || ''}_${m.sender || ''}_${m.text || ''}`;
+                                if (!seenCloudMessageIds.has(msgId) && !chatHistory.some(existing => existing.id === msgId)) {
+                                    seenCloudMessageIds.add(msgId);
+                                    appendChat({ ...m, id: msgId }, false, false);
+                                    addedAny = true;
+                                }
                             }
                         });
-                        if (addedAny) saveState();
+                        if (addedAny) saveState(false);
                     }
                 }
             } catch (err) {
@@ -2478,29 +2611,40 @@
 
         function updateHeaderAndMarketUI() {
             const a = assets[activeKey];
-            document.getElementById('assetIconBig').textContent = a.icon;
-            document.getElementById('assetTitleBig').textContent = a.name;
-            document.getElementById('assetSubBig').textContent = a.sub;
+            const assetIconBig = document.getElementById('assetIconBig');
+            const assetTitleBig = document.getElementById('assetTitleBig');
+            const assetSubBig = document.getElementById('assetSubBig');
+            if (assetIconBig) assetIconBig.textContent = a.icon;
+            if (assetTitleBig) assetTitleBig.textContent = a.name;
+            if (assetSubBig) assetSubBig.textContent = a.sub;
 
             const priceEl = document.getElementById('currentPriceText');
-            const oldP = parseFloat(priceEl.dataset.p || a.price);
-            priceEl.textContent = formatUSD(a.price);
-            priceEl.dataset.p = a.price;
-            priceEl.style.color = a.price >= oldP ? 'var(--up-green)' : 'var(--down-red)';
+            if (priceEl) {
+                const oldP = parseFloat(priceEl.dataset.p || a.price);
+                priceEl.textContent = formatUSD(a.price);
+                priceEl.dataset.p = a.price;
+                priceEl.style.color = a.price >= oldP ? 'var(--up-green)' : 'var(--down-red)';
+            }
 
             const pct = ((a.price - a.open24h) / a.open24h * 100).toFixed(2);
             const chEl = document.getElementById('priceChangeText');
-            chEl.textContent = `${pct >= 0 ? '+' : ''}${pct}%`;
-            chEl.style.color = pct >= 0 ? 'var(--up-green)' : 'var(--down-red)';
+            if (chEl) {
+                chEl.textContent = `${pct >= 0 ? '+' : ''}${pct}%`;
+                chEl.style.color = pct >= 0 ? 'var(--up-green)' : 'var(--down-red)';
+            }
 
-            document.getElementById('marketVolumeText').textContent = '$' + Math.round(totalVolume).toLocaleString();
+            const volEl = document.getElementById('marketVolumeText');
+            if (volEl) volEl.textContent = '$' + Math.round(totalVolume).toLocaleString();
 
             if (activeSessionUsername) {
                 const activeBal = getActiveBalance();
-                document.getElementById('activeBalanceHeader').textContent = formatUSD(activeBal);
-                document.getElementById('personalTerminalBal').textContent = formatUSD(activeBal);
+                const balHeaderEl = document.getElementById('activeBalanceHeader');
+                const termBalEl = document.getElementById('personalTerminalBal');
+                if (balHeaderEl) balHeaderEl.textContent = formatUSD(activeBal);
+                if (termBalEl) termBalEl.textContent = formatUSD(activeBal);
                 if (isCurrentUserAdmin()) {
-                    document.getElementById('adminTreasuryHeader').textContent = formatUSD(adminState.treasury);
+                    const treasuryEl = document.getElementById('adminTreasuryHeader');
+                    if (treasuryEl) treasuryEl.textContent = formatUSD(adminState.treasury);
                 }
             }
 
@@ -2681,6 +2825,7 @@
             document.getElementById('volSliderVal').textContent = names[volatilityLevel] || 'O\'rtacha';
 
             if (persistentAdminAnnouncement && persistentAdminAnnouncement.text) {
+                lastSeenAnnouncementStamp = persistentAdminAnnouncement.updatedAt || Date.now();
                 renderPinnedAdminStrip();
                 showTopBanner(persistentAdminAnnouncement.text, persistentAdminAnnouncement.time, false);
             }
@@ -2688,10 +2833,15 @@
             syncAuthScreen();
             refreshAllViews();
 
-            if (cloudConfig.dbUrl) {
-                pullCloudData();
-                setInterval(pullCloudData, 5000);
-            }
+            pullCloudData();
+            setInterval(() => {
+                loadState(true);
+                syncAuthScreen();
+                refreshAllViews();
+                if (cloudConfig.dbUrl) {
+                    pullCloudData();
+                }
+            }, 2500);
 
             setInterval(stepMarket, 800);
         });
