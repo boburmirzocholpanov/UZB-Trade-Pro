@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UZB-Trade Pro — Owner & Jonli Treyding Terminali</title>
+    <title>UZB-Trade Pro — Multi-User Treyding Terminali</title>
     <style>
         :root {
             --bg-main: #0b0e11;
@@ -44,6 +44,8 @@
             overflow-x: hidden;
         }
 
+        .hidden { display: none !important; }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: var(--bg-main); }
@@ -67,18 +69,18 @@
         .flash-minus { animation: flashRedAnim 1.1s ease-out; }
         .flash-gold { animation: flashGoldAnim 1.1s ease-out; }
 
-        /* Top Owner Announcement Banner */
+        /* Top Admin Announcement Banner */
         @keyframes dropBanner {
             0% { transform: translate(-50%, -130%); opacity: 0; }
             12% { transform: translate(-50%, 0); opacity: 1; }
             100% { transform: translate(-50%, 0); opacity: 1; }
         }
-        .owner-top-banner {
+        .admin-top-banner {
             position: fixed;
             top: 14px;
             left: 50%;
             transform: translateX(-50%);
-            z-index: 1000;
+            z-index: 1200;
             width: 94%;
             max-width: 680px;
             background: linear-gradient(135deg, #2b2105 0%, #161a1e 50%, #2b2105 100%);
@@ -90,11 +92,10 @@
             align-items: center;
             gap: 14px;
         }
-        .owner-top-banner.hidden { display: none; }
-        .owner-top-banner.animate { animation: dropBanner 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .admin-top-banner.animate { animation: dropBanner 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
         /* Persistent Top Notice Strip */
-        .pinned-owner-strip {
+        .pinned-admin-strip {
             background: linear-gradient(90deg, rgba(252,213,53,0.16), rgba(245,158,11,0.08), rgba(252,213,53,0.16));
             border-bottom: 1px solid rgba(252,213,53,0.45);
             padding: 8px 18px;
@@ -104,7 +105,6 @@
             justify-content: space-between;
             gap: 10px;
         }
-        .pinned-owner-strip.hidden { display: none; }
 
         /* Header */
         header {
@@ -118,7 +118,7 @@
             gap: 12px;
             position: sticky;
             top: 0;
-            z-index: 50;
+            z-index: 60;
         }
 
         .brand {
@@ -147,15 +147,27 @@
             align-items: center;
             gap: 8px;
         }
-        .owner-pill {
-            background: var(--gold-bg);
+
+        .active-account-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 12px;
+            background: var(--bg-main);
+            border: 1px solid var(--border-dark);
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .active-account-badge.is-admin {
+            border-color: rgba(252, 213, 53, 0.65);
+            background: rgba(252, 213, 53, 0.1);
             color: var(--gold);
-            border: 1px solid rgba(252, 213, 53, 0.45);
-            font-size: 10px;
-            font-weight: 800;
-            padding: 2px 8px;
-            border-radius: 999px;
-            letter-spacing: 0.5px;
+        }
+        .active-account-badge.is-user {
+            border-color: rgba(59, 130, 246, 0.55);
+            background: rgba(59, 130, 246, 0.12);
+            color: #93c5fd;
         }
 
         .asset-tabs {
@@ -244,6 +256,50 @@
             50% { opacity: 0.4; transform: scale(1.25); }
         }
 
+        /* Auth Screen */
+        .auth-shell {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: radial-gradient(circle at top, rgba(252, 213, 53, 0.08), transparent 55%), var(--bg-main);
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-dark);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+        .auth-mode-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: var(--bg-main);
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid var(--border-dark);
+            margin: 16px 0;
+        }
+        .auth-tab {
+            padding: 9px;
+            border-radius: 9px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .auth-tab.active {
+            background: var(--gold);
+            color: #0b0e11;
+        }
+
         /* Main Layout Grid */
         .workspace {
             display: grid;
@@ -318,7 +374,6 @@
             text-align: center;
             padding: 16px;
         }
-        .freeze-overlay.hidden { display: none; }
 
         /* Buttons & Inputs */
         .btn {
@@ -395,18 +450,18 @@
         .ctrl-cyan { background: rgba(34,211,238,0.15); border-color: rgba(34,211,238,0.45); color: #67e8f9; }
         .ctrl-cyan:hover { background: rgba(34,211,238,0.25); }
 
-        .input-dark, textarea.input-dark {
+        .input-dark, select.input-dark {
             background: var(--bg-input);
             border: 1px solid var(--border-dark);
             color: #fff;
             border-radius: 10px;
-            padding: 8px 12px;
+            padding: 9px 12px;
             font-size: 13px;
             outline: none;
             width: 100%;
             font-family: inherit;
         }
-        .input-dark:focus, textarea.input-dark:focus { border-color: var(--gold); }
+        .input-dark:focus, select.input-dark:focus { border-color: var(--gold); }
 
         /* Sliders */
         .sliders-row {
@@ -437,7 +492,7 @@
 
         /* Chat & Feeds */
         .chat-box {
-            height: 225px;
+            height: 245px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -449,11 +504,11 @@
             background: var(--bg-main);
             border: 1px solid rgba(43, 49, 57, 0.7);
             border-radius: 10px;
-            padding: 7px 10px;
+            padding: 8px 10px;
             font-size: 12px;
             animation: fadeSlide 0.22s ease-out;
         }
-        .chat-msg.owner {
+        .chat-msg.admin {
             background: rgba(252, 213, 53, 0.11);
             border-color: rgba(252, 213, 53, 0.55);
         }
@@ -471,8 +526,8 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .trades-feed {
-            height: 145px;
+        .history-feed {
+            max-height: 155px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -485,32 +540,31 @@
             justify-content: space-between;
             align-items: center;
             background: var(--bg-main);
-            padding: 5px 9px;
+            padding: 6px 9px;
             border-radius: 8px;
+            border: 1px solid rgba(43, 49, 57, 0.55);
             animation: fadeSlide 0.2s ease-out;
         }
 
-        /* Traders List */
-        .traders-list {
+        /* Users List (Admin View) */
+        .users-list {
             max-height: 270px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 5px;
             margin-top: 8px;
         }
-        .trader-item {
+        .user-item {
             display: grid;
             grid-template-columns: 1.4fr 1fr 0.9fr;
             align-items: center;
-            padding: 7px 8px;
+            padding: 7px 9px;
             border-radius: 9px;
             background: var(--bg-main);
-            border: 1px solid transparent;
-            transition: 0.15s;
+            border: 1px solid rgba(43, 49, 57, 0.6);
         }
-        .trader-item:hover { border-color: var(--border-dark); background: var(--bg-hover); }
-        .trader-item.banned { opacity: 0.45; }
+        .user-item.banned { opacity: 0.45; }
 
         .avatar {
             width: 28px;
@@ -525,36 +579,21 @@
             flex-shrink: 0;
         }
 
-        /* Publishing & Sync Footer Guide */
-        .publish-box {
-            max-width: 1640px;
-            width: 100%;
-            margin: 0 auto 18px;
-            padding: 0 14px;
-        }
-        .publish-card {
-            background: var(--bg-card);
-            border: 1px solid rgba(59, 130, 246, 0.35);
-            border-radius: 16px;
-            padding: 14px 16px;
-            display: grid;
-            grid-template-columns: 1.3fr 1fr;
-            gap: 14px;
-            align-items: center;
-        }
-        @media (max-width: 900px) {
-            .publish-card { grid-template-columns: 1fr; }
-        }
-        .step-pill {
-            display: inline-block;
-            font-size: 10px;
+        .role-tag {
+            font-size: 9px;
             font-weight: 800;
-            color: #93c5fd;
-            background: rgba(59, 130, 246, 0.15);
-            border: 1px solid rgba(59, 130, 246, 0.35);
-            padding: 2px 8px;
+            padding: 2px 6px;
             border-radius: 999px;
-            margin-bottom: 4px;
+        }
+        .role-tag.admin {
+            background: var(--gold-bg);
+            color: var(--gold);
+            border: 1px solid rgba(252, 213, 53, 0.45);
+        }
+        .role-tag.user {
+            background: rgba(59, 130, 246, 0.15);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.4);
         }
 
         /* Modal */
@@ -563,13 +602,12 @@
             inset: 0;
             background: rgba(0, 0, 0, 0.78);
             backdrop-filter: blur(3px);
-            z-index: 900;
+            z-index: 1100;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 16px;
         }
-        .modal-backdrop.hidden { display: none; }
         .modal-card {
             background: var(--bg-card);
             border: 1px solid var(--gold);
@@ -584,7 +622,7 @@
             position: fixed;
             bottom: 16px;
             right: 16px;
-            z-index: 1100;
+            z-index: 1300;
             display: flex;
             flex-direction: column;
             gap: 8px;
@@ -608,34 +646,33 @@
 </head>
 <body id="appBody">
 
-    <!-- TOP DROPDOWN OWNER ANNOUNCEMENT BANNER -->
-    <div id="ownerTopBanner" class="owner-top-banner hidden">
+    <!-- TOP DROPDOWN ADMIN ANNOUNCEMENT BANNER -->
+    <div id="adminTopBanner" class="admin-top-banner hidden">
         <div style="width:42px;height:42px;border-radius:12px;background:var(--gold);color:#0b0e11;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;flex-shrink:0;">
             📢
         </div>
         <div style="flex:1;min-width:0;">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span style="font-size:11px;font-weight:900;color:var(--gold);letter-spacing:0.6px;">👑 OWNER XABARI</span>
-                <span style="font-size:9px;font-weight:800;background:rgba(14,203,129,0.16);color:var(--up-green);padding:1px 6px;border-radius:999px;">SAQLANGAN (RELOADDA HAM TURADI)</span>
-                <span id="ownerBannerTime" style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono);">Hozir</span>
+                <span style="font-size:11px;font-weight:900;color:var(--gold);letter-spacing:0.6px;">👑 ADMIN XABARI</span>
+                <span id="adminBannerTime" style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono);">Hozir</span>
             </div>
-            <div id="ownerBannerText" style="font-size:14px;font-weight:700;color:#fff;margin-top:2px;word-break:break-word;">
+            <div id="adminBannerText" style="font-size:14px;font-weight:700;color:#fff;margin-top:2px;word-break:break-word;">
                 Barchaga omadli savdo!
             </div>
         </div>
-        <button onclick="hideOwnerBanner()" style="background:none;border:none;color:var(--text-muted);font-size:18px;cursor:pointer;padding:4px;" title="Yashirish">✕</button>
+        <button onclick="hideAdminBanner()" style="background:none;border:none;color:var(--text-muted);font-size:18px;cursor:pointer;padding:4px;" title="Yashirish">✕</button>
     </div>
 
-    <!-- PERSISTENT PINNED OWNER NOTICE BAR (ALWAYS VISIBLE ACROSS RELOADS WHEN SET) -->
-    <div id="pinnedOwnerStrip" class="pinned-owner-strip hidden">
+    <!-- PERSISTENT PINNED ADMIN NOTICE BAR -->
+    <div id="pinnedAdminStrip" class="pinned-admin-strip hidden">
         <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
-            <span style="background:var(--gold);color:#0b0e11;font-size:10px;font-weight:900;padding:2px 8px;border-radius:6px;white-space:nowrap;">👑 DOIMIY OWNER XABARI</span>
-            <span id="pinnedOwnerText" style="font-size:12px;font-weight:700;color:#fef08a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
-            <span id="pinnedOwnerMeta" style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono);white-space:nowrap;"></span>
+            <span style="background:var(--gold);color:#0b0e11;font-size:10px;font-weight:900;padding:2px 8px;border-radius:6px;white-space:nowrap;">👑 ADMIN E'LONI</span>
+            <span id="pinnedAdminText" style="font-size:12px;font-weight:700;color:#fef08a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+            <span id="pinnedAdminMeta" style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono);white-space:nowrap;"></span>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
             <button class="btn" style="background:var(--gold-bg);color:var(--gold);border-color:rgba(252,213,53,0.4);padding:3px 9px;font-size:11px;" onclick="reopenTopBanner()">Yuqorida ko'rsatish</button>
-            <button class="btn" style="background:var(--bg-hover);color:var(--text-muted);padding:3px 9px;font-size:11px;" onclick="clearPinnedOwnerMessage()">Tozalash</button>
+            <button id="clearAnnouncementBtn" class="btn hidden" style="background:var(--bg-hover);color:var(--text-muted);padding:3px 9px;font-size:11px;" onclick="clearPinnedAdminMessage()">Tozalash</button>
         </div>
     </div>
 
@@ -646,36 +683,46 @@
             <div>
                 <div class="brand-title">
                     <span>UZB-TRADE <span style="color:var(--gold);">PRO</span></span>
-                    <span class="owner-pill">OWNER REJIMI</span>
                 </div>
-                <div style="font-size:11px;color:var(--text-muted);">Markazlashgan Birja Terminali</div>
+                <div style="font-size:11px;color:var(--text-muted);">Ko'p Foydalanuvchili Birja Terminali</div>
             </div>
         </div>
 
         <div class="asset-tabs" id="assetTabs"></div>
 
         <div class="header-wallets">
-            <!-- Sync & Cloud Config Button -->
+            <!-- Active User / Role Indicator -->
+            <div id="activeAccountIndicator" class="active-account-badge hidden">
+                <span id="activeRoleBadge" class="role-tag user">👤 USER</span>
+                <span id="activeUsernameLabel" style="font-family:var(--font-mono);">—</span>
+            </div>
+
+            <!-- Cloud / Firebase Button -->
             <button class="btn" style="background:rgba(59,130,246,0.16);color:#93c5fd;border-color:rgba(59,130,246,0.4);" onclick="openCloudModal()">
-                🌐 Online / Firebase
+                🌐 Firebase
             </button>
 
-            <!-- Owner Personal Balance ($100,000,000,000) -->
-            <div class="wallet-box" style="border-color:rgba(14,203,129,0.5);">
+            <!-- Active User Balance -->
+            <div id="userBalanceBox" class="wallet-box hidden" style="border-color:rgba(14,203,129,0.5);">
                 <div>
-                    <div class="wallet-label">👑 Owner Shaxsiy Balansi</div>
-                    <div class="wallet-amount green" id="ownerBalanceHeader">$100,000,000,000.00</div>
+                    <div class="wallet-label" id="balanceBoxLabel">Balans</div>
+                    <div class="wallet-amount green" id="activeBalanceHeader">$0.00</div>
                 </div>
             </div>
 
-            <!-- Commission Treasury -->
-            <div class="wallet-box">
+            <!-- Admin Commission Treasury -->
+            <div id="adminTreasuryBox" class="wallet-box hidden">
                 <div>
                     <div class="wallet-label">💰 Xazina (Komissiya)</div>
-                    <div class="wallet-amount" id="ownerTreasuryHeader">$25,400.00</div>
+                    <div class="wallet-amount" id="adminTreasuryHeader">$0.00</div>
                 </div>
                 <button class="btn btn-gold" onclick="withdrawTreasury()">Yechish</button>
             </div>
+
+            <!-- Logout Button -->
+            <button id="logoutBtn" class="btn hidden" style="background:var(--down-red-bg);color:var(--down-red);border-color:rgba(246,70,93,0.4);" onclick="logoutAccount()">
+                Chiqish
+            </button>
         </div>
     </header>
 
@@ -686,20 +733,78 @@
             <span id="liveStatusLabel" style="font-weight:800;color:var(--up-green);font-size:11px;white-space:nowrap;">BOZOR YURMOQDA</span>
             <span style="color:var(--border-dark);">|</span>
             <div id="newsTickerText" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e2e8f0;">
-                Treyding jonli ishlamoqda! 18 ta faol treyder savdo qilmoqda...
+                Jonli bozor harakati faol. Savdo qilish va chatga yozish uchun hisobingizga kiring.
             </div>
         </div>
         <div style="display:flex;align-items:center;gap:12px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted);white-space:nowrap;">
             <span id="syncModeBadge" style="color:#93c5fd;">🔄 Lokal + Tab Sync</span>
-            <span>24s Hajm: <strong id="marketVolumeText" style="color:#fff;">$2,840,500</strong></span>
+            <span>Hajm: <strong id="marketVolumeText" style="color:#fff;">$2,840,500</strong></span>
             <span>Komissiya: <strong id="feeHeaderText" style="color:var(--gold);">1.5%</strong></span>
         </div>
     </div>
 
-    <!-- MAIN WORKSPACE -->
-    <main class="workspace">
+    <!-- AUTHENTICATION SCREEN (LOGIN & SIGN UP) -->
+    <section id="authSection" class="auth-shell">
+        <div class="auth-card">
+            <div style="display:flex;align-items:center;gap:10px;">
+                <div class="brand-logo">👑</div>
+                <div>
+                    <h1 style="font-size:18px;font-weight:900;">UZB-Trade Pro Kirish</h1>
+                    <p style="font-size:12px;color:var(--text-muted);">Yangi foydalanuvchilar avval Sign Up qiladi, keyin Login qiladi</p>
+                </div>
+            </div>
 
-        <!-- LEFT COLUMN: CHART + OWNER CONTROLS + PERSONAL TRADE -->
+            <div class="auth-mode-tabs">
+                <button id="tabLoginBtn" class="auth-tab active" onclick="switchAuthMode('login')">🔑 LOGIN (Kirish)</button>
+                <button id="tabSignupBtn" class="auth-tab" onclick="switchAuthMode('signup')">📝 SIGN UP (Ro'yxatdan o'tish)</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm" onsubmit="handleLoginSubmit(event)" style="display:flex;flex-direction:column;gap:12px;">
+                <div>
+                    <label style="font-size:11px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:5px;">Foydalanuvchi nomi (Username)</label>
+                    <input type="text" id="loginUsername" class="input-dark" placeholder="Username kiriting" autocomplete="username" required>
+                </div>
+                <div>
+                    <label style="font-size:11px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:5px;">Parol (Password)</label>
+                    <input type="password" id="loginPassword" class="input-dark" placeholder="Parolni kiriting" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="btn btn-gold" style="padding:11px;font-size:13px;margin-top:4px;">
+                    Hisobga Kirish
+                </button>
+            </form>
+
+            <!-- SIGN UP FORM (REGULAR USERS ONLY) -->
+            <form id="signupForm" class="hidden" onsubmit="handleSignupSubmit(event)" style="display:flex;flex-direction:column;gap:12px;">
+                <div>
+                    <label style="font-size:11px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:5px;">Yangi Username (kamida 3 belgi)</label>
+                    <input type="text" id="signupUsername" class="input-dark" placeholder="Masalan: sardor_uz" autocomplete="username" required>
+                </div>
+                <div>
+                    <label style="font-size:11px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:5px;">Ism yoki ko'rinadigan nom (ixtiyoriy)</label>
+                    <input type="text" id="signupDisplayName" class="input-dark" placeholder="Masalan: Sardor">
+                </div>
+                <div>
+                    <label style="font-size:11px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:5px;">Parol (kamida 6 belgi)</label>
+                    <input type="password" id="signupPassword" class="input-dark" placeholder="Kuchli parol yarating" autocomplete="new-password" required>
+                </div>
+                <div>
+                    <label style="font-size:11px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:5px;">Parolni tasdiqlang</label>
+                    <input type="password" id="signupPasswordConfirm" class="input-dark" placeholder="Parolni qayta kiriting" autocomplete="new-password" required>
+                </div>
+                <button type="submit" class="btn" style="background:var(--up-green);color:#0b0e11;padding:11px;font-size:13px;font-weight:900;margin-top:4px;">
+                    Ro'yxatdan O'tish ($10,000 Boshlang'ich Balans)
+                </button>
+            </form>
+
+            <div id="authErrorMsg" style="margin-top:12px;font-size:12px;color:var(--down-red);font-weight:700;min-height:18px;"></div>
+        </div>
+    </section>
+
+    <!-- MAIN TRADING WORKSPACE (VISIBLE AFTER LOGIN) -->
+    <main id="mainWorkspace" class="workspace hidden">
+
+        <!-- LEFT COLUMN: CHART + ADMIN CONTROLS + PERSONAL TRADE -->
         <div class="col-stack">
 
             <!-- LIVE CANDLESTICK CHART CARD -->
@@ -744,25 +849,23 @@
                     <canvas id="tradingCanvas"></canvas>
                     <div id="freezeOverlay" class="freeze-overlay hidden">
                         <div style="font-size:34px;margin-bottom:6px;">❄️</div>
-                        <div style="font-size:16px;font-weight:800;color:#fff;">BOZOR OWNER TOMONIDAN MUZLATILDI</div>
-                        <div style="font-size:12px;color:#bae6fd;margin-top:4px;">Davom ettirish uchun "MUZLATISH / YURGIZISH" tugmasini bosing</div>
+                        <div style="font-size:16px;font-weight:800;color:#fff;">BOZOR ADMIN TOMONIDAN MUZLATILDI</div>
+                        <div style="font-size:12px;color:#bae6fd;margin-top:4px;">Bozor ochilguncha kuting</div>
                     </div>
                 </div>
             </div>
 
-            <!-- OWNER GOD-MODE CONTROL PANEL -->
-            <div class="card card-gold">
+            <!-- STRICT ADMIN CONTROL PANEL (ONLY FOR boburAdmin) -->
+            <div id="adminControlPanel" class="card card-gold hidden">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                    <h3 style="font-size:14px;font-weight:800;color:var(--gold);">👑 OWNER BOSHQARUV PANELI</h3>
-                    <span style="font-size:11px;color:var(--text-muted);">To'liq nazorat sizda</span>
+                    <h3 style="font-size:14px;font-weight:800;color:var(--gold);">👑 ADMIN BOSHQARUV PANELI (boburAdmin)</h3>
+                    <span style="font-size:11px;color:var(--text-muted);">To'liq nazorat</span>
                 </div>
 
-                <!-- BIG +$100,000,000,000 BUTTON -->
-                <button class="btn btn-mega-gold" onclick="addHundredBillionToOwner()">
+                <button class="btn btn-mega-gold" onclick="addHundredBillionToAdmin()">
                     💎 O'ZIMGA +$100,000,000,000 QO'SHISH (+100 Mlrd $)
                 </button>
 
-                <!-- 6 MANIPULATION & MASS ACTION BUTTONS -->
                 <div class="control-grid">
                     <button class="ctrl-btn ctrl-green" onclick="manipulateMarket('pump')">
                         <span>🚀 PUMP (+15%)</span>
@@ -776,12 +879,12 @@
 
                     <button class="ctrl-btn ctrl-green" onclick="massAction('plus')">
                         <span>🟢 XAMMAGA PLUS (+)</span>
-                        <small>Barchaga +$1,000</small>
+                        <small>Userlarga +$1,000</small>
                     </button>
 
                     <button class="ctrl-btn ctrl-red" onclick="massAction('minus')">
                         <span>🔴 XAMMAGA MINUS (-)</span>
-                        <small>Barchadan -20%</small>
+                        <small>Userlardan -20%</small>
                     </button>
 
                     <button class="ctrl-btn ctrl-purple" onclick="manipulateMarket('whale')">
@@ -795,17 +898,17 @@
                     </button>
                 </div>
 
-                <!-- TOP OWNER ANNOUNCEMENT INPUT (PERSISTENT ACROSS RELOADS) -->
+                <!-- TOP ADMIN ANNOUNCEMENT INPUT -->
                 <div style="background:var(--bg-main);border:1px solid rgba(252,213,53,0.35);border-radius:12px;padding:10px;margin-bottom:10px;">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
                         <label style="font-size:11px;font-weight:700;color:var(--gold);">
-                            📢 Tepadan Owner Xabari Yuborish (Sahifa yangilanganda ham saqlanib turadi):
+                            📢 Tepadan Admin Xabari Yuborish (Barcha userlarda ko'rinadi):
                         </label>
-                        <span style="font-size:10px;color:var(--up-green);">✓ Auto-Save</span>
+                        <span style="font-size:10px;color:var(--up-green);">✓ Global + Reload</span>
                     </div>
                     <div style="display:flex;gap:8px;">
-                        <input type="text" id="ownerAnnouncementInput" class="input-dark" placeholder="Masalan: Hozir hammaga bonus beraman, tayyor turing!" onkeypress="if(event.key==='Enter') sendTopOwnerAnnouncement()">
-                        <button class="btn btn-gold" style="white-space:nowrap;padding:0 16px;" onclick="sendTopOwnerAnnouncement()">Yuborish</button>
+                        <input type="text" id="adminAnnouncementInput" class="input-dark" placeholder="Barcha userlarga ko'rinadigan e'lon yozing..." onkeypress="if(event.key==='Enter') sendTopAdminAnnouncement()">
+                        <button class="btn btn-gold" style="white-space:nowrap;padding:0 16px;" onclick="sendTopAdminAnnouncement()">Yuborish</button>
                     </div>
                 </div>
 
@@ -828,17 +931,17 @@
                 </div>
             </div>
 
-            <!-- OWNER PERSONAL TRADING TERMINAL -->
+            <!-- PERSONAL TRADING TERMINAL (FOR ACTIVE ACCOUNT) -->
             <div class="card">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                    <h3 style="font-size:13px;font-weight:800;">💼 SHAXSIY TREYDING (Owner Hamyonidan)</h3>
-                    <span style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono);" id="ownerTerminalBal">$100,000,000,000.00</span>
+                    <h3 style="font-size:13px;font-weight:800;">💼 SHAXSIY TREYDING (<span id="tradePanelAccountLabel">—</span>)</h3>
+                    <span style="font-size:11px;color:var(--up-green);font-family:var(--font-mono);" id="personalTerminalBal">$0.00</span>
                 </div>
 
                 <div class="trade-row">
                     <div>
                         <label style="font-size:10px;color:var(--text-muted);display:block;margin-bottom:4px;">Summa ($)</label>
-                        <input type="number" id="tradeAmountInput" class="input-dark" value="1000000" min="10">
+                        <input type="number" id="tradeAmountInput" class="input-dark" value="1000" min="10">
                     </div>
                     <div>
                         <label style="font-size:10px;color:var(--text-muted);display:block;margin-bottom:4px;">Yelka (Leverage)</label>
@@ -846,180 +949,142 @@
                             <option value="1">1x</option>
                             <option value="5">5x</option>
                             <option value="10" selected>10x</option>
+                            <option value="25">25x</option>
                             <option value="50">50x</option>
-                            <option value="100">100x</option>
                         </select>
                     </div>
-                    <button class="btn" style="background:var(--up-green);color:#0b0e11;height:36px;font-weight:900;" onclick="openOwnerPosition('LONG')">
+                    <button class="btn" style="background:var(--up-green);color:#0b0e11;height:36px;font-weight:900;" onclick="openPersonalPosition('LONG')">
                         📈 SOTIB OLISH (LONG)
                     </button>
-                    <button class="btn" style="background:var(--down-red);color:#fff;height:36px;font-weight:900;" onclick="openOwnerPosition('SHORT')">
+                    <button class="btn" style="background:var(--down-red);color:#fff;height:36px;font-weight:900;" onclick="openPersonalPosition('SHORT')">
                         📉 SOTISH (SHORT)
                     </button>
                 </div>
 
-                <div id="ownerPositionsWrap" style="margin-top:10px;display:none;">
+                <div id="personalPositionsWrap" style="margin-top:12px;">
                     <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">Ochiq Pozitsiyalaringiz:</div>
-                    <div id="ownerPositionsList" style="display:flex;flex-direction:column;gap:6px;"></div>
+                    <div id="personalPositionsList" style="display:flex;flex-direction:column;gap:6px;">
+                        <div style="font-size:11px;color:var(--text-muted);">Hozircha ochiq pozitsiya yo'q</div>
+                    </div>
+                </div>
+
+                <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border-dark);">
+                    <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">Shaxsiy Savdo Tarixi:</div>
+                    <div id="personalTradeHistory" class="history-feed">
+                        <div style="font-size:11px;color:var(--text-muted);">Hali savdo amalga oshirilmagan</div>
+                    </div>
                 </div>
             </div>
 
         </div>
 
-        <!-- RIGHT COLUMN: LIVE CHAT + LIVE TRADES + 18 PEOPLE -->
+        <!-- RIGHT COLUMN: SHARED CHAT + REGISTERED USERS (ADMIN) -->
         <div class="col-stack">
 
-            <!-- LIVE COMMUNITY CHAT -->
+            <!-- SHARED MULTI-USER CHAT -->
             <div class="card" style="border-color:rgba(59,130,246,0.4);">
                 <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--border-dark);">
                     <div style="display:flex;align-items:center;gap:8px;">
                         <span class="live-dot"></span>
-                        <h3 style="font-size:14px;font-weight:800;">💬 JONLI TREYDERLAR CHATI</h3>
+                        <h3 style="font-size:14px;font-weight:800;">💬 UMUMIY CHAT</h3>
                     </div>
-                    <span style="font-size:11px;color:var(--up-green);background:var(--bg-main);padding:2px 8px;border-radius:6px;border:1px solid var(--border-dark);">18 online</span>
+                    <span id="registeredUsersCountBadge" style="font-size:11px;color:#93c5fd;background:var(--bg-main);padding:2px 8px;border-radius:6px;border:1px solid var(--border-dark);">0 user</span>
                 </div>
 
-                <div id="liveChatBox" class="chat-box"></div>
+                <div id="sharedChatBox" class="chat-box"></div>
 
                 <div style="display:flex;gap:8px;padding-top:8px;border-top:1px solid var(--border-dark);align-items:center;">
-                    <span style="background:var(--gold-bg);color:var(--gold);border:1px solid rgba(252,213,53,0.45);font-size:10px;font-weight:800;padding:6px 8px;border-radius:8px;white-space:nowrap;">
-                        👑 OWNER
-                    </span>
-                    <input type="text" id="ownerChatInput" class="input-dark" placeholder="Odamlarga chatda yozing..." onkeypress="if(event.key==='Enter') sendOwnerChat()">
-                    <button class="btn btn-gold" onclick="sendOwnerChat()">Yuborish</button>
+                    <span id="chatSenderBadge" class="role-tag user" style="white-space:nowrap;padding:6px 8px;">👤 USER</span>
+                    <input type="text" id="sharedChatInput" class="input-dark" placeholder="Umumiy chatga yozing..." onkeypress="if(event.key==='Enter') sendSharedChat()">
+                    <button class="btn btn-gold" onclick="sendSharedChat()">Yuborish</button>
                 </div>
             </div>
 
-            <!-- LIVE TRADES FEED -->
-            <div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                    <h3 style="font-size:13px;font-weight:800;">⚡ JONLI SAVDOLAR LENTASI</h3>
-                    <span style="font-size:11px;color:var(--up-green);font-family:var(--font-mono);">Real-vaqt</span>
-                </div>
-                <div id="liveTradesFeed" class="trades-feed"></div>
-            </div>
-
-            <!-- 18 TRADERS MANAGEMENT LIST -->
-            <div class="card" style="flex:1;">
+            <!-- REGISTERED USERS MANAGEMENT (ADMIN ONLY) -->
+            <div id="adminUsersCard" class="card hidden" style="flex:1;">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
                     <div>
-                        <h3 style="font-size:14px;font-weight:800;">👥 PLATFORMADAGI ODAMLAR (18)</h3>
-                        <div style="font-size:11px;color:var(--text-muted);">Bonus bering, pulini yeching yoki bloklang</div>
+                        <h3 style="font-size:14px;font-weight:800;">👥 RO'YXATDAN O'TGAN USERLAR</h3>
+                        <div style="font-size:11px;color:var(--text-muted);">Faqat real Sign Up qilgan userlar</div>
                     </div>
-                    <input type="text" id="traderSearchInput" class="input-dark" style="width:130px;padding:5px 9px;font-size:12px;" placeholder="Qidirish..." onkeyup="renderTraders()">
+                    <input type="text" id="userSearchInput" class="input-dark" style="width:130px;padding:5px 9px;font-size:12px;" placeholder="Qidirish..." onkeyup="renderRegisteredUsers()">
                 </div>
 
                 <div style="display:grid;grid-template-columns:1.4fr 1fr 0.9fr;font-size:10px;color:var(--text-muted);font-weight:700;padding:0 8px 6px;border-bottom:1px solid var(--border-dark);">
-                    <div>TREYDER</div>
-                    <div style="text-align:right;">BALANS / P&L</div>
-                    <div style="text-align:right;">BOSHQARUV</div>
+                    <div>USER</div>
+                    <div style="text-align:right;">BALANS</div>
+                    <div style="text-align:right;">AMALLAR</div>
                 </div>
 
-                <div id="tradersList" class="traders-list"></div>
+                <div id="registeredUsersList" class="users-list"></div>
             </div>
 
         </div>
 
     </main>
 
-    <!-- PUBLISHING & GLOBAL SHARING EXPLANATION -->
-    <section class="publish-box">
-        <div class="publish-card">
-            <div>
-                <span class="step-pill">🌐 INTERNET VA GOOGLE'GA CHIQARISH TARTIBI</span>
-                <h4 style="font-size:14px;font-weight:800;margin-bottom:6px;">Boshqa odamlar ham ko'rishi uchun nima qilish kerak?</h4>
-                <p style="font-size:12px;color:#cbd5e1;line-height:1.5;">
-                    Hozirgi sahifa brauzer ichida ishlaydi: sahifani yangilasangiz (`Reload`) <strong>Owner xabari, chat, balans va sozlamalar saqlanib qoladi</strong>, boshqa ochiq tablar bilan esa <strong>BroadcastChannel</strong> orqali sinxronlanadi. Ammo <strong>boshqa odamlar boshqa qurilmadan</strong> ko'rishi va <strong>Google'da chiqishi</strong> uchun:
-                </p>
-                <ul style="font-size:12px;color:#94a3b8;margin-top:6px;padding-left:18px;line-height:1.55;">
-                    <li><strong>1-qadam (Saytni chiqarish):</strong> Ushbu <code>index.html</code> faylni <em>GitHub Pages</em>, <em>Vercel</em> yoki <em>Netlify</em>ga yuklang — shunda haqiqiy HTTPS havola (URL) paydo bo'ladi.</li>
-                    <li><strong>2-qadam (Barcha foydalanuvchilarga umumiy xabar/chat):</strong> Yuqoridagi <strong>🌐 Online / Firebase</strong> tugmasi orqali Firebase Realtime DB / Firestore sozlamasini ulang (yoki o'z backend API manzilini kiriting), shunda har bir tashrif buyuruvchi sizning Owner xabaringizni real vaqtda ko'radi.</li>
-                    <li><strong>3-qadam (Google qidiruv):</strong> Sayt onlayn hostingga chiqqach, <em>Google Search Console</em> orqali saytni ro'yxatdan o'tkazing va <code>sitemap.xml</code> yuboring.</li>
-                </ul>
-            </div>
-            <div style="background:var(--bg-main);border:1px solid var(--border-dark);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;">
-                <div style="font-size:11px;font-weight:800;color:var(--gold);">⚡ TEZKOR HOLAT VA AMALLAR</div>
-                <div id="publishStatusSummary" style="font-size:12px;color:#e2e8f0;line-height:1.45;">
-                    • Lokal xotira (<code>localStorage</code>): <strong>Faol</strong><br>
-                    • Brauzer tablararo sinxronlash: <strong>Faol</strong><br>
-                    • Tashqi bulut/Firebase: <strong>Sozlanmagan (ixtiyoriy)</strong>
-                </div>
-                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
-                    <button class="btn btn-gold" style="flex:1;" onclick="openCloudModal()">🌐 Firebase / URL Sozlash</button>
-                    <button class="btn" style="background:var(--bg-hover);color:#fff;" onclick="resetAllLocalState()">↺ Standart holat</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- TRADER CONTROL MODAL -->
-    <div id="traderModal" class="modal-backdrop hidden">
+    <!-- USER MANAGEMENT MODAL (ADMIN ONLY) -->
+    <div id="userModal" class="modal-backdrop hidden">
         <div class="modal-card">
             <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border-dark);">
                 <div style="display:flex;align-items:center;gap:10px;">
-                    <div id="modalAvatar" class="avatar" style="width:36px;height:36px;font-size:15px;background:#3b82f6;">S</div>
+                    <div id="modalAvatar" class="avatar" style="width:36px;height:36px;font-size:15px;background:#3b82f6;">U</div>
                     <div>
-                        <div id="modalName" style="font-weight:800;font-size:15px;">Sardor</div>
-                        <div id="modalStatus" style="font-size:11px;color:var(--up-green);">Faol treyder</div>
+                        <div id="modalUsername" style="font-weight:800;font-size:15px;">user</div>
+                        <div id="modalStatus" style="font-size:11px;color:var(--up-green);">Faol user</div>
                     </div>
                 </div>
-                <button onclick="closeModal()" style="background:none;border:none;color:var(--text-muted);font-size:18px;cursor:pointer;">✕</button>
+                <button onclick="closeUserModal()" style="background:none;border:none;color:var(--text-muted);font-size:18px;cursor:pointer;">✕</button>
             </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--bg-main);padding:10px;border-radius:10px;margin:12px 0;font-family:var(--font-mono);">
-                <div>
-                    <div style="font-size:10px;color:var(--text-muted);">Balans:</div>
-                    <strong id="modalBalance" style="font-size:14px;">$0</strong>
-                </div>
-                <div>
-                    <div style="font-size:10px;color:var(--text-muted);">Umumiy Foyda:</div>
-                    <strong id="modalPnl" style="font-size:14px;color:var(--up-green);">+$0</strong>
-                </div>
+            <div style="background:var(--bg-main);padding:10px;border-radius:10px;margin:12px 0;font-family:var(--font-mono);">
+                <div style="font-size:10px;color:var(--text-muted);">Joriy Balans:</div>
+                <strong id="modalBalance" style="font-size:16px;color:var(--up-green);">$0.00</strong>
             </div>
 
-            <div style="font-size:11px;font-weight:700;margin-bottom:6px;">Owner Bonus Berish:</div>
+            <div style="font-size:11px;font-weight:700;margin-bottom:6px;">Bonus Berish:</div>
             <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px;">
-                <button class="btn" style="background:var(--up-green-bg);color:var(--up-green);border-color:rgba(14,203,129,0.4);" onclick="giftSelectedTrader(1000)">+$1,000</button>
-                <button class="btn" style="background:var(--up-green-bg);color:var(--up-green);border-color:rgba(14,203,129,0.4);" onclick="giftSelectedTrader(5000)">+$5,000</button>
-                <button class="btn" style="background:var(--up-green-bg);color:var(--up-green);border-color:rgba(14,203,129,0.4);" onclick="giftSelectedTrader(25000)">+$25,000</button>
+                <button class="btn" style="background:var(--up-green-bg);color:var(--up-green);border-color:rgba(14,203,129,0.4);" onclick="giftSelectedUser(1000)">+$1,000</button>
+                <button class="btn" style="background:var(--up-green-bg);color:var(--up-green);border-color:rgba(14,203,129,0.4);" onclick="giftSelectedUser(5000)">+$5,000</button>
+                <button class="btn" style="background:var(--up-green-bg);color:var(--up-green);border-color:rgba(14,203,129,0.4);" onclick="giftSelectedUser(25000)">+$25,000</button>
             </div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <button id="modalBanBtn" class="btn" style="background:var(--down-red-bg);color:var(--down-red);border-color:rgba(246,70,93,0.4);" onclick="toggleBanSelectedTrader()">
+                <button id="modalBanBtn" class="btn" style="background:var(--down-red-bg);color:var(--down-red);border-color:rgba(246,70,93,0.4);" onclick="toggleBanSelectedUser()">
                     🚫 Bloklash (Ban)
                 </button>
-                <button class="btn" style="background:var(--gold-bg);color:var(--gold);border-color:rgba(252,213,53,0.4);" onclick="zeroSelectedTrader()">
+                <button class="btn" style="background:var(--gold-bg);color:var(--gold);border-color:rgba(252,213,53,0.4);" onclick="zeroSelectedUser()">
                     💸 Nolga tushirish
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- CLOUD / FIREBASE CONFIG MODAL -->
+    <!-- FIREBASE / CLOUD SYNC MODAL -->
     <div id="cloudModal" class="modal-backdrop hidden">
         <div class="modal-card">
             <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border-dark);">
-                <h3 style="font-size:15px;font-weight:800;color:#93c5fd;">🌐 Online Sinxronlash va Firebase Sozlamasi</h3>
+                <h3 style="font-size:15px;font-weight:800;color:#93c5fd;">🌐 Firebase Sinxronlash Sozlamasi</h3>
                 <button onclick="closeCloudModal()" style="background:none;border:none;color:var(--text-muted);font-size:18px;cursor:pointer;">✕</button>
             </div>
 
             <p style="font-size:12px;color:#cbd5e1;margin-top:10px;line-height:1.5;">
-                Agar sahifani saytga joylashtirib, <strong>boshqa odamlar</strong> ham sizning Owner xabarlaringiz va chatingizni ko'rishini istasangiz, Firebase Realtime Database URL manzilini kiriting (masalan: <code>https://sizning-loyiha-default-rtdb.firebaseio.com</code>).
+                Boshqa qurilmalardagi foydalanuvchilar ham umumiy chat va Admin e'lonlarini real vaqtda ko'rishlari uchun Firebase Realtime Database URL manzilini kiriting.
             </p>
 
             <div style="margin-top:12px;">
-                <label style="font-size:11px;font-weight:700;color:var(--gold);display:block;margin-bottom:4px;">Firebase Realtime DB URL (ixtiyoriy):</label>
-                <input type="text" id="firebaseDbUrlInput" class="input-dark" placeholder="https://my-project-default-rtdb.firebaseio.com">
+                <label style="font-size:11px;font-weight:700;color:var(--gold);display:block;margin-bottom:4px;">Firebase Realtime DB URL:</label>
+                <input type="text" id="firebaseDbUrlInput" class="input-dark" placeholder="https://your-project-default-rtdb.firebaseio.com">
             </div>
 
             <div style="margin-top:10px;">
                 <label style="font-size:11px;font-weight:700;color:#93c5fd;display:block;margin-bottom:4px;">Xona / Kanal nomi:</label>
-                <input type="text" id="syncRoomInput" class="input-dark" value="uzb-trade-pro-main">
+                <input type="text" id="syncRoomInput" class="input-dark" value="uzb-trade-pro-shared">
             </div>
 
             <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
                 <button class="btn" style="background:var(--bg-hover);color:#fff;" onclick="clearCloudConfig()">Tozalash</button>
-                <button class="btn btn-gold" onclick="saveCloudConfig()">Saqlash va Ulash</button>
+                <button class="btn btn-gold" onclick="saveCloudConfig()">Saqlash</button>
             </div>
         </div>
     </div>
@@ -1029,32 +1094,44 @@
 
     <script>
         // ==========================================
-        // 1. ASOSIY HOLAT (STATE) VA MA'LUMOTLAR
+        // 1. KONSTANTALAR VA HOLAT (STATE)
         // ==========================================
-        const STORAGE_KEY = 'uzb_trade_pro_state_v2';
-        const CHANNEL_NAME = 'uzb_trade_pro_live_channel';
+        const STORAGE_KEY = 'uzb_trade_pro_strict_multiuser_v1';
+        const CHANNEL_NAME = 'uzb_trade_pro_strict_channel_v1';
 
-        let ownerBalance = 100000000000.00;
-        let ownerTreasury = 25400.00;
+        const ADMIN_USERNAME = 'boburAdmin';
+        const ADMIN_PASSWORD = 'admin12345';
+        const ADMIN_INITIAL_BALANCE = 100000000000.00;
+        const USER_INITIAL_BALANCE = 10000.00;
+
+        let activeSessionUsername = null; // null when logged out; 'boburAdmin' or registered user's username
+        let adminState = {
+            balance: ADMIN_INITIAL_BALANCE,
+            treasury: 0,
+            positions: [],
+            history: []
+        };
+
+        // Faqat real Sign Up qilgan userlar saqlanadi (hech qanday fake/pre-seeded user yo'q)
+        let registeredUsers = [];
+
         let commissionRate = 0.015;
         let volatilityLevel = 3;
         let isFrozen = false;
         let chartMode = 'candle';
         let totalVolume = 2840500;
-        let selectedTraderId = null;
+        let selectedUserId = null;
         let bannerTimer = null;
 
-        // Sahifa qayta yuklanganda ham saqlanib turadigan Owner xabari
-        let persistentOwnerAnnouncement = {
-            text: "Xush kelibsiz! Barcha savdolar jonli yurmoqda — Owner boshqaruvi faol!",
-            time: new Date().toTimeString().slice(0, 5),
+        let persistentAdminAnnouncement = {
+            text: "Xush kelibsiz! Savdo qilish va umumiy chatda yozish uchun hisobingizga kiring.",
+            time: nowTime(),
             updatedAt: Date.now()
         };
 
-        // Ixtiyoriy tashqi bulut (Firebase Realtime DB REST) sozlamasi
         let cloudConfig = {
             dbUrl: '',
-            room: 'uzb-trade-pro-main'
+            room: 'uzb-trade-pro-shared'
         };
 
         const assets = {
@@ -1103,88 +1180,11 @@
         let activeKey = 'UZB';
         let liveCandle = null;
         let tickCount = 0;
-
-        const traderSeeds = [
-            { name: "Sardor", tag: "VIP Kit", bal: 48500 },
-            { name: "Malika", tag: "Pro", bal: 21400 },
-            { name: "Jasur", tag: "Skalper", bal: 9600 },
-            { name: "Dilnoza", tag: "Investor", bal: 31200 },
-            { name: "Bobur", tag: "Yangi", bal: 2400 },
-            { name: "Aziza", tag: "Pro", bal: 16800 },
-            { name: "Bekzod", tag: "Kit", bal: 94000 },
-            { name: "Madina", tag: "Treyder", bal: 7500 },
-            { name: "Shoxrux", tag: "Tavakkal", bal: 5200 },
-            { name: "Nigora", tag: "Investor", bal: 22900 },
-            { name: "Otabek", tag: "Skalper", bal: 13400 },
-            { name: "Sevara", tag: "Pro", bal: 18900 },
-            { name: "Doston", tag: "VIP", bal: 39000 },
-            { name: "Kamola", tag: "Yangi", bal: 3100 },
-            { name: "Ulug'bek", tag: "Analitik", bal: 27400 },
-            { name: "Zilola", tag: "Treyder", bal: 8800 },
-            { name: "Temur", tag: "Kit", bal: 76500 },
-            { name: "Feruza", tag: "Skalper", bal: 6900 }
-        ];
-
-        const colors = ['#059669', '#2563eb', '#7c3aed', '#d97706', '#dc2626', '#0891b2', '#4f46e5', '#0d9488'];
-
-        let traders = traderSeeds.map((t, i) => ({
-            id: i + 1,
-            name: t.name,
-            tag: t.tag,
-            balance: t.bal,
-            pnl: 0,
-            banned: false,
-            color: colors[i % colors.length],
-            lastAction: 'Savdoga tayyor'
-        }));
-
-        let ownerPositions = [];
         let chatHistory = [];
+        let seenCloudMessageIds = new Set();
 
-        const chatDictionary = {
-            general: [
-                "UZB / USD grafigi juda zo'r yurmoqda, kim foydada? 📈",
-                "Men hozirgina LONG ochdim, narx ko'tarilishini kutyapman!",
-                "Owner aka platformani zo'r boshqaryapti lekin 🔥",
-                "Bugun kim qancha ishladi bollar?",
-                "BTC ham sekin-asta o'syapti, kuzatib turinglar.",
-                "Komissiyadan Owner xazinasiga yaxshigina pul tushyapti-da 💰",
-                "10x yelka bilan kirdim, yurak duk-duk 😅",
-                "Oltin (GOLD) eng tinch va ishonchli aktiv ekan."
-            ],
-            pump: [
-                "VOOOY! RAKETA UCHDI-KU!! 🚀🚀🚀",
-                "Narx osmonga chiqib ketdi! Ulgurganlar mazza qildi!",
-                "Rahmat Owner aka, zo'r PUMP bo'ldi! 💸🔥",
-                "Short ochganlar kuyib ketdi-ku bugun 😱"
-            ],
-            dump: [
-                "VOYDOD! BOZOR QULADI!! 📉😱",
-                "Kim buncha katta hajmda sotib yubordi?!",
-                "Tezroq yopinglar pozitsiyalarni, qizilga kirib ketdik!",
-                "Owner aka nima qildingiz, narx tushib ketdi-ku 😭"
-            ],
-            plus: [
-                "URA!! HAMMAGA PLUS TUSHDI! Rahmat Owner! 🎉💸",
-                "Balansimga +$1,000 qo'shildi, eng zo'r Owner! 🙌🔥",
-                "Barchaga tabriklar, yana savdoni davom ettiramiz!",
-                "Mana buni syurpriz desa bo'ladi! 💯"
-            ],
-            minus: [
-                "Iye! Balansimdan pul yechilib ketdi-ku! 😱",
-                "Owner aka xammaga MINUS qilib yubordingiz-ku 😭",
-                "20% yechilib ketdi, mayli yana ishlab olamiz bollar!",
-                "Voy, endi foydaga kirgan edim-a 😞"
-            ],
-            ownerReply: [
-                "Owner xabarini hamma o'qidimi? 👀",
-                "Tushunarli Owner aka, tayyormiz! 🫡",
-                "Rahmat e'tibor uchun, savdoni davom ettiramiz! 🔥",
-                "Hamma chatga qarasin, Owner yozdi!"
-            ]
-        };
+        const avatarColors = ['#059669', '#2563eb', '#7c3aed', '#d97706', '#dc2626', '#0891b2', '#4f46e5', '#0d9488'];
 
-        // Brauzer ichidagi boshqa tab/oynalar bilan jonli sinxronlash kanali
         let broadcastChannel = null;
         try {
             if ('BroadcastChannel' in window) {
@@ -1194,34 +1194,114 @@
                     if (!msg || typeof msg !== 'object') return;
                     if (msg.type === 'ANNOUNCEMENT' && msg.payload) {
                         applyAnnouncement(msg.payload, false, false);
+                        saveState();
                     } else if (msg.type === 'CHAT' && msg.payload) {
                         appendChat(msg.payload, false, false);
+                        saveState();
+                    } else if (msg.type === 'SYNC_USERS_MARKET') {
+                        loadState(true);
+                        refreshAllViews();
                     }
                 };
             }
         } catch (err) {
-            console.warn('BroadcastChannel mavjud emas:', err);
+            console.warn('BroadcastChannel xatosi:', err);
         }
 
         // ==========================================
-        // 2. XOTIRADA SAQLASH VA YUKLASH (RELOADDA SAQLANADI)
+        // 2. XAVFSIZLIK (PASSWORD HASHING) VA YORDAMCHILAR
         // ==========================================
-        function saveState() {
+        async function hashPassword(password) {
+            const raw = `${password}::uzb_trade_pro_salt_v1`;
+            try {
+                if (window.crypto && window.crypto.subtle && window.isSecureContext) {
+                    const encoder = new TextEncoder();
+                    const digest = await window.crypto.subtle.digest('SHA-256', encoder.encode(raw));
+                    return Array.from(new Uint8Array(digest))
+                        .map(b => b.toString(16).padStart(2, '0'))
+                        .join('');
+                }
+            } catch (e) {
+                // Fallback below
+            }
+            let h1 = 0x811c9dc5;
+            let h2 = 0x01000193;
+            for (let i = 0; i < raw.length; i++) {
+                const code = raw.charCodeAt(i);
+                h1 ^= code;
+                h1 = Math.imul(h1, 0x01000193);
+                h2 ^= code;
+                h2 = Math.imul(h2, 0x85ebca6b);
+            }
+            return `fb_${(h1 >>> 0).toString(16)}_${(h2 >>> 0).toString(16)}`;
+        }
+
+        function isCurrentUserAdmin() {
+            return activeSessionUsername === ADMIN_USERNAME;
+        }
+
+        function getCurrentUserRecord() {
+            if (!activeSessionUsername || isCurrentUserAdmin()) return null;
+            return registeredUsers.find(u => u.username === activeSessionUsername) || null;
+        }
+
+        function getActiveBalance() {
+            if (!activeSessionUsername) return 0;
+            if (isCurrentUserAdmin()) return adminState.balance;
+            const u = getCurrentUserRecord();
+            return u ? u.balance : 0;
+        }
+
+        function setActiveBalance(newBal) {
+            if (!activeSessionUsername) return;
+            if (isCurrentUserAdmin()) {
+                adminState.balance = Math.max(0, newBal);
+            } else {
+                const u = getCurrentUserRecord();
+                if (u) u.balance = Math.max(0, newBal);
+            }
+        }
+
+        function nowTime() {
+            return new Date().toTimeString().slice(0, 5);
+        }
+
+        function formatUSD(num) {
+            return '$' + Number(num).toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function formatAxisPrice(num) {
+            if (num >= 1000) return num.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+            return num.toFixed(2);
+        }
+
+        function escapeHTML(str) {
+            const d = document.createElement('div');
+            d.textContent = String(str);
+            return d.innerHTML;
+        }
+
+        // ==========================================
+        // 3. SAQLASH VA YUKLASH (LOCALSTORAGE)
+        // ==========================================
+        function saveState(notifyTabs = false) {
             try {
                 const payload = {
-                    ownerBalance,
-                    ownerTreasury,
+                    activeSessionUsername,
+                    adminState,
+                    registeredUsers,
                     commissionRate,
                     volatilityLevel,
                     isFrozen,
                     chartMode,
                     totalVolume,
                     activeKey,
-                    persistentOwnerAnnouncement,
+                    persistentAdminAnnouncement,
                     cloudConfig,
-                    traders,
-                    ownerPositions,
-                    chatHistory: chatHistory.slice(-45),
+                    chatHistory: chatHistory.slice(-60),
                     prices: {
                         UZB: assets.UZB.price,
                         BTC: assets.BTC.price,
@@ -1230,19 +1310,37 @@
                     }
                 };
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+                if (notifyTabs && broadcastChannel) {
+                    broadcastChannel.postMessage({ type: 'SYNC_USERS_MARKET' });
+                }
             } catch (err) {
-                console.warn('Holatni saqlashda xatolik:', err);
+                console.warn('Saqlashda xatolik:', err);
             }
         }
 
-        function loadState() {
+        function loadState(preserveLocalSession = false) {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (!raw) return false;
                 const data = JSON.parse(raw);
 
-                if (typeof data.ownerBalance === 'number') ownerBalance = data.ownerBalance;
-                if (typeof data.ownerTreasury === 'number') ownerTreasury = data.ownerTreasury;
+                if (!preserveLocalSession && typeof data.activeSessionUsername === 'string') {
+                    activeSessionUsername = data.activeSessionUsername || null;
+                }
+
+                if (data.adminState && typeof data.adminState === 'object') {
+                    adminState = {
+                        balance: typeof data.adminState.balance === 'number' ? data.adminState.balance : ADMIN_INITIAL_BALANCE,
+                        treasury: typeof data.adminState.treasury === 'number' ? data.adminState.treasury : 0,
+                        positions: Array.isArray(data.adminState.positions) ? data.adminState.positions : [],
+                        history: Array.isArray(data.adminState.history) ? data.adminState.history : []
+                    };
+                }
+
+                if (Array.isArray(data.registeredUsers)) {
+                    registeredUsers = data.registeredUsers.filter(u => u && u.username && u.username !== ADMIN_USERNAME);
+                }
+
                 if (typeof data.commissionRate === 'number') commissionRate = data.commissionRate;
                 if (typeof data.volatilityLevel === 'number') volatilityLevel = data.volatilityLevel;
                 if (typeof data.isFrozen === 'boolean') isFrozen = data.isFrozen;
@@ -1250,20 +1348,14 @@
                 if (typeof data.totalVolume === 'number') totalVolume = data.totalVolume;
                 if (data.activeKey && assets[data.activeKey]) activeKey = data.activeKey;
 
-                if (data.persistentOwnerAnnouncement && data.persistentOwnerAnnouncement.text) {
-                    persistentOwnerAnnouncement = data.persistentOwnerAnnouncement;
+                if (data.persistentAdminAnnouncement && data.persistentAdminAnnouncement.text) {
+                    persistentAdminAnnouncement = data.persistentAdminAnnouncement;
                 }
                 if (data.cloudConfig) {
                     cloudConfig = {
                         dbUrl: data.cloudConfig.dbUrl || '',
-                        room: data.cloudConfig.room || 'uzb-trade-pro-main'
+                        room: data.cloudConfig.room || 'uzb-trade-pro-shared'
                     };
-                }
-                if (Array.isArray(data.traders) && data.traders.length > 0) {
-                    traders = data.traders;
-                }
-                if (Array.isArray(data.ownerPositions)) {
-                    ownerPositions = data.ownerPositions;
                 }
                 if (Array.isArray(data.chatHistory)) {
                     chatHistory = data.chatHistory;
@@ -1277,18 +1369,237 @@
                 }
                 return true;
             } catch (err) {
-                console.warn('Saqlangan holatni o‘qishda xatolik:', err);
+                console.warn('Yuklashda xatolik:', err);
                 return false;
             }
         }
 
-        function resetAllLocalState() {
-            localStorage.removeItem(STORAGE_KEY);
-            location.reload();
+        // ==========================================
+        // 4. LOGIN VA SIGN UP (QAT'IY ADMIN NAZORATI)
+        // ==========================================
+        function switchAuthMode(mode) {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const tabLogin = document.getElementById('tabLoginBtn');
+            const tabSignup = document.getElementById('tabSignupBtn');
+            document.getElementById('authErrorMsg').textContent = '';
+
+            if (mode === 'login') {
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+                tabLogin.classList.add('active');
+                tabSignup.classList.remove('active');
+            } else {
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+                tabSignup.classList.add('active');
+                tabLogin.classList.remove('active');
+            }
+        }
+
+        async function handleLoginSubmit(event) {
+            event.preventDefault();
+            const errEl = document.getElementById('authErrorMsg');
+            errEl.textContent = '';
+
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            if (!username || !password) {
+                errEl.textContent = "Username va parolni kiriting!";
+                return;
+            }
+
+            // Faqat bitta admin: boburAdmin / admin12345
+            if (username.toLowerCase() === ADMIN_USERNAME.toLowerCase() || username === ADMIN_USERNAME) {
+                if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+                    activeSessionUsername = ADMIN_USERNAME;
+                    document.getElementById('loginPassword').value = '';
+                    saveState(true);
+                    syncAuthScreen();
+                    refreshAllViews();
+                    showToast("👑 Admin hisobiga muvaffaqiyatli kirdingiz!", "success");
+                    return;
+                } else {
+                    errEl.textContent = "Admin login yoki parol noto'g'ri!";
+                    return;
+                }
+            }
+
+            // Oddiy ro'yxatdan o'tgan userni tekshirish
+            const foundUser = registeredUsers.find(u => u.username.toLowerCase() === username.toLowerCase());
+            if (!foundUser) {
+                errEl.textContent = "Bunday user topilmadi. Avval SIGN UP qiling!";
+                return;
+            }
+
+            if (foundUser.banned) {
+                errEl.textContent = "Ushbu hisob Admin tomonidan bloklangan!";
+                return;
+            }
+
+            const hashed = await hashPassword(password);
+            if (foundUser.passwordHash !== hashed) {
+                errEl.textContent = "Parol noto'g'ri!";
+                return;
+            }
+
+            activeSessionUsername = foundUser.username;
+            document.getElementById('loginPassword').value = '';
+            saveState(true);
+            syncAuthScreen();
+            refreshAllViews();
+            showToast(`👤 Xush kelibsiz, ${foundUser.username}!`, "success");
+        }
+
+        async function handleSignupSubmit(event) {
+            event.preventDefault();
+            const errEl = document.getElementById('authErrorMsg');
+            errEl.textContent = '';
+
+            const username = document.getElementById('signupUsername').value.trim();
+            const displayName = document.getElementById('signupDisplayName').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPass = document.getElementById('signupPasswordConfirm').value;
+
+            if (!/^[a-zA-Z0-9_.-]{3,24}$/.test(username)) {
+                errEl.textContent = "Username 3-24 belgidan iborat bo'lsin (faqat harf, raqam, _, ., -).";
+                return;
+            }
+
+            // Admin username'ni ro'yxatdan o'tkazish taqiqlangan
+            if (username.toLowerCase() === ADMIN_USERNAME.toLowerCase() || username.toLowerCase().includes('admin')) {
+                errEl.textContent = "Bu username bilan ro'yxatdan o'tib bo'lmaydi!";
+                return;
+            }
+
+            const exists = registeredUsers.some(u => u.username.toLowerCase() === username.toLowerCase());
+            if (exists) {
+                errEl.textContent = "Bu username allaqachon ro'yxatdan o'tgan!";
+                return;
+            }
+
+            if (password.length < 6) {
+                errEl.textContent = "Parol kamida 6 belgidan iborat bo'lsin!";
+                return;
+            }
+
+            if (password !== confirmPass) {
+                errEl.textContent = "Parollar bir-biriga mos kelmadi!";
+                return;
+            }
+
+            const passwordHash = await hashPassword(password);
+            const newUser = {
+                id: Date.now() + Math.floor(Math.random() * 1000),
+                username,
+                displayName: displayName || username,
+                passwordHash,
+                balance: USER_INITIAL_BALANCE,
+                banned: false,
+                color: avatarColors[registeredUsers.length % avatarColors.length],
+                positions: [],
+                history: [],
+                createdAt: nowTime()
+            };
+
+            registeredUsers.push(newUser);
+            activeSessionUsername = newUser.username;
+
+            document.getElementById('signupUsername').value = '';
+            document.getElementById('signupDisplayName').value = '';
+            document.getElementById('signupPassword').value = '';
+            document.getElementById('signupPasswordConfirm').value = '';
+
+            saveState(true);
+            syncAuthScreen();
+            refreshAllViews();
+            showToast(`✅ Ro'yxatdan o'tdingiz! Hisobingizga ${formatUSD(USER_INITIAL_BALANCE)} berildi.`, "success");
+        }
+
+        function logoutAccount() {
+            activeSessionUsername = null;
+            saveState();
+            syncAuthScreen();
+            showToast("Hisobdan chiqdingiz.", "info");
+        }
+
+        function syncAuthScreen() {
+            const authSection = document.getElementById('authSection');
+            const workspace = document.getElementById('mainWorkspace');
+            const accountBadge = document.getElementById('activeAccountIndicator');
+            const roleBadge = document.getElementById('activeRoleBadge');
+            const userLabel = document.getElementById('activeUsernameLabel');
+            const balBox = document.getElementById('userBalanceBox');
+            const balBoxLabel = document.getElementById('balanceBoxLabel');
+            const treasuryBox = document.getElementById('adminTreasuryBox');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const adminPanel = document.getElementById('adminControlPanel');
+            const adminUsersCard = document.getElementById('adminUsersCard');
+            const clearAnnBtn = document.getElementById('clearAnnouncementBtn');
+            const chatSenderBadge = document.getElementById('chatSenderBadge');
+
+            if (!activeSessionUsername) {
+                authSection.classList.remove('hidden');
+                workspace.classList.add('hidden');
+                accountBadge.classList.add('hidden');
+                balBox.classList.add('hidden');
+                treasuryBox.classList.add('hidden');
+                logoutBtn.classList.add('hidden');
+                adminPanel.classList.add('hidden');
+                adminUsersCard.classList.add('hidden');
+                clearAnnBtn.classList.add('hidden');
+                return;
+            }
+
+            // Agar bloklangan user sessiyasi saqlangan bo'lsa, darhol chiqarish
+            const curUser = getCurrentUserRecord();
+            if (!isCurrentUserAdmin() && (!curUser || curUser.banned)) {
+                activeSessionUsername = null;
+                saveState();
+                syncAuthScreen();
+                return;
+            }
+
+            authSection.classList.add('hidden');
+            workspace.classList.remove('hidden');
+            accountBadge.classList.remove('hidden');
+            balBox.classList.remove('hidden');
+            logoutBtn.classList.remove('hidden');
+
+            const isAdmin = isCurrentUserAdmin();
+            userLabel.textContent = activeSessionUsername;
+            document.getElementById('tradePanelAccountLabel').textContent = activeSessionUsername;
+
+            if (isAdmin) {
+                accountBadge.className = 'active-account-badge is-admin';
+                roleBadge.className = 'role-tag admin';
+                roleBadge.textContent = '👑 ADMIN';
+                balBoxLabel.textContent = 'Admin Balansi';
+                treasuryBox.classList.remove('hidden');
+                adminPanel.classList.remove('hidden');
+                adminUsersCard.classList.remove('hidden');
+                clearAnnBtn.classList.remove('hidden');
+                chatSenderBadge.className = 'role-tag admin';
+                chatSenderBadge.textContent = '👑 ADMIN';
+            } else {
+                accountBadge.className = 'active-account-badge is-user';
+                roleBadge.className = 'role-tag user';
+                roleBadge.textContent = '👤 USER';
+                balBoxLabel.textContent = `${curUser.displayName} Balansi`;
+                treasuryBox.classList.add('hidden');
+                adminPanel.classList.add('hidden');
+                adminUsersCard.classList.add('hidden');
+                clearAnnBtn.classList.add('hidden');
+                chatSenderBadge.className = 'role-tag user';
+                chatSenderBadge.textContent = '👤 USER';
+            }
+
+            setTimeout(drawChart, 30);
         }
 
         // ==========================================
-        // 3. TARIXIY SHAMCHALARNI YARATISH
+        // 5. TARIXIY SHAMCHALAR VA JONLI BOZOR (800ms)
         // ==========================================
         function initCandles() {
             Object.keys(assets).forEach(k => {
@@ -1315,141 +1626,81 @@
             tickCount = 0;
         }
 
-        // ==========================================
-        // 4. FORMATLASH FUNKSIYALARI
-        // ==========================================
-        function formatUSD(num) {
-            return '$' + Number(num).toLocaleString('en-US', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            });
-        }
-
-        function formatAxisPrice(num) {
-            if (num >= 1000) return num.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-            return num.toFixed(2);
-        }
-
-        // ==========================================
-        // 5. ASOSIY TREYDING DVIGATELI (YURADIGAN GRAFIK)
-        // ==========================================
         function stepMarket() {
-            if (isFrozen) return;
+            if (!isFrozen) {
+                Object.keys(assets).forEach(k => {
+                    const a = assets[k];
+                    const mult = volatilityLevel * 0.55;
+                    const changePct = (Math.random() - 0.492) * a.vol * mult;
+                    let nextPrice = a.price * (1 + changePct);
+                    if (nextPrice < 1) nextPrice = 1;
+                    a.price = nextPrice;
 
-            Object.keys(assets).forEach(k => {
-                const a = assets[k];
-                const mult = volatilityLevel * 0.55;
-                const changePct = (Math.random() - 0.492) * a.vol * mult;
-                let nextPrice = a.price * (1 + changePct);
-                if (nextPrice < 1) nextPrice = 1;
-                a.price = nextPrice;
+                    if (k === activeKey && liveCandle) {
+                        liveCandle.close = nextPrice;
+                        if (nextPrice > liveCandle.high) liveCandle.high = nextPrice;
+                        if (nextPrice < liveCandle.low) liveCandle.low = nextPrice;
+                    }
+                });
 
-                if (k === activeKey && liveCandle) {
-                    liveCandle.close = nextPrice;
-                    if (nextPrice > liveCandle.high) liveCandle.high = nextPrice;
-                    if (nextPrice < liveCandle.low) liveCandle.low = nextPrice;
+                tickCount++;
+                if (tickCount >= 4) {
+                    const activeAsset = assets[activeKey];
+                    activeAsset.candles.push({ ...liveCandle });
+                    if (activeAsset.candles.length > 48) {
+                        activeAsset.candles.shift();
+                    }
+                    resetLiveCandle();
                 }
-            });
 
-            tickCount++;
-            if (tickCount >= 4) {
-                const activeAsset = assets[activeKey];
-                activeAsset.candles.push({ ...liveCandle });
-                if (activeAsset.candles.length > 48) {
-                    activeAsset.candles.shift();
-                }
-                resetLiveCandle();
+                totalVolume += Math.floor(Math.random() * 4500) + 800;
+                updateAllPositionsPnL();
             }
 
-            const count = Math.floor(Math.random() * 2) + 1;
-            for (let i = 0; i < count; i++) {
-                simulateTraderTrade();
+            updateHeaderAndMarketUI();
+            if (activeSessionUsername) {
+                drawChart();
             }
-
-            if (Math.random() < 0.35) {
-                postRandomTraderChat('general');
-            }
-
-            updatePositionsPnL();
-            updateUI();
-            drawChart();
             saveState();
         }
 
         // ==========================================
-        // 6. VIRTUAL ODAMLAR SAVDOSI
+        // 6. ADMIN BOSHQARUV FUNKSIYALARI
         // ==========================================
-        function simulateTraderTrade(forcedSide = null) {
-            const activeList = traders.filter(t => !t.banned && t.balance >= 50);
-            if (activeList.length === 0) return;
-
-            const trader = activeList[Math.floor(Math.random() * activeList.length)];
-            const assetKeys = Object.keys(assets);
-            const asset = assets[assetKeys[Math.floor(Math.random() * assetKeys.length)]];
-
-            const side = forcedSide || (Math.random() > 0.48 ? 'BUY' : 'SELL');
-            const amount = Math.min(trader.balance * (0.05 + Math.random() * 0.15), 8000);
-            if (amount < 20) return;
-
-            const fee = amount * commissionRate;
-            ownerTreasury += fee;
-            totalVolume += amount;
-
-            const result = (Math.random() - 0.47) * (amount * 0.14) - fee;
-            trader.balance = Math.max(0, trader.balance + result);
-            trader.pnl += result;
-            trader.lastAction = `${side === 'BUY' ? 'Sotib oldi' : 'Sotdi'} ${asset.key} ($${Math.round(amount)})`;
-
-            const feed = document.getElementById('liveTradesFeed');
-            const row = document.createElement('div');
-            row.className = 'feed-row';
-            const time = new Date().toTimeString().slice(0, 8);
-            const isBuy = side === 'BUY';
-
-            row.innerHTML = `
-                <div style="display:flex;align-items:center;gap:6px;">
-                    <span style="color:${isBuy ? 'var(--up-green)' : 'var(--down-red)'};font-weight:800;">${isBuy ? '▲ BUY' : '▼ SELL'}</span>
-                    <strong style="color:#fff;">${trader.name}</strong>
-                    <span style="color:var(--text-muted);">${asset.key}</span>
-                </div>
-                <div style="display:flex;align-items:center;gap:8px;">
-                    <span style="color:#e2e8f0;">$${Math.round(amount).toLocaleString()}</span>
-                    <span style="color:var(--gold);font-size:10px;">+$${fee.toFixed(1)}</span>
-                    <span style="color:var(--text-muted);font-size:10px;">${time}</span>
-                </div>
-            `;
-            feed.insertBefore(row, feed.firstChild);
-            if (feed.children.length > 25) feed.removeChild(feed.lastChild);
+        function requireAdmin() {
+            if (!isCurrentUserAdmin()) {
+                showToast("Bu amal faqat Admin (boburAdmin) uchun ruxsat etilgan!", "error");
+                return false;
+            }
+            return true;
         }
 
-        // ==========================================
-        // 7. OWNER TUGMALARI VA +100,000,000,000
-        // ==========================================
-        function addHundredBillionToOwner() {
-            const gift = 100000000000;
-            ownerBalance += gift;
-
+        function addHundredBillionToAdmin() {
+            if (!requireAdmin()) return;
+            adminState.balance += 100000000000;
             flashScreen('flash-gold');
-            updateUI();
-            saveState();
-            showToast(`💎 Shaxsiy hisobingizga +$100,000,000,000.00 qo'shildi!`, 'success');
-            setNews(`👑 OWNER BALANSI YANGILANDI: Platforma egasi hisobiga +$100,000,000,000 qo'shildi!`);
+            updateHeaderAndMarketUI();
+            saveState(true);
+            showToast("💎 Admin hisobiga +$100,000,000,000 qo'shildi!", "success");
+            setNews("👑 ADMIN BALANSI YANGILANDI: +$100,000,000,000 qo'shildi.");
         }
 
         function withdrawTreasury() {
-            if (ownerTreasury <= 0) {
+            if (!requireAdmin()) return;
+            if (adminState.treasury <= 0) {
                 showToast("Xazinada yechish uchun mablag' yo'q!", "error");
                 return;
             }
-            const amt = ownerTreasury;
-            ownerBalance += amt;
-            ownerTreasury = 0;
-            updateUI();
-            saveState();
-            showToast(`💰 Xazinadan ${formatUSD(amt)} shaxsiy balansga o'tkazildi!`, 'success');
+            const amt = adminState.treasury;
+            adminState.balance += amt;
+            adminState.treasury = 0;
+            updateHeaderAndMarketUI();
+            saveState(true);
+            showToast(`💰 Xazinadan ${formatUSD(amt)} admin balansiga o'tkazildi!`, "success");
         }
 
         function manipulateMarket(type) {
+            if (!requireAdmin()) return;
             if (isFrozen) {
                 showToast("Avval bozorni muzlatishdan chiqaring!", "error");
                 return;
@@ -1462,94 +1713,137 @@
                     liveCandle.close = a.price;
                     liveCandle.high = Math.max(liveCandle.high, a.price);
                 }
-                setNews(`🚀 PUMP: ${a.name} narxi keskin +15% ga uchdi!`);
-                showToast(`${a.name} +15% ga ko'tarildi!`, 'success');
-                for (let i = 0; i < 4; i++) simulateTraderTrade('BUY');
-                postRandomTraderChat('pump');
-                setTimeout(() => postRandomTraderChat('pump'), 700);
-            }
-            else if (type === 'dump') {
+                totalVolume += 350000;
+                setNews(`🚀 PUMP: ${a.name} narxi +15% ga ko'tarildi!`);
+                showToast(`${a.name} +15% ga ko'tarildi!`, "success");
+                appendChat({
+                    sender: ADMIN_USERNAME,
+                    role: 'admin',
+                    text: `🚀 PUMP! ${a.name} narxi +15% ga ko'tarildi!`,
+                    mode: 'plus',
+                    time: nowTime()
+                }, true, true);
+            } else if (type === 'dump') {
                 a.price = Math.max(1, a.price * 0.85);
                 if (liveCandle) {
                     liveCandle.close = a.price;
                     liveCandle.low = Math.min(liveCandle.low, a.price);
                 }
-                setNews(`📉 DUMP: ${a.name} narxi -15% ga quladi! Vahima boshlandi!`);
-                showToast(`${a.name} -15% ga tushirildi!`, 'error');
-                for (let i = 0; i < 4; i++) simulateTraderTrade('SELL');
-                postRandomTraderChat('dump');
-                setTimeout(() => postRandomTraderChat('dump'), 700);
-            }
-            else if (type === 'whale') {
+                totalVolume += 320000;
+                setNews(`📉 DUMP: ${a.name} narxi -15% ga tushirildi!`);
+                showToast(`${a.name} -15% ga tushirildi!`, "error");
+                appendChat({
+                    sender: ADMIN_USERNAME,
+                    role: 'admin',
+                    text: `📉 DUMP! ${a.name} narxi -15% ga tushirildi!`,
+                    mode: 'minus',
+                    time: nowTime()
+                }, true, true);
+            } else if (type === 'whale') {
                 const isUp = Math.random() > 0.45;
-                const whaleVol = Math.floor(250000 + Math.random() * 500000);
+                const whaleVol = 450000;
                 const fee = whaleVol * commissionRate;
-                ownerTreasury += fee;
+                adminState.treasury += fee;
                 totalVolume += whaleVol;
                 a.price *= isUp ? 1.07 : 0.93;
-                setNews(`🐋 KIT XABARI: Yirik investor $${whaleVol.toLocaleString()} lik savdo qildi! Sizga +$${fee.toFixed(0)} komissiya tushdi!`);
-                showToast(`Kit savdosi! Xazinaga +$${fee.toFixed(2)}`, 'success');
+                setNews(`🐋 KIT XABARI: $${whaleVol.toLocaleString()} lik yirik savdo qayd etildi!`);
+                showToast(`Kit savdosi! Xazinaga +$${fee.toFixed(2)}`, "success");
+                appendChat({
+                    sender: ADMIN_USERNAME,
+                    role: 'admin',
+                    text: `🐋 KIT XABARI: Bozorda $${whaleVol.toLocaleString()} lik katta harakat qayd etildi!`,
+                    mode: 'admin',
+                    time: nowTime()
+                }, true, true);
             }
 
-            updatePositionsPnL();
-            updateUI();
+            updateAllPositionsPnL();
+            updateHeaderAndMarketUI();
             drawChart();
-            renderTraders();
-            saveState();
+            saveState(true);
         }
 
         function massAction(type) {
+            if (!requireAdmin()) return;
+
             if (type === 'plus') {
                 const bonus = 1000;
                 let count = 0;
-                traders.forEach(t => {
-                    if (!t.banned) {
-                        t.balance += bonus;
-                        t.pnl += bonus;
-                        t.lastAction = `Owner +$${bonus} berdi`;
+                registeredUsers.forEach(u => {
+                    if (!u.banned) {
+                        u.balance += bonus;
+                        u.history.unshift({
+                            id: Date.now() + Math.random(),
+                            time: nowTime(),
+                            side: 'BONUS +',
+                            asset: 'SYSTEM',
+                            amount: bonus,
+                            pnl: bonus
+                        });
+                        u.history = u.history.slice(0, 30);
                         count++;
                     }
                 });
+
                 flashScreen('flash-plus');
-                const msg = `🎉 XAMMAGA PLUS! Barcha (${count} ta) treyderga +$1,000 bonus berildi!`;
+                const msg = `🎉 XAMMAGA PLUS! Barcha (${count} ta) faol userga +$1,000 berildi!`;
                 applyAnnouncement({ text: msg, time: nowTime(), updatedAt: Date.now() }, true, true);
-                setNews(`🎉 XAMMAGA PLUS: Owner barcha odamlarga +$1,000 dan tarqatdi!`);
-                showToast(`Xammaga +$1,000 qo'shildi!`, 'success');
-                appendChat({ sender: '👑 OWNER (Tizim)', text: `Barcha treyderlarga +$1,000 bonus qo'shildi!`, mode: 'plus', time: nowTime() });
-                setTimeout(() => postRandomTraderChat('plus'), 400);
-                setTimeout(() => postRandomTraderChat('plus'), 1000);
-            }
-            else if (type === 'minus') {
+                setNews(`🎉 XAMMAGA PLUS: ${count} ta userga +$1,000 qo'shildi!`);
+                showToast(`Xammaga +$1,000 qo'shildi (${count} user)!`, "success");
+                appendChat({
+                    sender: ADMIN_USERNAME,
+                    role: 'admin',
+                    text: `🎉 XAMMAGA PLUS! Barcha (${count} ta) user balansiga +$1,000 qo'shildi!`,
+                    mode: 'plus',
+                    time: nowTime()
+                }, true, true);
+            } else if (type === 'minus') {
                 let collected = 0;
-                traders.forEach(t => {
-                    if (!t.banned && t.balance > 0) {
-                        const cut = Math.round(t.balance * 0.20);
-                        t.balance = Math.max(0, t.balance - cut);
-                        t.pnl -= cut;
-                        t.lastAction = `Owner -$${cut} yechdi`;
+                let count = 0;
+                registeredUsers.forEach(u => {
+                    if (!u.banned && u.balance > 0) {
+                        const cut = Math.round(u.balance * 0.20 * 100) / 100;
+                        u.balance = Math.max(0, u.balance - cut);
                         collected += cut;
+                        count++;
+                        u.history.unshift({
+                            id: Date.now() + Math.random(),
+                            time: nowTime(),
+                            side: 'MINUS -20%',
+                            asset: 'SYSTEM',
+                            amount: cut,
+                            pnl: -cut
+                        });
+                        u.history = u.history.slice(0, 30);
                     }
                 });
-                ownerTreasury += collected;
+
+                adminState.treasury += collected;
                 flashScreen('flash-minus');
-                const msg = `⚠️ XAMMAGA MINUS! Barcha hisoblardan 20% ($${collected.toLocaleString()}) yechildi!`;
+                const msg = `⚠️ XAMMAGA MINUS! ${count} ta user balansidan 20% (${formatUSD(collected)}) yechildi!`;
                 applyAnnouncement({ text: msg, time: nowTime(), updatedAt: Date.now() }, true, true);
-                setNews(`⚠️ XAMMAGA MINUS: Barcha treyderlardan 20% yechib olindi!`);
-                showToast(`Xammaga MINUS (-20%)! Xazinaga +$${collected.toLocaleString()}`, 'error');
-                appendChat({ sender: '👑 OWNER (Tizim)', text: `Barcha treyderlar balansidan 20% yechib olindi.`, mode: 'minus', time: nowTime() });
-                setTimeout(() => postRandomTraderChat('minus'), 400);
-                setTimeout(() => postRandomTraderChat('minus'), 1000);
+                setNews(`⚠️ XAMMAGA MINUS: Userlardan 20% yechildi.`);
+                showToast(`Xammaga MINUS (-20%)! Xazinaga +${formatUSD(collected)}`, "error");
+                appendChat({
+                    sender: ADMIN_USERNAME,
+                    role: 'admin',
+                    text: `⚠️ XAMMAGA MINUS! Userlar balansidan 20% yechib olindi.`,
+                    mode: 'minus',
+                    time: nowTime()
+                }, true, true);
             }
 
-            updateUI();
-            renderTraders();
-            saveState();
+            updateHeaderAndMarketUI();
+            renderRegisteredUsers();
+            renderPersonalHistory();
+            saveState(true);
         }
 
         function toggleFreeze() {
+            if (!requireAdmin()) return;
             isFrozen = !isFrozen;
             syncFreezeUI();
-            saveState();
+            saveState(true);
         }
 
         function syncFreezeUI() {
@@ -1561,48 +1855,47 @@
 
             if (isFrozen) {
                 overlay.classList.remove('hidden');
-                btn.innerHTML = `<span>▶️ YURGIZISH</span><small>Bozorni ochish</small>`;
+                if (btn) btn.innerHTML = `<span>▶️ YURGIZISH</span><small>Bozorni ochish</small>`;
                 dot.style.background = 'var(--cyan)';
                 label.textContent = 'MUZLATILGAN';
                 label.style.color = 'var(--cyan)';
                 badge.textContent = '❄️ PAUSE';
                 badge.style.color = 'var(--cyan)';
-                setNews("❄️ Bozor Owner tomonidan vaqtincha muzlatildi.");
+                setNews("❄️ Bozor Admin tomonidan muzlatildi.");
             } else {
                 overlay.classList.add('hidden');
-                btn.innerHTML = `<span>❄️ MUZLATISH</span><small>Bozorni to'xtatish</small>`;
+                if (btn) btn.innerHTML = `<span>❄️ MUZLATISH</span><small>Bozorni to'xtatish</small>`;
                 dot.style.background = 'var(--up-green)';
                 label.textContent = 'BOZOR YURMOQDA';
                 label.style.color = 'var(--up-green)';
                 badge.textContent = '🟢 LIVE';
                 badge.style.color = 'var(--up-green)';
-                setNews("🟢 Bozor qayta yurgizildi! Savdolar davom etmoqda.");
+                setNews("🟢 Bozor jonli yurmoqda.");
             }
         }
 
         function updateCommission(val) {
+            if (!requireAdmin()) return;
             commissionRate = parseFloat(val) / 100;
             document.getElementById('feeSliderVal').textContent = `${val}%`;
             document.getElementById('feeHeaderText').textContent = `${val}%`;
-            saveState();
+            saveState(true);
         }
 
         function updateVolatility(val) {
+            if (!requireAdmin()) return;
             volatilityLevel = parseInt(val);
             const names = { 1: 'Sokin', 2: 'Past', 3: 'O\'rtacha', 4: 'Yuqori', 5: 'Shiddatli' };
             document.getElementById('volSliderVal').textContent = names[volatilityLevel];
-            saveState();
+            saveState(true);
         }
 
         // ==========================================
-        // 8. DOIMIY OWNER XABARI VA JONLI CHAT
+        // 7. ADMIN E'LONLARI VA UMUMIY CHAT
         // ==========================================
-        function nowTime() {
-            return new Date().toTimeString().slice(0, 5);
-        }
-
-        function sendTopOwnerAnnouncement() {
-            const input = document.getElementById('ownerAnnouncementInput');
+        function sendTopAdminAnnouncement() {
+            if (!requireAdmin()) return;
+            const input = document.getElementById('adminAnnouncementInput');
             const msg = input.value.trim();
             if (!msg) {
                 showToast("Xabar matnini yozing!", "error");
@@ -1617,57 +1910,61 @@
             };
 
             applyAnnouncement(ann, true, true);
-            setNews(`👑 OWNER E'LONI: ${msg}`);
-            appendChat({ sender: '👑 OWNER', text: msg, mode: 'owner', time: ann.time }, true, true);
-            saveState();
-
-            setTimeout(() => postRandomTraderChat('ownerReply'), 800);
-            setTimeout(() => postRandomTraderChat('ownerReply'), 1700);
+            setNews(`👑 ADMIN XABARI: ${msg}`);
+            appendChat({
+                sender: ADMIN_USERNAME,
+                role: 'admin',
+                text: `📢 E'LON: ${msg}`,
+                mode: 'admin',
+                time: ann.time
+            }, true, true);
+            saveState(true);
         }
 
         function applyAnnouncement(ann, shouldBroadcast = false, shouldPushCloud = false) {
-            persistentOwnerAnnouncement = ann;
-            renderPinnedOwnerStrip();
+            persistentAdminAnnouncement = ann;
+            renderPinnedAdminStrip();
             showTopBanner(ann.text, ann.time, true);
 
             if (shouldBroadcast && broadcastChannel) {
                 broadcastChannel.postMessage({ type: 'ANNOUNCEMENT', payload: ann });
             }
             if (shouldPushCloud && cloudConfig.dbUrl) {
-                pushCloudData('announcements', ann);
+                pushCloudData('announcements', { ...ann, _id: `${ann.updatedAt}_${Math.random().toString(36).slice(2, 7)}` });
             }
         }
 
-        function renderPinnedOwnerStrip() {
-            const strip = document.getElementById('pinnedOwnerStrip');
-            const txt = document.getElementById('pinnedOwnerText');
-            const meta = document.getElementById('pinnedOwnerMeta');
+        function renderPinnedAdminStrip() {
+            const strip = document.getElementById('pinnedAdminStrip');
+            const txt = document.getElementById('pinnedAdminText');
+            const meta = document.getElementById('pinnedAdminMeta');
 
-            if (!persistentOwnerAnnouncement || !persistentOwnerAnnouncement.text) {
+            if (!persistentAdminAnnouncement || !persistentAdminAnnouncement.text) {
                 strip.classList.add('hidden');
                 return;
             }
             strip.classList.remove('hidden');
-            txt.textContent = persistentOwnerAnnouncement.text;
-            meta.textContent = `[${persistentOwnerAnnouncement.time || ''}]`;
+            txt.textContent = persistentAdminAnnouncement.text;
+            meta.textContent = `[${persistentAdminAnnouncement.time || ''}]`;
         }
 
         function reopenTopBanner() {
-            if (!persistentOwnerAnnouncement || !persistentOwnerAnnouncement.text) return;
-            showTopBanner(persistentOwnerAnnouncement.text, persistentOwnerAnnouncement.time, false);
+            if (!persistentAdminAnnouncement || !persistentAdminAnnouncement.text) return;
+            showTopBanner(persistentAdminAnnouncement.text, persistentAdminAnnouncement.time, false);
         }
 
-        function clearPinnedOwnerMessage() {
-            persistentOwnerAnnouncement = null;
-            document.getElementById('pinnedOwnerStrip').classList.add('hidden');
-            document.getElementById('ownerTopBanner').classList.add('hidden');
-            saveState();
+        function clearPinnedAdminMessage() {
+            if (!requireAdmin()) return;
+            persistentAdminAnnouncement = null;
+            document.getElementById('pinnedAdminStrip').classList.add('hidden');
+            document.getElementById('adminTopBanner').classList.add('hidden');
+            saveState(true);
         }
 
         function showTopBanner(text, timeStr = nowTime(), autoHideAfter = false) {
-            const banner = document.getElementById('ownerTopBanner');
-            document.getElementById('ownerBannerText').textContent = text;
-            document.getElementById('ownerBannerTime').textContent = timeStr;
+            const banner = document.getElementById('adminTopBanner');
+            document.getElementById('adminBannerText').textContent = text;
+            document.getElementById('adminBannerTime').textContent = timeStr;
 
             banner.classList.remove('hidden', 'animate');
             void banner.offsetWidth;
@@ -1679,74 +1976,96 @@
             }
         }
 
-        function hideOwnerBanner() {
-            document.getElementById('ownerTopBanner').classList.add('hidden');
+        function hideAdminBanner() {
+            document.getElementById('adminTopBanner').classList.add('hidden');
         }
 
-        function sendOwnerChat() {
-            const input = document.getElementById('ownerChatInput');
+        function sendSharedChat() {
+            if (!activeSessionUsername) {
+                showToast("Chatga yozish uchun avval tizimga kiring!", "error");
+                return;
+            }
+            const input = document.getElementById('sharedChatInput');
             const text = input.value.trim();
             if (!text) return;
             input.value = '';
-            appendChat({ sender: '👑 OWNER', text, mode: 'owner', time: nowTime() }, true, true);
-            saveState();
-            setTimeout(() => postRandomTraderChat('ownerReply'), 900);
-        }
 
-        function postRandomTraderChat(category = 'general') {
-            const active = traders.filter(t => !t.banned);
-            if (active.length === 0) return;
-            const t = active[Math.floor(Math.random() * active.length)];
-            const pool = chatDictionary[category] || chatDictionary.general;
-            const msg = pool[Math.floor(Math.random() * pool.length)];
+            const isAdmin = isCurrentUserAdmin();
+            const curUser = getCurrentUserRecord();
 
-            appendChat({
-                sender: t.name,
-                tag: t.tag,
-                color: t.color,
-                text: msg,
-                mode: 'user',
+            const entry = {
+                id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                sender: activeSessionUsername,
+                displayName: isAdmin ? 'Admin' : (curUser ? curUser.displayName : activeSessionUsername),
+                role: isAdmin ? 'admin' : 'user',
+                color: isAdmin ? '#d97706' : (curUser ? curUser.color : '#2563eb'),
+                text,
+                mode: isAdmin ? 'admin' : 'user',
                 time: nowTime()
-            }, false, false);
+            };
+
+            appendChat(entry, true, true);
+            saveState(true);
         }
 
         function renderChatNode(entry) {
-            const box = document.getElementById('liveChatBox');
+            const box = document.getElementById('sharedChatBox');
             const div = document.createElement('div');
-            const { sender, tag = '', color = '#2563eb', text, mode = 'user', time = nowTime() } = entry;
+            const { sender, displayName, role = 'user', color = '#2563eb', text, mode = 'user', time = nowTime() } = entry;
+            const isAdminSender = role === 'admin' || sender === ADMIN_USERNAME;
 
-            if (mode !== 'user') {
+            if (mode === 'plus' || mode === 'minus') {
                 div.className = `chat-msg ${mode}`;
                 div.innerHTML = `
-                    <div style="display:flex;justify-content:space-between;margin-bottom:2px;">
-                        <strong style="color:var(--gold);font-size:11px;">${escapeHTML(sender)}</strong>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
+                        <strong style="color:var(--gold);font-size:11px;">👑 ${escapeHTML(sender)}</strong>
                         <span style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono);">${escapeHTML(time)}</span>
                     </div>
-                    <div style="color:#fff;font-weight:600;">${escapeHTML(text)}</div>
+                    <div style="color:#fff;font-weight:700;">${escapeHTML(text)}</div>
+                `;
+            } else if (isAdminSender) {
+                div.className = 'chat-msg admin';
+                div.innerHTML = `
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
+                        <div style="display:flex;align-items:center;gap:6px;">
+                            <span class="role-tag admin">👑 ADMIN</span>
+                            <strong style="color:var(--gold);font-size:11px;">${escapeHTML(sender)}</strong>
+                        </div>
+                        <span style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono);">${escapeHTML(time)}</span>
+                    </div>
+                    <div style="color:#fff;font-weight:600;margin-top:2px;">${escapeHTML(text)}</div>
                 `;
             } else {
+                const initial = (displayName || sender || 'U')[0].toUpperCase();
                 div.className = 'chat-msg';
                 div.innerHTML = `
                     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px;">
                         <div style="display:flex;align-items:center;gap:6px;">
-                            <span style="width:18px;height:18px;border-radius:50%;background:${color};color:#fff;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">${escapeHTML(sender[0])}</span>
+                            <span style="width:18px;height:18px;border-radius:50%;background:${color};color:#fff;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">${escapeHTML(initial)}</span>
                             <strong style="color:#f1f5f9;font-size:11px;">${escapeHTML(sender)}</strong>
-                            <span style="font-size:9px;color:var(--text-muted);background:var(--bg-card);padding:1px 5px;border-radius:4px;">${escapeHTML(tag)}</span>
+                            <span class="role-tag user">👤 USER</span>
                         </div>
                         <span style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono);">${escapeHTML(time)}</span>
                     </div>
-                    <div style="color:#cbd5e1;padding-left:24px;">${escapeHTML(text)}</div>
+                    <div style="color:#cbd5e1;padding-left:24px;margin-top:2px;">${escapeHTML(text)}</div>
                 `;
             }
 
             box.appendChild(div);
-            if (box.children.length > 45) box.removeChild(box.firstChild);
+            if (box.children.length > 60) box.removeChild(box.firstChild);
             box.scrollTop = box.scrollHeight;
         }
 
+        function rebuildChatBox() {
+            const box = document.getElementById('sharedChatBox');
+            box.innerHTML = '';
+            chatHistory.forEach(item => renderChatNode(item));
+        }
+
         function appendChat(entry, shouldBroadcast = false, shouldPushCloud = false) {
+            if (entry.id && chatHistory.some(x => x.id === entry.id)) return;
             chatHistory.push(entry);
-            if (chatHistory.length > 45) chatHistory.shift();
+            if (chatHistory.length > 60) chatHistory.shift();
             renderChatNode(entry);
 
             if (shouldBroadcast && broadcastChannel) {
@@ -1758,11 +2077,272 @@
         }
 
         // ==========================================
-        // 9. IXTIYORIY FIREBASE / CLOUD SINXRONLASH
+        // 8. SHAXSIY SAVDO (LONG / SHORT), POZITSIYA VA TARIX
+        // ==========================================
+        function getActivePositions() {
+            if (isCurrentUserAdmin()) return adminState.positions;
+            const u = getCurrentUserRecord();
+            return u ? u.positions : [];
+        }
+
+        function getActiveHistory() {
+            if (isCurrentUserAdmin()) return adminState.history;
+            const u = getCurrentUserRecord();
+            return u ? u.history : [];
+        }
+
+        function openPersonalPosition(side) {
+            if (!activeSessionUsername) return;
+            if (isFrozen) {
+                showToast("Bozor muzlatilgan!", "error");
+                return;
+            }
+            const amt = parseFloat(document.getElementById('tradeAmountInput').value);
+            const lev = parseInt(document.getElementById('tradeLeverageSelect').value);
+            const currentBal = getActiveBalance();
+
+            if (isNaN(amt) || amt < 10 || amt > currentBal) {
+                showToast("Summa noto'g'ri yoki balans yetarli emas!", "error");
+                return;
+            }
+
+            const fee = amt * commissionRate;
+            adminState.treasury += fee;
+            totalVolume += amt * lev;
+            setActiveBalance(currentBal - amt);
+
+            const a = assets[activeKey];
+            const pos = {
+                id: Date.now() + Math.floor(Math.random() * 1000),
+                key: activeKey,
+                side,
+                margin: amt,
+                lev,
+                entry: a.price,
+                pnl: 0
+            };
+
+            getActivePositions().push(pos);
+            showToast(`${a.name} bo'yicha ${side} (${lev}x) ochildi!`, "success");
+            updateHeaderAndMarketUI();
+            renderPersonalPositions();
+            saveState(true);
+        }
+
+        function updateAllPositionsPnL() {
+            adminState.positions.forEach(p => {
+                const cur = assets[p.key].price;
+                const diff = (cur - p.entry) / p.entry;
+                p.pnl = p.margin * p.lev * diff * (p.side === 'LONG' ? 1 : -1);
+            });
+
+            registeredUsers.forEach(u => {
+                if (!Array.isArray(u.positions)) return;
+                u.positions.forEach(p => {
+                    const cur = assets[p.key].price;
+                    const diff = (cur - p.entry) / p.entry;
+                    p.pnl = p.margin * p.lev * diff * (p.side === 'LONG' ? 1 : -1);
+                });
+            });
+
+            if (activeSessionUsername) {
+                renderPersonalPositions();
+            }
+        }
+
+        function closePersonalPosition(id) {
+            const positions = getActivePositions();
+            const idx = positions.findIndex(p => p.id === id);
+            if (idx === -1) return;
+
+            const p = positions[idx];
+            positions.splice(idx, 1);
+
+            const returned = Math.max(0, p.margin + p.pnl);
+            setActiveBalance(getActiveBalance() + returned);
+
+            const hist = getActiveHistory();
+            hist.unshift({
+                id: Date.now() + Math.random(),
+                time: nowTime(),
+                side: `${p.side} ${p.lev}x`,
+                asset: p.key,
+                amount: p.margin,
+                pnl: p.pnl
+            });
+            if (hist.length > 30) hist.pop();
+
+            showToast(`Pozitsiya yopildi: ${p.pnl >= 0 ? '+' : ''}${formatUSD(p.pnl)}`, p.pnl >= 0 ? "success" : "error");
+            updateHeaderAndMarketUI();
+            renderPersonalPositions();
+            renderPersonalHistory();
+            saveState(true);
+        }
+
+        function renderPersonalPositions() {
+            const list = document.getElementById('personalPositionsList');
+            const positions = getActivePositions();
+            if (!positions || positions.length === 0) {
+                list.innerHTML = `<div style="font-size:11px;color:var(--text-muted);">Hozircha ochiq pozitsiya yo'q</div>`;
+                return;
+            }
+            list.innerHTML = positions.map(p => `
+                <div style="display:flex;justify-content:space-between;align-items:center;background:var(--bg-main);padding:7px 10px;border-radius:9px;border:1px solid var(--border-dark);font-family:var(--font-mono);font-size:11px;">
+                    <div>
+                        <span style="color:${p.side === 'LONG' ? 'var(--up-green)' : 'var(--down-red)'};font-weight:800;">${escapeHTML(p.side)} ${escapeHTML(p.lev)}x</span>
+                        <strong style="margin-left:6px;">${escapeHTML(p.key)}</strong>
+                        <span style="color:var(--text-muted);margin-left:6px;">($${Math.round(p.margin).toLocaleString()})</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <strong style="color:${p.pnl >= 0 ? 'var(--up-green)' : 'var(--down-red)'};">${p.pnl >= 0 ? '+' : ''}${formatUSD(p.pnl)}</strong>
+                        <button class="btn" style="background:var(--bg-hover);color:#fff;padding:4px 8px;font-size:10px;" onclick="closePersonalPosition(${p.id})">Yopish</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderPersonalHistory() {
+            const feed = document.getElementById('personalTradeHistory');
+            const hist = getActiveHistory();
+            if (!hist || hist.length === 0) {
+                feed.innerHTML = `<div style="font-size:11px;color:var(--text-muted);">Hali savdo amalga oshirilmagan</div>`;
+                return;
+            }
+            feed.innerHTML = hist.map(h => `
+                <div class="feed-row">
+                    <div>
+                        <strong style="color:#fff;">${escapeHTML(h.side)}</strong>
+                        <span style="color:var(--text-muted);margin-left:6px;">${escapeHTML(h.asset)}</span>
+                        <span style="color:var(--text-muted);margin-left:6px;font-size:10px;">[${escapeHTML(h.time)}]</span>
+                    </div>
+                    <strong style="color:${h.pnl >= 0 ? 'var(--up-green)' : 'var(--down-red)'};">${h.pnl >= 0 ? '+' : ''}${formatUSD(h.pnl)}</strong>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 9. RO'YXATDAN O'TGAN USERLAR BOSHQARUVI (ADMIN)
+        // ==========================================
+        function renderRegisteredUsers() {
+            const countBadge = document.getElementById('registeredUsersCountBadge');
+            if (countBadge) {
+                countBadge.textContent = `${registeredUsers.length} user`;
+            }
+
+            if (!isCurrentUserAdmin()) return;
+
+            const q = (document.getElementById('userSearchInput').value || '').toLowerCase();
+            const list = document.getElementById('registeredUsersList');
+            const filtered = registeredUsers.filter(u =>
+                u.username.toLowerCase().includes(q) || (u.displayName || '').toLowerCase().includes(q)
+            );
+
+            if (filtered.length === 0) {
+                list.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:12px;text-align:center;">Hali Sign Up qilgan userlar yo'q</div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(u => `
+                <div class="user-item ${u.banned ? 'banned' : ''}">
+                    <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                        <div class="avatar" style="background:${u.color};">${escapeHTML(u.username[0].toUpperCase())}</div>
+                        <div style="min-width:0;">
+                            <div style="font-weight:700;font-size:12px;display:flex;align-items:center;gap:5px;">
+                                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHTML(u.username)}</span>
+                                ${u.banned ? `<span style="font-size:9px;color:var(--down-red);background:var(--bg-card);padding:1px 5px;border-radius:4px;">BAN</span>` : ''}
+                            </div>
+                            <div style="font-size:10px;color:var(--text-muted);">${escapeHTML(u.displayName || u.username)}</div>
+                        </div>
+                    </div>
+
+                    <div style="text-align:right;font-family:var(--font-mono);">
+                        <div style="font-size:12px;font-weight:700;">${formatUSD(u.balance)}</div>
+                    </div>
+
+                    <div style="display:flex;justify-content:flex-end;gap:4px;">
+                        <button class="btn" style="background:var(--up-green-bg);color:var(--up-green);padding:4px 7px;font-size:10px;" onclick="quickUserBonus(${u.id})">+$500</button>
+                        <button class="btn" style="background:var(--bg-card);color:#fff;padding:4px 7px;font-size:10px;" onclick="openUserModal(${u.id})">⚙️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function quickUserBonus(id) {
+            if (!requireAdmin()) return;
+            const u = registeredUsers.find(x => x.id === id);
+            if (!u) return;
+            u.balance += 500;
+            showToast(`${u.username}ga +$500 bonus berildi!`, "success");
+            renderRegisteredUsers();
+            saveState(true);
+        }
+
+        function openUserModal(id) {
+            if (!requireAdmin()) return;
+            selectedUserId = id;
+            const u = registeredUsers.find(x => x.id === id);
+            if (!u) return;
+
+            document.getElementById('modalAvatar').style.background = u.color;
+            document.getElementById('modalAvatar').textContent = u.username[0].toUpperCase();
+            document.getElementById('modalUsername').textContent = `${u.username} (${u.displayName || u.username})`;
+            document.getElementById('modalStatus').textContent = u.banned ? 'Bloklangan user' : 'Faol user';
+            document.getElementById('modalStatus').style.color = u.banned ? 'var(--down-red)' : 'var(--up-green)';
+            document.getElementById('modalBalance').textContent = formatUSD(u.balance);
+            document.getElementById('modalBanBtn').textContent = u.banned ? '✅ Blokdan chiqarish' : '🚫 Bloklash (Ban)';
+            document.getElementById('userModal').classList.remove('hidden');
+        }
+
+        function closeUserModal() {
+            document.getElementById('userModal').classList.add('hidden');
+            selectedUserId = null;
+        }
+
+        function giftSelectedUser(amt) {
+            if (!requireAdmin()) return;
+            const u = registeredUsers.find(x => x.id === selectedUserId);
+            if (!u) return;
+            u.balance += amt;
+            showToast(`${u.username}ga +${formatUSD(amt)} berildi!`, "success");
+            openUserModal(u.id);
+            renderRegisteredUsers();
+            saveState(true);
+        }
+
+        function toggleBanSelectedUser() {
+            if (!requireAdmin()) return;
+            const u = registeredUsers.find(x => x.id === selectedUserId);
+            if (!u) return;
+            u.banned = !u.banned;
+            if (u.banned && activeSessionUsername === u.username) {
+                activeSessionUsername = null;
+                syncAuthScreen();
+            }
+            showToast(u.banned ? `${u.username} bloklandi!` : `${u.username} blokdan chiqarildi!`, u.banned ? "error" : "success");
+            openUserModal(u.id);
+            renderRegisteredUsers();
+            saveState(true);
+        }
+
+        function zeroSelectedUser() {
+            if (!requireAdmin()) return;
+            const u = registeredUsers.find(x => x.id === selectedUserId);
+            if (!u) return;
+            adminState.treasury += u.balance;
+            u.balance = 0;
+            updateHeaderAndMarketUI();
+            showToast(`${u.username} balansi 0 qilindi!`, "info");
+            openUserModal(u.id);
+            renderRegisteredUsers();
+            saveState(true);
+        }
+
+        // ==========================================
+        // 10. FIREBASE REALTIME DB SYNC
         // ==========================================
         function openCloudModal() {
             document.getElementById('firebaseDbUrlInput').value = cloudConfig.dbUrl || '';
-            document.getElementById('syncRoomInput').value = cloudConfig.room || 'uzb-trade-pro-main';
+            document.getElementById('syncRoomInput').value = cloudConfig.room || 'uzb-trade-pro-shared';
             document.getElementById('cloudModal').classList.remove('hidden');
         }
 
@@ -1772,47 +2352,35 @@
 
         function saveCloudConfig() {
             const rawUrl = document.getElementById('firebaseDbUrlInput').value.trim().replace(/\/+$/, '');
-            const room = document.getElementById('syncRoomInput').value.trim() || 'uzb-trade-pro-main';
+            const room = document.getElementById('syncRoomInput').value.trim() || 'uzb-trade-pro-shared';
             cloudConfig = { dbUrl: rawUrl, room };
             saveState();
             updateCloudStatusUI();
             closeCloudModal();
-
             if (rawUrl) {
-                showToast("Firebase Realtime DB ulanish sozlamasi saqlandi!", "success");
+                showToast("Firebase sinxronlash sozlandi!", "success");
                 pullCloudData();
             } else {
-                showToast("Lokal + Tab Sync rejimi faollashtirildi.", "info");
+                showToast("Lokal + Tab Sync rejimi faol.", "info");
             }
         }
 
         function clearCloudConfig() {
-            cloudConfig = { dbUrl: '', room: 'uzb-trade-pro-main' };
+            cloudConfig = { dbUrl: '', room: 'uzb-trade-pro-shared' };
             document.getElementById('firebaseDbUrlInput').value = '';
             saveState();
             updateCloudStatusUI();
-            showToast("Bulut sozlamasi tozalandi.", "info");
+            showToast("Firebase sozlamasi tozalandi.", "info");
         }
 
         function updateCloudStatusUI() {
             const badge = document.getElementById('syncModeBadge');
-            const summary = document.getElementById('publishStatusSummary');
             if (cloudConfig.dbUrl) {
-                badge.textContent = `☁️ Cloud (${cloudConfig.room})`;
+                badge.textContent = `☁️ Firebase (${cloudConfig.room})`;
                 badge.style.color = 'var(--up-green)';
-                summary.innerHTML = `
-                    • Lokal xotira (<code>localStorage</code>): <strong>Faol</strong><br>
-                    • Brauzer tablararo sinxronlash: <strong>Faol</strong><br>
-                    • Tashqi bulut/Firebase: <strong style="color:var(--up-green);">Ulangan (${escapeHTML(cloudConfig.room)})</strong>
-                `;
             } else {
                 badge.textContent = '🔄 Lokal + Tab Sync';
                 badge.style.color = '#93c5fd';
-                summary.innerHTML = `
-                    • Lokal xotira (<code>localStorage</code>): <strong>Faol</strong><br>
-                    • Brauzer tablararo sinxronlash: <strong>Faol</strong><br>
-                    • Tashqi bulut/Firebase: <strong>Sozlanmagan (ixtiyoriy)</strong>
-                `;
             }
         }
 
@@ -1826,7 +2394,7 @@
                     body: JSON.stringify(data)
                 });
             } catch (err) {
-                console.warn('Cloud yuborishda xatolik:', err);
+                console.warn('Firebase yuborishda xatolik:', err);
             }
         }
 
@@ -1839,192 +2407,35 @@
                     if (annObj && typeof annObj === 'object') {
                         const list = Object.values(annObj);
                         const latest = list[list.length - 1];
-                        if (latest && latest.text && (!persistentOwnerAnnouncement || latest.updatedAt > (persistentOwnerAnnouncement.updatedAt || 0))) {
+                        if (latest && latest.text && (!persistentAdminAnnouncement || latest.updatedAt > (persistentAdminAnnouncement.updatedAt || 0))) {
                             applyAnnouncement(latest, false, false);
-                            saveState();
                         }
                     }
                 }
+
+                const chatRes = await fetch(`${cloudConfig.dbUrl}/${encodeURIComponent(cloudConfig.room)}/chat.json`);
+                if (chatRes.ok) {
+                    const chatObj = await chatRes.json();
+                    if (chatObj && typeof chatObj === 'object') {
+                        const messages = Object.values(chatObj);
+                        let addedAny = false;
+                        messages.forEach(m => {
+                            if (m && m.text && m.id && !seenCloudMessageIds.has(m.id) && !chatHistory.some(existing => existing.id === m.id)) {
+                                seenCloudMessageIds.add(m.id);
+                                appendChat(m, false, false);
+                                addedAny = true;
+                            }
+                        });
+                        if (addedAny) saveState();
+                    }
+                }
             } catch (err) {
-                console.warn('Cloud o‘qishda xatolik:', err);
+                console.warn('Firebase o‘qishda xatolik:', err);
             }
         }
 
         // ==========================================
-        // 10. OWNER SHAXSIY POZITSIYALARI
-        // ==========================================
-        function openOwnerPosition(side) {
-            if (isFrozen) {
-                showToast("Bozor muzlatilgan!", "error");
-                return;
-            }
-            const amt = parseFloat(document.getElementById('tradeAmountInput').value);
-            const lev = parseInt(document.getElementById('tradeLeverageSelect').value);
-            if (isNaN(amt) || amt <= 0 || amt > ownerBalance) {
-                showToast("Summa noto'g'ri yoki balans yetarli emas!", "error");
-                return;
-            }
-            ownerBalance -= amt;
-            const a = assets[activeKey];
-            ownerPositions.push({
-                id: Date.now(),
-                key: activeKey,
-                side,
-                margin: amt,
-                lev,
-                entry: a.price,
-                pnl: 0
-            });
-            showToast(`${a.name} bo'yicha ${side} (${lev}x) ochildi!`, 'success');
-            updateUI();
-            renderPositions();
-            saveState();
-        }
-
-        function updatePositionsPnL() {
-            ownerPositions.forEach(p => {
-                const cur = assets[p.key].price;
-                const diff = (cur - p.entry) / p.entry;
-                p.pnl = p.margin * p.lev * diff * (p.side === 'LONG' ? 1 : -1);
-            });
-            renderPositions();
-        }
-
-        function closePosition(id) {
-            const idx = ownerPositions.findIndex(p => p.id === id);
-            if (idx === -1) return;
-            const p = ownerPositions[idx];
-            ownerBalance += Math.max(0, p.margin + p.pnl);
-            ownerPositions.splice(idx, 1);
-            showToast(`Pozitsiya yopildi: ${p.pnl >= 0 ? '+' : ''}${formatUSD(p.pnl)}`, p.pnl >= 0 ? 'success' : 'error');
-            updateUI();
-            renderPositions();
-            saveState();
-        }
-
-        function renderPositions() {
-            const wrap = document.getElementById('ownerPositionsWrap');
-            const list = document.getElementById('ownerPositionsList');
-            if (ownerPositions.length === 0) {
-                wrap.style.display = 'none';
-                return;
-            }
-            wrap.style.display = 'block';
-            list.innerHTML = ownerPositions.map(p => `
-                <div style="display:flex;justify-content:space-between;align-items:center;background:var(--bg-main);padding:7px 10px;border-radius:9px;border:1px solid var(--border-dark);font-family:var(--font-mono);font-size:11px;">
-                    <div>
-                        <span style="color:${p.side === 'LONG' ? 'var(--up-green)' : 'var(--down-red)'};font-weight:800;">${p.side} ${p.lev}x</span>
-                        <strong style="margin-left:6px;">${p.key}</strong>
-                        <span style="color:var(--text-muted);margin-left:6px;">($${Math.round(p.margin).toLocaleString()})</span>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:10px;">
-                        <strong style="color:${p.pnl >= 0 ? 'var(--up-green)' : 'var(--down-red)'};">${p.pnl >= 0 ? '+' : ''}${formatUSD(p.pnl)}</strong>
-                        <button class="btn" style="background:var(--bg-hover);color:#fff;padding:4px 8px;font-size:10px;" onclick="closePosition(${p.id})">Yopish</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // ==========================================
-        // 11. ODAMLAR RO'YXATI VA MODAL
-        // ==========================================
-        function renderTraders() {
-            const q = document.getElementById('traderSearchInput').value.toLowerCase();
-            const list = document.getElementById('tradersList');
-            const filtered = traders.filter(t => t.name.toLowerCase().includes(q));
-
-            list.innerHTML = filtered.map(t => `
-                <div class="trader-item ${t.banned ? 'banned' : ''}">
-                    <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-                        <div class="avatar" style="background:${t.color};">${t.name[0]}</div>
-                        <div style="min-width:0;">
-                            <div style="font-weight:700;font-size:12px;display:flex;align-items:center;gap:5px;">
-                                <span>${t.name}</span>
-                                <span style="font-size:9px;color:${t.banned ? 'var(--down-red)' : 'var(--text-muted)'};background:var(--bg-card);padding:1px 5px;border-radius:4px;">
-                                    ${t.banned ? 'BAN' : t.tag}
-                                </span>
-                            </div>
-                            <div style="font-size:10px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${t.lastAction}</div>
-                        </div>
-                    </div>
-
-                    <div style="text-align:right;font-family:var(--font-mono);">
-                        <div style="font-size:12px;font-weight:700;">$${Math.round(t.balance).toLocaleString()}</div>
-                        <div style="font-size:10px;color:${t.pnl >= 0 ? 'var(--up-green)' : 'var(--down-red)'};">${t.pnl >= 0 ? '+' : ''}${Math.round(t.pnl)}$</div>
-                    </div>
-
-                    <div style="display:flex;justify-content:flex-end;gap:4px;">
-                        <button class="btn" style="background:var(--up-green-bg);color:var(--up-green);padding:4px 7px;font-size:10px;" onclick="quickBonus(${t.id})">+$500</button>
-                        <button class="btn" style="background:var(--bg-card);color:#fff;padding:4px 7px;font-size:10px;" onclick="openModal(${t.id})">⚙️</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function quickBonus(id) {
-            const t = traders.find(x => x.id === id);
-            if (!t) return;
-            t.balance += 500;
-            showToast(`${t.name}ga +$500 bonus berildi!`, 'success');
-            renderTraders();
-            saveState();
-        }
-
-        function openModal(id) {
-            selectedTraderId = id;
-            const t = traders.find(x => x.id === id);
-            if (!t) return;
-            document.getElementById('modalAvatar').style.background = t.color;
-            document.getElementById('modalAvatar').textContent = t.name[0];
-            document.getElementById('modalName').textContent = `${t.name} (${t.tag})`;
-            document.getElementById('modalStatus').textContent = t.banned ? 'Bloklangan' : 'Faol treyder';
-            document.getElementById('modalStatus').style.color = t.banned ? 'var(--down-red)' : 'var(--up-green)';
-            document.getElementById('modalBalance').textContent = formatUSD(t.balance);
-            document.getElementById('modalPnl').textContent = `${t.pnl >= 0 ? '+' : ''}${formatUSD(t.pnl)}`;
-            document.getElementById('modalPnl').style.color = t.pnl >= 0 ? 'var(--up-green)' : 'var(--down-red)';
-            document.getElementById('modalBanBtn').textContent = t.banned ? '✅ Blokdan chiqarish' : '🚫 Bloklash (Ban)';
-            document.getElementById('traderModal').classList.remove('hidden');
-        }
-
-        function closeModal() {
-            document.getElementById('traderModal').classList.add('hidden');
-            selectedTraderId = null;
-        }
-
-        function giftSelectedTrader(amt) {
-            const t = traders.find(x => x.id === selectedTraderId);
-            if (!t) return;
-            t.balance += amt;
-            showToast(`${t.name}ga +$${amt.toLocaleString()} berildi!`, 'success');
-            openModal(t.id);
-            renderTraders();
-            saveState();
-        }
-
-        function toggleBanSelectedTrader() {
-            const t = traders.find(x => x.id === selectedTraderId);
-            if (!t) return;
-            t.banned = !t.banned;
-            showToast(t.banned ? `${t.name} bloklandi!` : `${t.name} blokdan chiqarildi!`, t.banned ? 'error' : 'success');
-            openModal(t.id);
-            renderTraders();
-            saveState();
-        }
-
-        function zeroSelectedTrader() {
-            const t = traders.find(x => x.id === selectedTraderId);
-            if (!t) return;
-            ownerTreasury += t.balance;
-            t.balance = 0;
-            updateUI();
-            showToast(`${t.name} balansi 0 qilindi va xazinaga o'tkazildi!`, 'info');
-            openModal(t.id);
-            renderTraders();
-            saveState();
-        }
-
-        // ==========================================
-        // 12. UI VA CANVAS GRAFIK CHIZISH
+        // 11. UI VA CANVAS GRAFIK CHIZISH
         // ==========================================
         function renderAssetTabs() {
             const wrap = document.getElementById('assetTabs');
@@ -2045,25 +2456,27 @@
         function switchAsset(k) {
             activeKey = k;
             resetLiveCandle();
-            updateUI();
+            updateHeaderAndMarketUI();
             drawChart();
             saveState();
         }
 
         function setChartMode(mode) {
             chartMode = mode;
-            document.getElementById('btnModeCandle').className = mode === 'candle' ? 'btn btn-gold' : 'btn';
-            document.getElementById('btnModeCandle').style.background = mode === 'candle' ? 'var(--gold)' : 'var(--bg-hover)';
-            document.getElementById('btnModeCandle').style.color = mode === 'candle' ? '#0b0e11' : 'var(--text-muted)';
+            const cBtn = document.getElementById('btnModeCandle');
+            const lBtn = document.getElementById('btnModeLine');
+            cBtn.className = mode === 'candle' ? 'btn btn-gold' : 'btn';
+            cBtn.style.background = mode === 'candle' ? 'var(--gold)' : 'var(--bg-hover)';
+            cBtn.style.color = mode === 'candle' ? '#0b0e11' : 'var(--text-muted)';
 
-            document.getElementById('btnModeLine').className = mode === 'line' ? 'btn btn-gold' : 'btn';
-            document.getElementById('btnModeLine').style.background = mode === 'line' ? 'var(--gold)' : 'var(--bg-hover)';
-            document.getElementById('btnModeLine').style.color = mode === 'line' ? '#0b0e11' : 'var(--text-muted)';
+            lBtn.className = mode === 'line' ? 'btn btn-gold' : 'btn';
+            lBtn.style.background = mode === 'line' ? 'var(--gold)' : 'var(--bg-hover)';
+            lBtn.style.color = mode === 'line' ? '#0b0e11' : 'var(--text-muted)';
             drawChart();
             saveState();
         }
 
-        function updateUI() {
+        function updateHeaderAndMarketUI() {
             const a = assets[activeKey];
             document.getElementById('assetIconBig').textContent = a.icon;
             document.getElementById('assetTitleBig').textContent = a.name;
@@ -2080,18 +2493,26 @@
             chEl.textContent = `${pct >= 0 ? '+' : ''}${pct}%`;
             chEl.style.color = pct >= 0 ? 'var(--up-green)' : 'var(--down-red)';
 
-            document.getElementById('ownerBalanceHeader').textContent = formatUSD(ownerBalance);
-            document.getElementById('ownerTerminalBal').textContent = formatUSD(ownerBalance);
-            document.getElementById('ownerTreasuryHeader').textContent = formatUSD(ownerTreasury);
             document.getElementById('marketVolumeText').textContent = '$' + Math.round(totalVolume).toLocaleString();
+
+            if (activeSessionUsername) {
+                const activeBal = getActiveBalance();
+                document.getElementById('activeBalanceHeader').textContent = formatUSD(activeBal);
+                document.getElementById('personalTerminalBal').textContent = formatUSD(activeBal);
+                if (isCurrentUserAdmin()) {
+                    document.getElementById('adminTreasuryHeader').textContent = formatUSD(adminState.treasury);
+                }
+            }
 
             renderAssetTabs();
         }
 
         function drawChart() {
             const canvas = document.getElementById('tradingCanvas');
-            if (!canvas) return;
+            if (!canvas || !canvas.parentElement) return;
             const box = canvas.parentElement.getBoundingClientRect();
+            if (box.width <= 0 || box.height <= 0) return;
+
             const dpr = window.devicePixelRatio || 1;
             canvas.width = box.width * dpr;
             canvas.height = box.height * dpr;
@@ -2206,8 +2627,18 @@
             ctx.fillText(formatAxisPrice(a.price), chartW + 6, curY + 4);
         }
 
+        function refreshAllViews() {
+            updateHeaderAndMarketUI();
+            renderRegisteredUsers();
+            renderPersonalPositions();
+            renderPersonalHistory();
+            rebuildChatBox();
+            renderPinnedAdminStrip();
+            drawChart();
+        }
+
         // ==========================================
-        // 13. YORDAMCHI FUNKSIYALAR VA ISHGA TUSHIRISH
+        // 12. YORDAMCHI FUNKSIYALAR VA ISHGA TUSHIRISH
         // ==========================================
         function setNews(txt) {
             document.getElementById('newsTickerText').textContent = txt;
@@ -2233,20 +2664,13 @@
             }, 3000);
         }
 
-        function escapeHTML(str) {
-            const d = document.createElement('div');
-            d.textContent = String(str);
-            return d.innerHTML;
-        }
-
         document.addEventListener('DOMContentLoaded', () => {
-            const hadSaved = loadState();
+            loadState(false);
             initCandles();
             setChartMode(chartMode);
             syncFreezeUI();
             updateCloudStatusUI();
 
-            // Slayder qiymatlarini sinxronlash
             const feePct = (commissionRate * 100).toFixed(1).replace(/\.0$/, '');
             document.getElementById('commissionSlider').value = commissionRate * 100;
             document.getElementById('feeSliderVal').textContent = `${feePct}%`;
@@ -2256,39 +2680,20 @@
             const names = { 1: 'Sokin', 2: 'Past', 3: 'O\'rtacha', 4: 'Yuqori', 5: 'Shiddatli' };
             document.getElementById('volSliderVal').textContent = names[volatilityLevel] || 'O\'rtacha';
 
-            updateUI();
-            renderTraders();
-            renderPositions();
-            drawChart();
-
-            // Sahifa yuklanishi/yangilanishi bilanoq saqlangan Owner xabarini ko'rsatish
-            if (persistentOwnerAnnouncement && persistentOwnerAnnouncement.text) {
-                renderPinnedOwnerStrip();
-                showTopBanner(persistentOwnerAnnouncement.text, persistentOwnerAnnouncement.time, false);
+            if (persistentAdminAnnouncement && persistentAdminAnnouncement.text) {
+                renderPinnedAdminStrip();
+                showTopBanner(persistentAdminAnnouncement.text, persistentAdminAnnouncement.time, false);
             }
 
-            if (hadSaved && chatHistory.length > 0) {
-                chatHistory.forEach(item => renderChatNode(item));
-            } else {
-                appendChat({
-                    sender: '👑 OWNER',
-                    text: 'Xush kelibsiz! Bozor jonli yurmoqda, hammaga omad!',
-                    mode: 'owner',
-                    time: nowTime()
-                });
-                setTimeout(() => postRandomTraderChat('general'), 300);
-                setTimeout(() => postRandomTraderChat('general'), 700);
-            }
-
-            for (let i = 0; i < 6; i++) simulateTraderTrade();
+            syncAuthScreen();
+            refreshAllViews();
 
             if (cloudConfig.dbUrl) {
                 pullCloudData();
-                setInterval(pullCloudData, 6000);
+                setInterval(pullCloudData, 5000);
             }
 
             setInterval(stepMarket, 800);
-            setInterval(renderTraders, 2000);
         });
 
         window.addEventListener('resize', drawChart);
