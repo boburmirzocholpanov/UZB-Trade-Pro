@@ -18,7 +18,6 @@
             --down-red: #f6465d;
             --down-red-bg: rgba(246, 70, 93, 0.14);
             --gold: #fcd535;
-            --gold-dark: #d9b310;
             --gold-bg: rgba(252, 213, 53, 0.15);
             --blue: #3b82f6;
             --cyan: #22d3ee;
@@ -46,7 +45,6 @@
 
         .hidden { display: none !important; }
 
-        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: var(--bg-main); }
         ::-webkit-scrollbar-thumb { background: var(--border-dark); border-radius: 4px; }
@@ -69,10 +67,9 @@
         .flash-minus { animation: flashRedAnim 1.1s ease-out; }
         .flash-gold { animation: flashGoldAnim 1.1s ease-out; }
 
-        /* Top Admin Announcement Banner */
+        /* Top Dropdown Admin Announcement Banner */
         @keyframes dropBanner {
             0% { transform: translate(-50%, -130%); opacity: 0; }
-            12% { transform: translate(-50%, 0); opacity: 1; }
             100% { transform: translate(-50%, 0); opacity: 1; }
         }
         .admin-top-banner {
@@ -92,7 +89,7 @@
             align-items: center;
             gap: 14px;
         }
-        .admin-top-banner.animate { animation: dropBanner 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .admin-top-banner.animate { animation: dropBanner 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
         /* Persistent Top Notice Strip */
         .pinned-admin-strip {
@@ -160,9 +157,14 @@
             font-weight: 700;
         }
         .active-account-badge.is-admin {
-            border-color: rgba(252, 213, 53, 0.65);
-            background: rgba(252, 213, 53, 0.1);
+            border-color: rgba(252, 213, 53, 0.7);
+            background: rgba(252, 213, 53, 0.12);
             color: var(--gold);
+        }
+        .active-account-badge.is-helper {
+            border-color: rgba(168, 85, 247, 0.7);
+            background: rgba(168, 85, 247, 0.14);
+            color: #e9d5ff;
         }
         .active-account-badge.is-user {
             border-color: rgba(59, 130, 246, 0.55);
@@ -251,11 +253,6 @@
             box-shadow: 0 0 8px var(--up-green);
             animation: pulseDot 1.2s infinite;
         }
-        .live-dot.frozen {
-            background: var(--cyan);
-            box-shadow: 0 0 8px var(--cyan);
-            animation: none;
-        }
         @keyframes pulseDot {
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.4; transform: scale(1.25); }
@@ -311,7 +308,7 @@
             grid-template-columns: 1.4fr 1fr;
             gap: 14px;
             padding: 14px;
-            max-width: 1640px;
+            max-width: 1660px;
             width: 100%;
             margin: 0 auto;
             flex: 1;
@@ -354,7 +351,7 @@
         .canvas-wrap {
             position: relative;
             width: 100%;
-            height: 320px;
+            height: 315px;
             background: var(--bg-main);
             border: 1px solid var(--border-dark);
             border-radius: 12px;
@@ -495,19 +492,6 @@
         }
         @media (max-width: 640px) { .trade-row { grid-template-columns: 1fr 1fr; } }
 
-        .pos-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            background: var(--bg-main);
-            border: 1px solid var(--border-dark);
-            border-radius: 10px;
-            padding: 8px 10px;
-            font-family: var(--font-mono);
-            font-size: 11px;
-        }
-
         /* Chat & Feeds */
         .chat-box {
             height: 245px;
@@ -529,6 +513,10 @@
         .chat-msg.admin {
             background: rgba(252, 213, 53, 0.11);
             border-color: rgba(252, 213, 53, 0.55);
+        }
+        .chat-msg.helper {
+            background: rgba(168, 85, 247, 0.12);
+            border-color: rgba(168, 85, 247, 0.55);
         }
         .chat-msg.plus {
             background: rgba(14, 203, 129, 0.12);
@@ -564,26 +552,27 @@
             animation: fadeSlide 0.2s ease-out;
         }
 
-        /* Users List (Admin View) */
+        /* Users List (Admin & Helper View) */
         .users-list {
-            max-height: 270px;
+            max-height: 290px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 6px;
             margin-top: 8px;
         }
         .user-item {
-            display: grid;
-            grid-template-columns: 1.4fr 1fr 0.9fr;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
             align-items: center;
-            padding: 7px 9px;
-            border-radius: 9px;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 10px;
             background: var(--bg-main);
-            border: 1px solid rgba(43, 49, 57, 0.6);
-            gap: 6px;
+            border: 1px solid rgba(43, 49, 57, 0.65);
         }
-        .user-item.banned { opacity: 0.5; }
+        .user-item.banned { opacity: 0.45; }
 
         .avatar {
             width: 28px;
@@ -608,6 +597,16 @@
             background: var(--gold-bg);
             color: var(--gold);
             border: 1px solid rgba(252, 213, 53, 0.45);
+        }
+        .role-tag.helper {
+            background: rgba(168, 85, 247, 0.18);
+            color: #e9d5ff;
+            border: 1px solid rgba(168, 85, 247, 0.5);
+        }
+        .role-tag.vip {
+            background: rgba(14, 203, 129, 0.16);
+            color: var(--up-green);
+            border: 1px solid rgba(14, 203, 129, 0.45);
         }
         .role-tag.user {
             background: rgba(59, 130, 246, 0.15);
@@ -735,7 +734,7 @@
                     <div class="wallet-label">💰 Xazina (Komissiya)</div>
                     <div class="wallet-amount" id="adminTreasuryHeader">$0.00</div>
                 </div>
-                <button class="btn btn-gold" onclick="withdrawTreasury()">Yechish</button>
+                <button id="withdrawTreasuryBtn" class="btn btn-gold" onclick="withdrawTreasury()">Yechish</button>
             </div>
 
             <!-- Logout Button -->
@@ -823,7 +822,7 @@
     <!-- MAIN TRADING WORKSPACE (VISIBLE AFTER LOGIN) -->
     <main id="mainWorkspace" class="workspace hidden">
 
-        <!-- LEFT COLUMN: CHART + ADMIN CONTROLS + PERSONAL TRADE -->
+        <!-- LEFT COLUMN: CHART + ADMIN/HELPER CONTROLS + PERSONAL TRADE -->
         <div class="col-stack">
 
             <!-- LIVE CANDLESTICK CHART CARD -->
@@ -856,1790 +855,1911 @@
 
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11px;">
                     <div style="display:flex;gap:6px;">
-                        <button id="btnModeCandle" class="btn btn-gold" style="padding:4px 10px;font-size:11px;" onclick="setChartMode('candle')">Shamchalar (Candles)</button>
-                        <button id="btnModeLine" class="btn" style="background:var(--bg-hover);color:var(--text-muted);padding:4px 10px;font-size:11px;" onclick="setChartMode('line')">Chiziqli (Line)</button>
+                        <button id="btnCandle" class="btn btn-gold" style="padding:4px 10px;" onclick="setChartMode('candle')">🕯️ Shamchalar</button>
+                        <button id="btnLine" class="btn" style="background:var(--bg-hover);color:var(--text-muted);padding:4px 10px;" onclick="setChartMode('line')">📈 Chiziqli</button>
                     </div>
                     <div style="color:var(--text-muted);font-family:var(--font-mono);">
-                        Grafik tezligi: <strong style="color:var(--up-green);">Jonli (800ms)</strong>
+                        Tezlik: <strong style="color:var(--up-green);">800ms LIVE</strong> | 24s Max: <span id="high24Text" style="color:#fff;">$1,265.00</span> | Min: <span id="low24Text" style="color:#fff;">$1,195.00</span>
                     </div>
                 </div>
 
                 <div class="canvas-wrap">
-                    <canvas id="tradingCanvas"></canvas>
+                    <canvas id="marketCanvas"></canvas>
                     <div id="freezeOverlay" class="freeze-overlay hidden">
-                        <div style="font-size:34px;margin-bottom:6px;">❄️</div>
-                        <div style="font-size:16px;font-weight:800;color:#fff;">BOZOR ADMIN TOMONIDAN MUZLATILDI</div>
-                        <div style="font-size:12px;color:#bae6fd;margin-top:4px;">Bozor ochilguncha kuting</div>
+                        <div style="font-size:32px;margin-bottom:6px;">❄️</div>
+                        <div style="font-size:16px;font-weight:900;color:#67e8f9;">BOZOR VAQTINCHA MUZLATILDI</div>
+                        <div style="font-size:12px;color:#cbd5e1;margin-top:4px;">Admin bozorni qayta ishga tushirguncha narx o'zgarmaydi</div>
                     </div>
                 </div>
             </div>
 
-            <!-- STRICT ADMIN CONTROL PANEL (ONLY FOR boburAdmin) -->
-            <div id="adminControlPanel" class="card card-gold hidden">
+            <!-- ADMIN & YORDAMCHI MARKET CONTROL PANEL -->
+            <div id="adminControlCard" class="card card-gold hidden">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                    <h3 style="font-size:14px;font-weight:800;color:var(--gold);">👑 ADMIN BOSHQARUV PANELI (boburAdmin)</h3>
-                    <span style="font-size:11px;color:var(--text-muted);">To'liq nazorat</span>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <span id="controlPanelIcon" style="font-size:18px;">🎛️</span>
+                        <div>
+                            <h3 id="controlPanelTitle" style="font-size:14px;font-weight:800;">Admin / Yordamchi Bozor Boshqaruvi</h3>
+                            <div id="controlPanelSubtitle" style="font-size:11px;color:var(--text-muted);">Bozor narxi, ommaviy bonus/jarima va umumiy e'lonlarni boshqarish</div>
+                        </div>
+                    </div>
+                    <span id="controlPanelBadge" style="background:var(--gold-bg);color:var(--gold);font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;">ADMIN REJIM</span>
                 </div>
 
-                <button class="btn btn-mega-gold" onclick="addHundredBillionToAdmin()">
-                    💎 O'ZIMGA +$100,000,000,000 QO'SHISH (+100 Mlrd $)
+                <!-- MASS PLUS & MASS MINUS -->
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+                    <button class="btn" style="background:linear-gradient(135deg,#0ecb81,#059669);color:#0b0e11;font-weight:900;padding:11px;font-size:12px;" onclick="triggerMassAction('plus')">
+                        📈 XAMMAGA PLUS (+$1,500)
+                    </button>
+                    <button class="btn" style="background:linear-gradient(135deg,#f6465d,#dc2626);color:#fff;font-weight:900;padding:11px;font-size:12px;" onclick="triggerMassAction('minus')">
+                        📉 XAMMAGA MINUS (-$1,000)
+                    </button>
+                </div>
+
+                <!-- MEGA BUTTON -->
+                <button class="btn btn-mega-gold" onclick="triggerMegaAllOut()">
+                    ⚡ HAMMA NARSANI ISHGA SOLISH (MEGA PUMP + JACKPOT + E'LON)
                 </button>
 
+                <!-- 6 ACTION BUTTONS -->
                 <div class="control-grid">
-                    <button class="ctrl-btn ctrl-green" onclick="manipulateMarket('pump')">
-                        <span>🚀 PUMP (+15%)</span>
-                        <small>Narxni uchirish</small>
+                    <button class="ctrl-btn ctrl-green" onclick="triggerMarketAction('pump')">
+                        <span>🚀 PUMP (+12%)</span>
+                        <small>Bozorni ko'tarish</small>
                     </button>
-
-                    <button class="ctrl-btn ctrl-red" onclick="manipulateMarket('dump')">
-                        <span>📉 DUMP (-15%)</span>
-                        <small>Narxni qulatish</small>
+                    <button class="ctrl-btn ctrl-red" onclick="triggerMarketAction('dump')">
+                        <span>💥 DUMP (-12%)</span>
+                        <small>Bozorni tushirish</small>
                     </button>
-
-                    <button class="ctrl-btn ctrl-green" onclick="massAction('plus')">
-                        <span>🟢 XAMMAGA PLUS (+)</span>
-                        <small>Userlarga +$1,000</small>
+                    <button class="ctrl-btn ctrl-purple" onclick="triggerMarketAction('volatility')">
+                        <span>⚡ SAKRASH</span>
+                        <small>Kuchli tebranish</small>
                     </button>
-
-                    <button class="ctrl-btn ctrl-red" onclick="massAction('minus')">
-                        <span>🔴 XAMMAGA MINUS (-)</span>
-                        <small>Userlardan -20%</small>
+                    <button class="ctrl-btn ctrl-cyan" id="freezeBtn" onclick="toggleMarketFreeze()">
+                        <span id="freezeBtnTitle">❄️ MUZLATISH</span>
+                        <small id="freezeBtnSub">Bozorni to'xtatish</small>
                     </button>
-
-                    <button class="ctrl-btn ctrl-purple" onclick="manipulateMarket('whale')">
-                        <span>🐋 KIT XABARI</span>
-                        <small>Katta FOMO savdo</small>
+                    <button class="ctrl-btn ctrl-green" onclick="triggerMarketAction('airdrop')">
+                        <span>🎁 AIRDROP</span>
+                        <small>Barchaga +$750</small>
                     </button>
-
-                    <button id="freezeToggleBtn" class="ctrl-btn ctrl-cyan" onclick="toggleFreeze()">
-                        <span>❄️ MUZLATISH</span>
-                        <small>Bozorni to'xtatish</small>
+                    <button class="ctrl-btn ctrl-red" onclick="triggerMarketAction('liquidation')">
+                        <span>🔥 LIKVIDATSIYA</span>
+                        <small>Xavfli pozitsiyalar</small>
                     </button>
                 </div>
 
-                <!-- TOP ADMIN ANNOUNCEMENT INPUT -->
-                <div style="background:var(--bg-main);border:1px solid rgba(252,213,53,0.35);border-radius:12px;padding:10px;margin-bottom:10px;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
-                        <label style="font-size:11px;font-weight:700;color:var(--gold);">
-                            📢 Tepadan Admin Xabari Yuborish (Barcha userlarda ko'rinadi):
-                        </label>
-                        <span style="font-size:10px;color:var(--up-green);">✓ Global + Reload</span>
+                <!-- ANNOUNCEMENT BROADCASTER -->
+                <div style="background:rgba(252,213,53,0.06);border:1px solid rgba(252,213,53,0.35);border-radius:12px;padding:10px;margin-bottom:10px;">
+                    <div style="font-size:11px;font-weight:800;color:var(--gold);margin-bottom:6px;">
+                        📢 BARCHA FOYDALANUVCHILARGA TEPADAN ADMIN XABARINI YUBORISH
                     </div>
                     <div style="display:flex;gap:8px;">
-                        <input type="text" id="adminAnnouncementInput" class="input-dark" placeholder="Barcha userlarga ko'rinadigan e'lon yozing..." onkeypress="if(event.key==='Enter') sendTopAdminAnnouncement()">
-                        <button class="btn btn-gold" style="white-space:nowrap;padding:0 16px;" onclick="sendTopAdminAnnouncement()">Yuborish</button>
+                        <input type="text" id="adminAnnouncementInput" class="input-dark" placeholder="Masalan: Bugun 21:00 da VIP turnir! Barchaga omad!" onkeydown="if(event.key==='Enter') sendAdminAnnouncement()">
+                        <button class="btn btn-gold" style="white-space:nowrap;padding:0 16px;" onclick="sendAdminAnnouncement()">Yuborish</button>
                     </div>
                 </div>
 
-                <!-- COMMISSION & VOLATILITY SLIDERS -->
+                <!-- SLIDERS -->
                 <div class="sliders-row">
                     <div>
                         <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
-                            <span>Savdo Komissiyasi (Xazinaga):</span>
-                            <strong id="feeSliderVal" style="color:var(--gold);font-family:var(--font-mono);">1.5%</strong>
+                            <span style="color:var(--text-muted);">Komissiya (Fee)</span>
+                            <strong id="feeSliderLabel" style="color:var(--gold);font-family:var(--font-mono);">1.5%</strong>
                         </div>
-                        <input id="commissionSlider" type="range" min="0" max="10" step="0.5" value="1.5" oninput="updateCommission(this.value)">
+                        <input type="range" id="feeSlider" min="0" max="10" step="0.5" value="1.5" oninput="updateFeeRate(this.value)">
                     </div>
                     <div>
                         <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
-                            <span>Bozor Tezligi / Volatillik:</span>
-                            <strong id="volSliderVal" style="color:var(--cyan);">O'rtacha</strong>
+                            <span style="color:var(--text-muted);">Jonli Tebranish</span>
+                            <strong id="volSliderLabel" style="color:var(--cyan);font-family:var(--font-mono);">O'rtacha (1.0x)</strong>
                         </div>
-                        <input id="volatilitySlider" type="range" min="1" max="5" step="1" value="3" oninput="updateVolatility(this.value)">
+                        <input type="range" id="volSlider" min="0.2" max="3" step="0.2" value="1" oninput="updateVolatility(this.value)">
                     </div>
                 </div>
             </div>
 
-            <!-- PERSONAL TRADING TERMINAL (FOR ACTIVE ACCOUNT) -->
+            <!-- PERSONAL TRADING CARD -->
             <div class="card">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                    <h3 style="font-size:13px;font-weight:800;">💼 SHAXSIY TREYDING (<span id="tradePanelAccountLabel">—</span>)</h3>
-                    <span style="font-size:11px;color:var(--up-green);font-family:var(--font-mono);" id="personalTerminalBal">$0.00</span>
+                    <div>
+                        <h3 style="font-size:14px;font-weight:800;">💼 Shaxsiy Savdo Terminali</h3>
+                        <div style="font-size:11px;color:var(--text-muted);">Joriy aktiv bo'yicha LONG yoki SHORT pozitsiya oching</div>
+                    </div>
+                    <span id="openPositionsCount" style="font-family:var(--font-mono);font-size:11px;color:var(--gold);">0 ta ochiq pozitsiya</span>
                 </div>
 
                 <div class="trade-row">
                     <div>
-                        <label style="font-size:10px;color:var(--text-muted);display:block;margin-bottom:4px;">Summa ($)</label>
-                        <input type="number" id="tradeAmountInput" class="input-dark" value="1000" min="10">
+                        <label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:4px;">Tikiladigan Summa ($)</label>
+                        <input type="number" id="tradeAmountInput" class="input-dark" value="250" min="10" step="10">
                     </div>
                     <div>
-                        <label style="font-size:10px;color:var(--text-muted);display:block;margin-bottom:4px;">Yelka (Leverage)</label>
-                        <select id="tradeLeverageSelect" class="input-dark">
+                        <label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:4px;">Yelka (Leverage)</label>
+                        <select id="tradeLeverageInput" class="input-dark">
                             <option value="1">1x</option>
-                            <option value="5">5x</option>
-                            <option value="10" selected>10x</option>
+                            <option value="5" selected>5x</option>
+                            <option value="10">10x</option>
                             <option value="25">25x</option>
-                            <option value="50">50x</option>
                         </select>
                     </div>
-                    <button class="btn" style="background:var(--up-green);color:#0b0e11;height:36px;font-weight:900;" onclick="openPersonalPosition('LONG')">
-                        📈 SOTIB OLISH (LONG)
+                    <button class="btn" style="background:var(--up-green);color:#0b0e11;font-weight:900;height:38px;" onclick="openPersonalPosition('LONG')">
+                        📈 LONG (O'sish)
                     </button>
-                    <button class="btn" style="background:var(--down-red);color:#fff;height:36px;font-weight:900;" onclick="openPersonalPosition('SHORT')">
-                        📉 SOTISH (SHORT)
+                    <button class="btn" style="background:var(--down-red);color:#fff;font-weight:900;height:38px;" onclick="openPersonalPosition('SHORT')">
+                        📉 SHORT (Tushish)
                     </button>
                 </div>
 
-                <div id="personalPositionsWrap" style="margin-top:12px;">
-                    <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">Ochiq Pozitsiyalaringiz:</div>
-                    <div id="personalPositionsList" style="display:flex;flex-direction:column;gap:6px;">
-                        <div style="font-size:11px;color:var(--text-muted);">Hozircha ochiq pozitsiya yo'q</div>
-                    </div>
-                </div>
+                <div id="positionsContainer" style="margin-top:10px;display:flex;flex-direction:column;gap:6px;"></div>
 
-                <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border-dark);">
-                    <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">Shaxsiy Savdo Tarixi:</div>
-                    <div id="personalTradeHistory" class="history-feed">
-                        <div style="font-size:11px;color:var(--text-muted);">Hali savdo amalga oshirilmagan</div>
+                <!-- PERSONAL TRADE HISTORY -->
+                <div style="margin-top:12px;border-top:1px solid var(--border-dark);padding-top:10px;">
+                    <div style="font-size:11px;font-weight:800;color:var(--text-muted);margin-bottom:6px;">📜 Shaxsiy Savdo Tarixi</div>
+                    <div id="personalHistoryList" class="history-feed">
+                        <div style="color:var(--text-muted);font-size:11px;">Hali yopilgan savdolar yo'q.</div>
                     </div>
                 </div>
             </div>
 
         </div>
 
-        <!-- RIGHT COLUMN: SHARED CHAT + REGISTERED USERS (ADMIN) -->
+        <!-- RIGHT COLUMN: SHARED CHAT + REGISTERED USERS (FOR ADMIN/HELPER) -->
         <div class="col-stack">
 
-            <!-- SHARED MULTI-USER CHAT -->
-            <div class="card" style="border-color:rgba(59,130,246,0.4);">
-                <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--border-dark);">
-                    <div style="display:flex;align-items:center;gap:8px;">
-                        <span class="live-dot"></span>
-                        <h3 style="font-size:14px;font-weight:800;">💬 UMUMIY CHAT</h3>
+            <!-- SHARED MULTI-USER LIVE CHAT -->
+            <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div>
+                        <h3 style="font-size:14px;font-weight:800;">💬 Umumiy Treyderlar Chati</h3>
+                        <div style="font-size:11px;color:var(--text-muted);">Barcha userlar, Yordamchilar va Admin xabarlari hammaga ko'rinadi</div>
                     </div>
-                    <span id="registeredUsersCountBadge" style="font-size:11px;color:#93c5fd;background:var(--bg-main);padding:2px 8px;border-radius:6px;border:1px solid var(--border-dark);">0 user</span>
+                    <span id="chatSenderBadge" class="role-tag user">👤 —</span>
+                </div>
+
+                <!-- QUICK HELPER SELECTOR FOR ADMIN RIGHT IN CHAT -->
+                <div id="chatHelperQuickBar" class="hidden" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.45);display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                    <span style="font-size:11px;font-weight:800;color:#e9d5ff;">🛡️ Yordamchi & Admin Panel:</span>
+                    <select id="chatHelperSelect" class="input-dark" style="flex:1;min-width:140px;padding:5px 8px;font-size:12px;">
+                        <option value="">Chatdagilardan / userlardan tanlang...</option>
+                    </select>
+                    <button class="btn" style="background:var(--up-green);color:#0b0e11;padding:6px 10px;font-size:11px;font-weight:900;" onclick="setSelectedHelperAccess(true)">
+                        🟢 Panel Berish
+                    </button>
+                    <button class="btn" style="background:var(--down-red);color:#fff;padding:6px 10px;font-size:11px;font-weight:900;" onclick="setSelectedHelperAccess(false)">
+                        🔴 Panelni Olib Qo'yish
+                    </button>
+                </div>
+
+                <!-- CHAT PROFANITY CLEANER BAR (ADMIN & YORDAMCHI) -->
+                <div id="chatModerationBar" class="hidden" style="margin-top:8px;padding:7px 10px;border-radius:10px;background:rgba(246,70,93,0.1);border:1px solid rgba(246,70,93,0.4);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
+                    <span style="font-size:11px;font-weight:800;color:#fda4af;">🧹 Chat Nazorati (Admin & Yordamchi):</span>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button class="btn" style="background:rgba(246,70,93,0.22);color:#fecdd3;border-color:rgba(246,70,93,0.5);padding:5px 10px;font-size:11px;" onclick="cleanProfanityInChat()">
+                            🧹 So'kinganlarni Tozalash
+                        </button>
+                        <button id="clearAllChatBtn" class="btn hidden" style="background:var(--bg-hover);color:#cbd5e1;border-color:var(--border-dark);padding:5px 10px;font-size:11px;" onclick="clearAllChatMessages()">
+                            🗑️ Chatni Tozalash
+                        </button>
+                    </div>
                 </div>
 
                 <div id="sharedChatBox" class="chat-box"></div>
 
-                <div style="display:flex;gap:8px;padding-top:8px;border-top:1px solid var(--border-dark);align-items:center;">
-                    <span id="chatSenderBadge" class="role-tag user" style="white-space:nowrap;padding:6px 8px;">👤 USER</span>
-                    <input type="text" id="sharedChatInput" class="input-dark" placeholder="Umumiy chatga yozing..." onkeypress="if(event.key==='Enter') sendSharedChat()">
-                    <button class="btn btn-gold" onclick="sendSharedChat()">Yuborish</button>
+                <div style="display:flex;gap:8px;margin-top:6px;">
+                    <input type="text" id="sharedChatInput" class="input-dark" placeholder="Umumiy chatga xabar yozing..." onkeydown="if(event.key==='Enter') sendSharedChatMessage()">
+                    <button class="btn btn-gold" style="padding:0 16px;" onclick="sendSharedChatMessage()">Yuborish</button>
                 </div>
             </div>
 
-            <!-- REGISTERED USERS MANAGEMENT (ADMIN ONLY) -->
-            <div id="adminUsersCard" class="card hidden" style="flex:1;">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <!-- REGISTERED USERS & YORDAMCHI MANAGEMENT (VISIBLE TO ADMIN & HELPERS) -->
+            <div id="adminUsersCard" class="card card-gold hidden">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
                     <div>
-                        <h3 style="font-size:14px;font-weight:800;">👥 RO'YXATDAN O'TGAN USERLAR</h3>
-                        <div style="font-size:11px;color:var(--text-muted);">Faqat real Sign Up qilgan userlar</div>
+                        <h3 style="font-size:14px;font-weight:800;">👥 Ro'yxatdan O'tgan Userlar & Yordamchilar</h3>
+                        <div style="font-size:11px;color:var(--text-muted);">Admin userlarni <strong>Yordamchi</strong> qilishi, pullik paket berishi yoki balansini o'zgartirishi mumkin</div>
                     </div>
-                    <input type="text" id="userSearchInput" class="input-dark" style="width:130px;padding:5px 9px;font-size:12px;" placeholder="Qidirish..." onkeyup="renderRegisteredUsers()">
-                </div>
-
-                <div style="display:grid;grid-template-columns:1.4fr 1fr 0.9fr;font-size:10px;color:var(--text-muted);font-weight:700;padding:0 8px 6px;border-bottom:1px solid var(--border-dark);">
-                    <div>USER</div>
-                    <div style="text-align:right;">BALANS</div>
-                    <div style="text-align:right;">AMALLAR</div>
+                    <span id="registeredUsersCountBadge" style="font-family:var(--font-mono);font-size:11px;color:var(--gold);font-weight:800;">0 user</span>
                 </div>
 
                 <div id="registeredUsersList" class="users-list"></div>
             </div>
 
-        </div>
+            <!-- SYSTEM / MARKET LOGS -->
+            <div class="card">
+                <div style="font-size:13px;font-weight:800;margin-bottom:6px;">📡 Jonli Tizim va Bozor Harakatlari</div>
+                <div id="marketActivityFeed" class="history-feed"></div>
+            </div>
 
+        </div>
     </main>
 
-    <!-- USER MANAGEMENT MODAL (ADMIN ONLY) -->
-    <div id="userModal" class="modal-backdrop hidden">
+    <!-- USER MANAGEMENT MODAL (ADMIN & HELPER) -->
+    <div id="userManageModal" class="modal-backdrop hidden">
         <div class="modal-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border-dark);">
-                <div style="display:flex;align-items:center;gap:10px;">
-                    <div id="modalAvatar" class="avatar" style="width:36px;height:36px;font-size:15px;background:#3b82f6;">U</div>
-                    <div>
-                        <div id="modalUsername" style="font-weight:800;font-size:15px;">user</div>
-                        <div id="modalStatus" style="font-size:11px;color:var(--up-green);">Faol user</div>
-                    </div>
-                </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <h3 style="font-size:15px;font-weight:800;color:var(--gold);">⚙️ User Boshqaruvi: <span id="modalUserName" style="color:#fff;"></span></h3>
                 <button onclick="closeUserModal()" style="background:none;border:none;color:var(--text-muted);font-size:18px;cursor:pointer;">✕</button>
             </div>
 
-            <div style="background:var(--bg-main);padding:10px;border-radius:10px;margin:12px 0;font-family:var(--font-mono);">
-                <div style="font-size:10px;color:var(--text-muted);">Joriy Balans:</div>
-                <strong id="modalBalance" style="font-size:16px;color:var(--up-green);">$0.00</strong>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;line-height:1.6;">
+                Aloqa/Eslatma: <strong id="modalUserDisplay" style="color:#fff;">—</strong><br>
+                Joriy Rol: <strong id="modalUserRole" style="color:var(--gold);">USER</strong> | Tarif: <strong id="modalUserTier" style="color:var(--up-green);">ODDIY</strong><br>
+                Joriy Balans: <strong id="modalUserBalance" style="color:var(--up-green);font-family:var(--font-mono);">$0.00</strong>
             </div>
 
-            <div style="font-size:11px;font-weight:700;margin-bottom:6px;">Bonus Berish:</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px;">
-                <button class="btn" style="background:var(--up-green-bg);color:var(--up-green);border-color:rgba(14,203,129,0.4);" onclick="giftSelectedUser(1000)">+$1,000</button>
-                <button class="btn" style="background:var(--up-green-bg);color:var(--up-green);border-color:rgba(14,203,129,0.4);" onclick="giftSelectedUser(5000)">+$5,000</button>
-                <button class="btn" style="background:var(--up-green-bg);color:var(--up-green);border-color:rgba(14,203,129,0.4);" onclick="giftSelectedUser(25000)">+$25,000</button>
+            <!-- PROMOTE / DEMOTE HELPER (ONLY MAIN OWNER boburAdmin) -->
+            <div id="helperPromoteSection" style="background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.45);border-radius:12px;padding:10px;margin-bottom:12px;">
+                <div style="font-size:11px;font-weight:800;color:#e9d5ff;margin-bottom:6px;">🛡️ Yordamchi (Co-Admin) Tayinlash (Faqat Asosiy Admin)</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <button class="btn" style="background:var(--purple);color:#fff;font-weight:800;" onclick="setUserHelperStatus(true)">
+                        🛡️ Yordamchi Qilish
+                    </button>
+                    <button class="btn" style="background:var(--bg-hover);color:#cbd5e1;border-color:var(--border-dark);" onclick="setUserHelperStatus(false)">
+                        👤 Oddiy User Qilish
+                    </button>
+                </div>
+            </div>
+
+            <!-- GRANT PAID VIP / PRO TIER -->
+            <div style="background:rgba(252,213,53,0.08);border:1px solid rgba(252,213,53,0.35);border-radius:12px;padding:10px;margin-bottom:12px;">
+                <div style="font-size:11px;font-weight:800;color:var(--gold);margin-bottom:6px;">💎 Maxsus Status / Bonus Berish</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+                    <button class="btn" style="background:rgba(59,130,246,0.2);color:#93c5fd;font-size:11px;" onclick="grantUserTier('PRO', 25000)">⚡ PRO (+$25k)</button>
+                    <button class="btn btn-gold" style="font-size:11px;" onclick="grantUserTier('VIP', 100000)">👑 VIP (+$100k)</button>
+                    <button class="btn" style="background:var(--bg-hover);color:var(--text-muted);font-size:11px;" onclick="grantUserTier('FREE', 0)">Oddiy</button>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-bottom:12px;">
+                <input type="number" id="modalAdjustAmount" class="input-dark" value="1000" min="1">
+                <button class="btn" style="background:var(--up-green);color:#0b0e11;" onclick="adjustModalUserBalance(1)">+ Qo'shish</button>
+                <button class="btn" style="background:var(--down-red);color:#fff;" onclick="adjustModalUserBalance(-1)">- Ayirish</button>
             </div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <button id="modalBanBtn" class="btn" style="background:var(--down-red-bg);color:var(--down-red);border-color:rgba(246,70,93,0.4);" onclick="toggleBanSelectedUser()">
-                    🚫 Bloklash (Ban)
-                </button>
-                <button class="btn" style="background:var(--gold-bg);color:var(--gold);border-color:rgba(252,213,53,0.4);" onclick="zeroSelectedUser()">
-                    💸 Nolga tushirish
-                </button>
+                <button class="btn" style="background:rgba(245,158,11,0.2);color:#fcd34d;border-color:rgba(245,158,11,0.4);" onclick="toggleModalUserBan()">🚫 Bloklash / Ochish</button>
+                <button class="btn" style="background:var(--bg-hover);color:#fff;" onclick="closeUserModal()">Yopish</button>
             </div>
         </div>
     </div>
 
-    <!-- FIREBASE / CLOUD SYNC MODAL -->
+    <!-- FIREBASE CLOUD SYNC MODAL -->
     <div id="cloudModal" class="modal-backdrop hidden">
         <div class="modal-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border-dark);">
-                <h3 style="font-size:15px;font-weight:800;color:#93c5fd;">🌐 Cloud / Firebase Sinxronlash</h3>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <h3 style="font-size:15px;font-weight:800;color:#93c5fd;">🌐 Firebase Realtime Sinxronlash</h3>
                 <button onclick="closeCloudModal()" style="background:none;border:none;color:var(--text-muted);font-size:18px;cursor:pointer;">✕</button>
             </div>
-
-            <p style="font-size:12px;color:#cbd5e1;margin-top:10px;line-height:1.5;">
-                Bir qurilmadagi barcha tab/oynalar darhol avtomatik sinxronlanadi. Turli qurilmalar yoki brauzerlar o'rtasida ham Sign Up userlar, Admin xabarlari va umumiy chat ko'rinishi uchun Firebase Realtime Database URL manzilini kiriting.
+            <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;line-height:1.5;">
+                Bir qurilmada (yoki boshqa tablarda) darhol avtomatik sinxronlash ishlaydi. Turli kompyuter va telefonlar o'rtasida umumiy chat, admin e'lonlari va ro'yxatdan o'tgan userlarni ulash uchun <strong>Firebase Realtime Database URL</strong> kiriting.
             </p>
-
-            <div style="margin-top:12px;">
-                <label style="font-size:11px;font-weight:700;color:var(--gold);display:block;margin-bottom:4px;">Firebase Realtime DB URL:</label>
-                <input type="text" id="firebaseDbUrlInput" class="input-dark" placeholder="https://your-project-default-rtdb.firebaseio.com">
+            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+                <div>
+                    <label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:4px;">Firebase Realtime DB URL</label>
+                    <input type="text" id="firebaseUrlInput" class="input-dark" placeholder="https://your-project-default-rtdb.firebaseio.com">
+                </div>
+                <div>
+                    <label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:4px;">Xona / Kanal nomi</label>
+                    <input type="text" id="firebaseRoomInput" class="input-dark" value="uzb-trade-pro-shared">
+                </div>
             </div>
-
-            <div style="margin-top:10px;">
-                <label style="font-size:11px;font-weight:700;color:#93c5fd;display:block;margin-bottom:4px;">Xona / Kanal nomi:</label>
-                <input type="text" id="syncRoomInput" class="input-dark" value="uzb-trade-pro-shared">
-            </div>
-
-            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
-                <button class="btn" style="background:var(--bg-hover);color:#fff;" onclick="clearCloudConfig()">Tozalash</button>
-                <button class="btn btn-gold" onclick="saveCloudConfig()">Saqlash</button>
+            <div style="display:flex;gap:8px;justify-content:flex-end;">
+                <button class="btn" style="background:var(--down-red-bg);color:var(--down-red);" onclick="clearCloudConfig()">Uzish</button>
+                <button class="btn btn-gold" onclick="saveCloudConfig()">Saqlash va Ulash</button>
             </div>
         </div>
     </div>
 
-    <!-- TOAST NOTIFICATIONS -->
+    <!-- TOAST CONTAINER -->
     <div id="toastWrap" class="toast-wrap"></div>
 
     <script>
-        (function () {
-            'use strict';
+        // ==========================================
+        // 1. CONSTANTS & STORAGE KEYS
+        // ==========================================
+        const ADMIN_USERNAME = 'boburAdmin';
+        const ADMIN_PASSWORD = 'admin12345';
 
-            // Storage & Auth Constants
-            const STORAGE_KEY = 'uzb_trade_pro_strict_multiuser_v1';
-            const SESSION_STORAGE_KEY = 'uzb_trade_pro_active_session_v1';
-            const ADMIN_USERNAME = 'boburAdmin';
-            const ADMIN_PASSWORD = 'admin12345';
-            const ADMIN_INITIAL_BALANCE = 100000000000.00;
-            const USER_INITIAL_BALANCE = 10000.00;
+        const STATE_STORAGE_KEY = 'uzb_trade_pro_shared_v5';
+        const SESSION_STORAGE_KEY = 'uzb_trade_pro_session_v5';
+        const CLOUD_CONFIG_KEY = 'uzb_trade_pro_firebase_cfg_v5';
+        const BAD_WORDS_LIST = [
+            'suka', 'blya', 'blyat', 'nahuy', 'naxuy', 'xuy', 'huy', 'pizda', 'pizdec', 'ebat', 'yiban',
+            'jalab', 'jalap', 'qotoq', 'qotaq', 'am', 'sik', 'siktir', 'dalbayob', 'dolboeb', 'haromi',
+            'xaromi', 'eshak', 'kot', 'gandon', 'lox', 'fuck', 'shit', 'bitch'
+        ];
 
-            // Cross-Tab Broadcast Channel
-            const broadcastChannel = ('BroadcastChannel' in window)
-                ? new BroadcastChannel('uzb_trade_pro_channel_v1')
-                : null;
+        const ASSETS = {
+            UZB: { id: 'UZB', pair: 'UZB / USD', name: "O'zbekiston Raqamli Indeksi", icon: '🇺🇿', price: 1250.00, open24: 1200.00, high24: 1265.00, low24: 1195.00, candles: [] },
+            BTC: { id: 'BTC', pair: 'BTC / USDT', name: 'Bitcoin Spot', icon: '₿', price: 67420.00, open24: 65900.00, high24: 68100.00, low24: 65400.00, candles: [] },
+            ETH: { id: 'ETH', pair: 'ETH / USDT', name: 'Ethereum Network', icon: 'Ξ', price: 3480.00, open24: 3410.00, high24: 3530.00, low24: 3380.00, candles: [] },
+            GOLD: { id: 'GOLD', pair: 'XAU / USD', name: 'Oltin Unsiya (Gold)', icon: '🥇', price: 2385.50, open24: 2360.00, high24: 2395.00, low24: 2352.00, candles: [] }
+        };
 
-            // Application State
-            let activeSessionUsername = null;
-            let adminState = {
-                balance: ADMIN_INITIAL_BALANCE,
-                treasury: 0,
+        let activeAssetId = 'UZB';
+        let chartMode = 'candle';
+        let marketFrozen = false;
+        let feeRate = 1.5;
+        let volatilityMultiplier = 1.0;
+        let adminTreasury = 4850.00;
+        let adminPersonalBalance = 50000.00;
+        let adminPositions = [];
+        let adminTradeHistory = [];
+        let marketVolume = 2840500;
+
+        let currentSession = null; // { username, role: 'ADMIN' | 'USER' }
+        let selectedModalUsername = null;
+        let lastSeenAnnouncementId = null;
+        let lastSeenMassActionId = null;
+        let bannerAutoHideTimer = null;
+
+        let cloudConfig = { url: '', room: 'uzb-trade-pro-shared' };
+
+        let sharedState = {
+            users: [],
+            deletedMessageIds: [],
+            chatMessages: [
+                {
+                    id: 'welcome-msg-1',
+                    sender: ADMIN_USERNAME,
+                    role: 'ADMIN',
+                    tier: 'VIP',
+                    text: 'UZB-Trade Pro terminaliga xush kelibsiz! Sign Up qilib savdoni boshlang va chatga yozing.',
+                    time: '10:00',
+                    type: 'admin'
+                }
+            ],
+            announcement: null,
+            lastMassAction: null,
+            updatedAt: Date.now()
+        };
+
+        // ==========================================
+        // 2. HELPERS & ROLE CHECKS
+        // ==========================================
+        function escapeHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function nowTimeStr() {
+            const d = new Date();
+            return d.toTimeString().slice(0, 5);
+        }
+
+        function formatUSD(num) {
+            const n = Number(num) || 0;
+            return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function isMainAdmin() {
+            return Boolean(currentSession && currentSession.role === 'ADMIN' && currentSession.username === ADMIN_USERNAME);
+        }
+
+        function getCurrentUserRecord() {
+            if (!currentSession || isMainAdmin()) return null;
+            return sharedState.users.find(u => u.username.toLowerCase() === currentSession.username.toLowerCase()) || null;
+        }
+
+        function hasControlAccess() {
+            if (isMainAdmin()) return true;
+            const me = getCurrentUserRecord();
+            return Boolean(me && me.isHelper && !me.banned);
+        }
+
+        function showToast(msg, type = 'info') {
+            const wrap = document.getElementById('toastWrap');
+            if (!wrap) return;
+            const el = document.createElement('div');
+            el.className = `toast ${type}`;
+            el.textContent = msg;
+            wrap.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.25s';
+                setTimeout(() => el.remove(), 260);
+            }, 3400);
+        }
+
+        function triggerFlash(cls) {
+            const body = document.getElementById('appBody');
+            if (!body) return;
+            body.classList.remove('flash-plus', 'flash-minus', 'flash-gold');
+            void body.offsetWidth;
+            body.classList.add(cls);
+        }
+
+        function logMarketActivity(text, color = '#94a3b8') {
+            const feed = document.getElementById('marketActivityFeed');
+            if (!feed) return;
+            const row = document.createElement('div');
+            row.className = 'feed-row';
+            row.innerHTML = `<span style="color:${color};">${escapeHTML(text)}</span><span style="color:var(--text-muted);">${nowTimeStr()}</span>`;
+            feed.prepend(row);
+            while (feed.children.length > 35) feed.lastChild.remove();
+        }
+
+        // ==========================================
+        // 3. STATE PERSISTENCE & FIREBASE SYNC
+        // ==========================================
+        function mergeIncomingState(incoming) {
+            if (!incoming || typeof incoming !== 'object') return;
+
+            if (Array.isArray(incoming.users)) {
+                const userMap = new Map();
+                sharedState.users.forEach(u => {
+                    if (u && u.username) userMap.set(u.username.toLowerCase(), u);
+                });
+                incoming.users.forEach(u => {
+                    if (!u || !u.username) return;
+                    const key = u.username.toLowerCase();
+                    const local = userMap.get(key);
+                    if (!local || (u.updatedAt || 0) >= (local.updatedAt || 0)) {
+                        userMap.set(key, {
+                            positions: [],
+                            history: [],
+                            isHelper: false,
+                            tier: 'FREE',
+                            banned: false,
+                            ...u
+                        });
+                    }
+                });
+                sharedState.users = Array.from(userMap.values());
+            }
+
+            if (Array.isArray(incoming.deletedMessageIds)) {
+                const delSet = new Set([...(sharedState.deletedMessageIds || []), ...incoming.deletedMessageIds]);
+                sharedState.deletedMessageIds = Array.from(delSet).slice(-300);
+            }
+
+            if (Array.isArray(incoming.chatMessages)) {
+                const deletedSet = new Set(sharedState.deletedMessageIds || []);
+                const msgMap = new Map();
+                sharedState.chatMessages.forEach(m => {
+                    if (m && m.id && !deletedSet.has(m.id)) msgMap.set(m.id, m);
+                });
+                incoming.chatMessages.forEach(m => {
+                    if (m && m.id && !deletedSet.has(m.id)) msgMap.set(m.id, m);
+                });
+                sharedState.chatMessages = Array.from(msgMap.values()).slice(-90);
+            }
+
+            if (incoming.announcement !== undefined) {
+                if (incoming.announcement === null && (incoming.updatedAt || 0) >= (sharedState.updatedAt || 0)) {
+                    sharedState.announcement = null;
+                } else if (incoming.announcement && (!sharedState.announcement || (incoming.announcement.timestamp || 0) >= (sharedState.announcement.timestamp || 0))) {
+                    sharedState.announcement = incoming.announcement;
+                }
+            }
+
+            if (incoming.lastMassAction && (!sharedState.lastMassAction || (incoming.lastMassAction.timestamp || 0) > (sharedState.lastMassAction.timestamp || 0))) {
+                sharedState.lastMassAction = incoming.lastMassAction;
+            }
+
+            sharedState.updatedAt = Math.max(sharedState.updatedAt || 0, incoming.updatedAt || 0);
+        }
+
+        function loadSharedState() {
+            try {
+                const raw = localStorage.getItem(STATE_STORAGE_KEY);
+                if (raw) mergeIncomingState(JSON.parse(raw));
+            } catch (e) {
+                console.warn('Local state load error:', e);
+            }
+        }
+
+        function saveSharedState(pushToCloud = false) {
+            sharedState.updatedAt = Date.now();
+            try {
+                localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(sharedState));
+            } catch (e) {
+                console.warn('Local state save error:', e);
+            }
+            if (pushToCloud && cloudConfig.url) {
+                pushCloudData();
+            }
+        }
+
+        function loadCloudConfig() {
+            try {
+                const raw = localStorage.getItem(CLOUD_CONFIG_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    cloudConfig.url = (parsed.url || '').trim().replace(/\/+$/, '');
+                    cloudConfig.room = (parsed.room || 'uzb-trade-pro-shared').trim() || 'uzb-trade-pro-shared';
+                }
+            } catch (e) {}
+            updateSyncBadgeUI();
+        }
+
+        function updateSyncBadgeUI() {
+            const badge = document.getElementById('syncModeBadge');
+            if (!badge) return;
+            if (cloudConfig.url) {
+                badge.textContent = `☁️ Firebase Online (${cloudConfig.room})`;
+                badge.style.color = '#0ecb81';
+            } else {
+                badge.textContent = '🔄 Lokal + Tab Sync';
+                badge.style.color = '#93c5fd';
+            }
+        }
+
+        function openCloudModal() {
+            const urlIn = document.getElementById('firebaseUrlInput');
+            const roomIn = document.getElementById('firebaseRoomInput');
+            if (urlIn) urlIn.value = cloudConfig.url || '';
+            if (roomIn) roomIn.value = cloudConfig.room || 'uzb-trade-pro-shared';
+            document.getElementById('cloudModal')?.classList.remove('hidden');
+        }
+
+        function closeCloudModal() {
+            document.getElementById('cloudModal')?.classList.add('hidden');
+        }
+
+        function saveCloudConfig() {
+            const rawUrl = (document.getElementById('firebaseUrlInput')?.value || '').trim().replace(/\/+$/, '');
+            const rawRoom = (document.getElementById('firebaseRoomInput')?.value || '').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'uzb-trade-pro-shared';
+
+            if (!rawUrl || !rawUrl.startsWith('https://')) {
+                showToast('To\'g\'ri Firebase Realtime Database URL kiriting (https://...)', 'error');
+                return;
+            }
+            cloudConfig = { url: rawUrl, room: rawRoom };
+            localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cloudConfig));
+            updateSyncBadgeUI();
+            closeCloudModal();
+            showToast('Firebase ulandi! Sinxronlash boshlandi...', 'success');
+            pullCloudData().then(() => pushCloudData());
+        }
+
+        function clearCloudConfig() {
+            cloudConfig = { url: '', room: 'uzb-trade-pro-shared' };
+            localStorage.removeItem(CLOUD_CONFIG_KEY);
+            updateSyncBadgeUI();
+            closeCloudModal();
+            showToast('Firebase uzildi. Lokal rejim faol.', 'info');
+        }
+
+        async function pushCloudData() {
+            if (!cloudConfig.url) return;
+            const endpoint = `${cloudConfig.url}/rooms/${encodeURIComponent(cloudConfig.room)}.json`;
+            try {
+                await fetch(endpoint, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(sharedState)
+                });
+            } catch (e) {
+                console.warn('Firebase push error:', e);
+            }
+        }
+
+        async function pullCloudData() {
+            if (!cloudConfig.url) return;
+            const endpoint = `${cloudConfig.url}/rooms/${encodeURIComponent(cloudConfig.room)}.json`;
+            try {
+                const res = await fetch(endpoint, { cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data && typeof data === 'object') {
+                    mergeIncomingState(data);
+                    localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(sharedState));
+                    syncUI();
+                    checkIncomingEvents();
+                }
+            } catch (e) {
+                console.warn('Firebase pull error:', e);
+            }
+        }
+
+        window.addEventListener('storage', (ev) => {
+            if (ev.key === STATE_STORAGE_KEY && ev.newValue) {
+                try {
+                    mergeIncomingState(JSON.parse(ev.newValue));
+                    syncUI();
+                    checkIncomingEvents();
+                } catch (e) {}
+            }
+        });
+
+        // ==========================================
+        // 4. AUTHENTICATION (STRICT ADMIN + SIGNUP)
+        // ==========================================
+        function switchAuthMode(mode) {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const tabLogin = document.getElementById('tabLoginBtn');
+            const tabSignup = document.getElementById('tabSignupBtn');
+            const err = document.getElementById('authErrorMsg');
+            if (err) err.textContent = '';
+
+            if (mode === 'signup') {
+                loginForm?.classList.add('hidden');
+                signupForm?.classList.remove('hidden');
+                tabLogin?.classList.remove('active');
+                tabSignup?.classList.add('active');
+            } else {
+                signupForm?.classList.add('hidden');
+                loginForm?.classList.remove('hidden');
+                tabSignup?.classList.remove('active');
+                tabLogin?.classList.add('active');
+            }
+        }
+
+        function handleSignupSubmit(e) {
+            e.preventDefault();
+            const err = document.getElementById('authErrorMsg');
+            const username = (document.getElementById('signupUsername')?.value || '').trim();
+            const displayName = (document.getElementById('signupDisplayName')?.value || '').trim();
+            const password = document.getElementById('signupPassword')?.value || '';
+            const confirm = document.getElementById('signupPasswordConfirm')?.value || '';
+
+            if (username.length < 3 || !/^[a-zA-Z0-9_.-]+$/.test(username)) {
+                err.textContent = 'Username kamida 3 ta harf/raqamdan iborat bo\'lishi kerak.';
+                return;
+            }
+            if (username.toLowerCase() === ADMIN_USERNAME.toLowerCase()) {
+                err.textContent = 'Bu username band! Boshqa username tanlang.';
+                return;
+            }
+            if (password.length < 6) {
+                err.textContent = 'Parol kamida 6 ta belgidan iborat bo\'lishi kerak.';
+                return;
+            }
+            if (password !== confirm) {
+                err.textContent = 'Parollar bir-biriga mos kelmadi!';
+                return;
+            }
+
+            loadSharedState();
+            const exists = sharedState.users.some(u => u.username.toLowerCase() === username.toLowerCase());
+            if (exists) {
+                err.textContent = 'Bu username allaqachon ro\'yxatdan o\'tgan! Login qiling.';
+                return;
+            }
+
+            const newUser = {
+                username,
+                displayName: displayName || username,
+                password,
+                balance: 10000,
+                isHelper: false,
+                tier: 'FREE',
+                banned: false,
                 positions: [],
-                history: []
-            };
-            let registeredUsers = [];
-            let chatHistory = [];
-            let cloudConfig = {
-                dbUrl: '',
-                room: 'uzb-trade-pro-shared'
-            };
-            let persistentAdminAnnouncement = null;
-            let lastSeenAnnouncementTs = 0;
-            let isFrozen = false;
-            let chartMode = 'candle';
-            let activeKey = 'UZB';
-            let selectedUserId = null;
-            let commissionRate = 1.5;
-            let volatilityLevel = 3;
-            let marketVolume = 2840500;
-            let newsTickerMessage = "Jonli bozor harakati faol. Savdo qilish va chatga yozish uchun hisobingizga kiring.";
-
-            // Market Assets
-            const assets = {
-                UZB: {
-                    key: 'UZB',
-                    name: 'UZB / USD',
-                    sub: "O'zbekiston Raqamli Birja Indeksi",
-                    icon: '🇺🇿',
-                    price: 1250,
-                    open24h: 1200,
-                    vol: 0.009,
-                    candles: []
-                },
-                BTC: {
-                    key: 'BTC',
-                    name: 'BTC / USD',
-                    sub: 'Bitcoin Global Indeksi',
-                    icon: '₿',
-                    price: 68400,
-                    open24h: 66200,
-                    vol: 0.007,
-                    candles: []
-                },
-                GOLD: {
-                    key: 'GOLD',
-                    name: 'GOLD / USD',
-                    sub: 'Oltin Zaxira Indeksi',
-                    icon: '🥇',
-                    price: 2760,
-                    open24h: 2735,
-                    vol: 0.004,
-                    candles: []
-                },
-                AI: {
-                    key: 'AI',
-                    name: 'AI-X / USD',
-                    sub: "Sun'iy Intellekt Indeksi",
-                    icon: '🤖',
-                    price: 450,
-                    open24h: 462,
-                    vol: 0.011,
-                    candles: []
-                }
+                history: [],
+                createdAt: Date.now(),
+                updatedAt: Date.now()
             };
 
-            // Formatting & Utility Helpers
-            function nowTime() {
-                return new Date().toTimeString().slice(0, 8);
-            }
+            sharedState.users.push(newUser);
+            addChatEntry(ADMIN_USERNAME, 'ADMIN', 'VIP', `🎉 Yangi treyder @${username} tizimga qo'shildi!`, 'admin');
+            saveSharedState(true);
 
-            function formatUSD(n) {
-                const num = Number(n) || 0;
-                const sign = num < 0 ? '-' : '';
-                return sign + '$' + Math.abs(num).toLocaleString('en-US', {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2
-                });
-            }
+            document.getElementById('signupForm')?.reset();
+            switchAuthMode('login');
+            const loginUserIn = document.getElementById('loginUsername');
+            if (loginUserIn) loginUserIn.value = username;
+            showToast(`@${username} muvaffaqiyatli ro'yxatdan o'tdi! Endi Login qiling.`, 'success');
+        }
 
-            function formatPrice(p) {
-                const num = Number(p) || 0;
-                if (num >= 1000) {
-                    return '$' + num.toLocaleString('en-US', {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2
-                    });
-                }
-                return '$' + num.toFixed(2);
-            }
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const err = document.getElementById('authErrorMsg');
+            const username = (document.getElementById('loginUsername')?.value || '').trim();
+            const password = document.getElementById('loginPassword')?.value || '';
 
-            function escapeHTML(s) {
-                const div = document.createElement('div');
-                div.textContent = String(s == null ? '' : s);
-                return div.innerHTML;
-            }
-
-            async function hashPassword(pw) {
-                try {
-                    if (window.crypto && window.crypto.subtle) {
-                        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(pw)));
-                        return Array.from(new Uint8Array(buf))
-                            .map(b => b.toString(16).padStart(2, '0'))
-                            .join('');
-                    }
-                } catch (_) {}
-                return 'plain_' + String(pw);
-            }
-
-            function showToast(msg, type = 'info') {
-                const wrap = document.getElementById('toastWrap');
-                if (!wrap) return;
-                const el = document.createElement('div');
-                el.className = `toast ${type}`;
-                el.textContent = msg;
-                wrap.appendChild(el);
-                setTimeout(() => {
-                    if (el.parentNode) el.parentNode.removeChild(el);
-                }, 3400);
-            }
-
-            function triggerFlash(className) {
-                const body = document.getElementById('appBody');
-                if (!body) return;
-                body.classList.remove('flash-plus', 'flash-minus', 'flash-gold');
-                void body.offsetWidth;
-                body.classList.add(className);
-                setTimeout(() => body.classList.remove(className), 1150);
-            }
-
-            // Initialize Candle Series for All Assets
-            function initCandles() {
-                Object.values(assets).forEach(asset => {
-                    if (Array.isArray(asset.candles) && asset.candles.length > 0) return;
-                    let base = asset.price * 0.96;
-                    const list = [];
-                    for (let i = 0; i < 42; i++) {
-                        const open = base;
-                        const delta = (Math.random() - 0.48) * asset.vol * open;
-                        const close = Math.max(1, open + delta);
-                        const high = Math.max(open, close) * (1 + Math.random() * 0.004);
-                        const low = Math.min(open, close) * (1 - Math.random() * 0.004);
-                        list.push({ open, high, low, close });
-                        base = close;
-                    }
-                    asset.price = list[list.length - 1].close;
-                    asset.candles = list;
-                });
-            }
-
-            // Local Persistence & Cross-Tab Sync
-            function loadLocal() {
-                try {
-                    const raw = localStorage.getItem(STORAGE_KEY);
-                    if (raw) {
-                        const parsed = JSON.parse(raw);
-                        if (parsed && typeof parsed === 'object') {
-                            if (parsed.adminState) {
-                                adminState = {
-                                    balance: typeof parsed.adminState.balance === 'number' ? parsed.adminState.balance : ADMIN_INITIAL_BALANCE,
-                                    treasury: Number(parsed.adminState.treasury) || 0,
-                                    positions: Array.isArray(parsed.adminState.positions) ? parsed.adminState.positions : [],
-                                    history: Array.isArray(parsed.adminState.history) ? parsed.adminState.history : []
-                                };
-                            }
-                            if (Array.isArray(parsed.registeredUsers)) {
-                                registeredUsers = parsed.registeredUsers.filter(u => u && u.username && u.username !== ADMIN_USERNAME);
-                            }
-                            if (Array.isArray(parsed.chatHistory)) {
-                                chatHistory = parsed.chatHistory.slice(-80);
-                            }
-                            if (parsed.cloudConfig) {
-                                cloudConfig = {
-                                    dbUrl: String(parsed.cloudConfig.dbUrl || ''),
-                                    room: String(parsed.cloudConfig.room || 'uzb-trade-pro-shared')
-                                };
-                            }
-                            if (parsed.persistentAdminAnnouncement && parsed.persistentAdminAnnouncement.text) {
-                                persistentAdminAnnouncement = parsed.persistentAdminAnnouncement;
-                                lastSeenAnnouncementTs = Number(persistentAdminAnnouncement.updatedAt) || 0;
-                            }
-                            if (typeof parsed.isFrozen === 'boolean') isFrozen = parsed.isFrozen;
-                            if (typeof parsed.commissionRate === 'number') commissionRate = parsed.commissionRate;
-                            if (typeof parsed.volatilityLevel === 'number') volatilityLevel = parsed.volatilityLevel;
-                            if (typeof parsed.marketVolume === 'number') marketVolume = parsed.marketVolume;
-                            if (typeof parsed.newsTickerMessage === 'string') newsTickerMessage = parsed.newsTickerMessage;
-                        }
-                    }
-                    const sess = sessionStorage.getItem(SESSION_STORAGE_KEY);
-                    if (sess) {
-                        activeSessionUsername = sess;
-                    }
-                } catch (err) {
-                    console.error('loadLocal error:', err);
-                }
-            }
-
-            function saveLocal(broadcast = true) {
-                try {
-                    if (activeSessionUsername) {
-                        sessionStorage.setItem(SESSION_STORAGE_KEY, activeSessionUsername);
-                    } else {
-                        sessionStorage.removeItem(SESSION_STORAGE_KEY);
-                    }
-
-                    const payload = {
-                        adminState,
-                        registeredUsers,
-                        chatHistory: chatHistory.slice(-80),
-                        cloudConfig,
-                        persistentAdminAnnouncement,
-                        isFrozen,
-                        commissionRate,
-                        volatilityLevel,
-                        marketVolume,
-                        newsTickerMessage,
-                        updatedAt: Date.now()
-                    };
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-
-                    if (broadcast && broadcastChannel) {
-                        broadcastChannel.postMessage({ type: 'STATE_SYNC', payload });
-                    }
-                } catch (err) {
-                    console.error('saveLocal error:', err);
-                }
-            }
-
-            function mergeIncomingState(payload) {
-                if (!payload || typeof payload !== 'object') return;
-                try {
-                    if (payload.adminState) {
-                        adminState = {
-                            balance: typeof payload.adminState.balance === 'number' ? payload.adminState.balance : adminState.balance,
-                            treasury: typeof payload.adminState.treasury === 'number' ? payload.adminState.treasury : adminState.treasury,
-                            positions: Array.isArray(payload.adminState.positions) ? payload.adminState.positions : adminState.positions,
-                            history: Array.isArray(payload.adminState.history) ? payload.adminState.history : adminState.history
-                        };
-                    }
-                    if (Array.isArray(payload.registeredUsers)) {
-                        const map = new Map(registeredUsers.map(u => [u.username.toLowerCase(), u]));
-                        payload.registeredUsers.forEach(u => {
-                            if (u && u.username && u.username !== ADMIN_USERNAME) {
-                                const prev = map.get(u.username.toLowerCase()) || {};
-                                map.set(u.username.toLowerCase(), { ...prev, ...u });
-                            }
-                        });
-                        registeredUsers = Array.from(map.values());
-                    }
-                    if (Array.isArray(payload.chatHistory)) {
-                        const map = new Map(chatHistory.map(m => [m.id || `${m.time}_${m.sender}_${m.text}`, m]));
-                        payload.chatHistory.forEach(m => {
-                            if (m && m.text) {
-                                const key = m.id || `${m.time}_${m.sender}_${m.text}`;
-                                map.set(key, m);
-                            }
-                        });
-                        chatHistory = Array.from(map.values()).slice(-80);
-                    }
-                    if (typeof payload.isFrozen === 'boolean') isFrozen = payload.isFrozen;
-                    if (typeof payload.commissionRate === 'number') commissionRate = payload.commissionRate;
-                    if (typeof payload.volatilityLevel === 'number') volatilityLevel = payload.volatilityLevel;
-                    if (typeof payload.marketVolume === 'number') marketVolume = payload.marketVolume;
-                    if (typeof payload.newsTickerMessage === 'string') newsTickerMessage = payload.newsTickerMessage;
-
-                    if (payload.persistentAdminAnnouncement && payload.persistentAdminAnnouncement.text) {
-                        const ts = Number(payload.persistentAdminAnnouncement.updatedAt) || 0;
-                        persistentAdminAnnouncement = payload.persistentAdminAnnouncement;
-                        if (ts > lastSeenAnnouncementTs) {
-                            lastSeenAnnouncementTs = ts;
-                            showTopBanner(
-                                persistentAdminAnnouncement.text,
-                                persistentAdminAnnouncement.time || nowTime(),
-                                true
-                            );
-                        }
-                    } else if (payload.persistentAdminAnnouncement === null) {
-                        persistentAdminAnnouncement = null;
-                    }
-                } catch (err) {
-                    console.error('mergeIncomingState error:', err);
-                }
-            }
-
-            // Firebase Realtime Database Integration
-            function getCloudBase() {
-                if (!cloudConfig || !cloudConfig.dbUrl) return '';
-                const cleanUrl = String(cloudConfig.dbUrl).trim().replace(/\/+$/, '');
-                const cleanRoom = encodeURIComponent(String(cloudConfig.room || 'uzb-trade-pro-shared').trim());
-                if (!/^https?:\/\//i.test(cleanUrl)) return '';
-                return `${cleanUrl}/rooms/${cleanRoom}`;
-            }
-
-            function updateCloudStatusUI(modeText) {
-                const badge = document.getElementById('syncModeBadge');
-                if (!badge) return;
-                if (modeText) {
-                    badge.textContent = modeText;
-                    badge.style.color = '#34d399';
+            if (username === ADMIN_USERNAME) {
+                if (password !== ADMIN_PASSWORD) {
+                    err.textContent = 'Admin paroli noto\'g\'ri!';
                     return;
                 }
-                if (getCloudBase()) {
-                    badge.textContent = `☁️ Firebase (${cloudConfig.room})`;
-                    badge.style.color = '#34d399';
+                currentSession = { username: ADMIN_USERNAME, role: 'ADMIN' };
+                localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentSession));
+                err.textContent = '';
+                enterWorkspace();
+                showToast('👑 Asosiy Admin sifatida tizimga kirdingiz!', 'success');
+                return;
+            }
+
+            loadSharedState();
+            const found = sharedState.users.find(u => u.username.toLowerCase() === username.toLowerCase());
+            if (!found) {
+                err.textContent = 'Bunday foydalanuvchi topilmadi! Avval SIGN UP qiling.';
+                return;
+            }
+            if (found.password !== password) {
+                err.textContent = 'Parol noto\'g\'ri!';
+                return;
+            }
+            if (found.banned) {
+                err.textContent = 'Sizning hisobingiz Admin tomonidan bloklangan!';
+                return;
+            }
+
+            currentSession = { username: found.username, role: 'USER' };
+            localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentSession));
+            err.textContent = '';
+            enterWorkspace();
+            showToast(`Xush kelibsiz, @${found.username}!`, 'success');
+        }
+
+        function restoreSession() {
+            try {
+                const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (!parsed || !parsed.username) return;
+                if (parsed.username === ADMIN_USERNAME && parsed.role === 'ADMIN') {
+                    currentSession = parsed;
+                    enterWorkspace();
+                    return;
+                }
+                const found = sharedState.users.find(u => u.username.toLowerCase() === parsed.username.toLowerCase());
+                if (found && !found.banned) {
+                    currentSession = { username: found.username, role: 'USER' };
+                    enterWorkspace();
                 } else {
-                    badge.textContent = '🔄 Lokal + Tab Sync';
-                    badge.style.color = '#93c5fd';
+                    localStorage.removeItem(SESSION_STORAGE_KEY);
                 }
+            } catch (e) {}
+        }
+
+        function logoutAccount() {
+            currentSession = null;
+            localStorage.removeItem(SESSION_STORAGE_KEY);
+            document.getElementById('mainWorkspace')?.classList.add('hidden');
+            document.getElementById('authSection')?.classList.remove('hidden');
+            document.getElementById('activeAccountIndicator')?.classList.add('hidden');
+            document.getElementById('userBalanceBox')?.classList.add('hidden');
+            document.getElementById('adminTreasuryBox')?.classList.add('hidden');
+            document.getElementById('logoutBtn')?.classList.add('hidden');
+            showToast('Hisobdan chiqdingiz.', 'info');
+        }
+
+        function enterWorkspace() {
+            document.getElementById('authSection')?.classList.add('hidden');
+            document.getElementById('mainWorkspace')?.classList.remove('hidden');
+            document.getElementById('activeAccountIndicator')?.classList.remove('hidden');
+            document.getElementById('userBalanceBox')?.classList.remove('hidden');
+            document.getElementById('logoutBtn')?.classList.remove('hidden');
+            syncUI();
+            resizeMarketCanvas();
+            drawMarketChart();
+        }
+
+        // ==========================================
+        // 5. ADMIN & YORDAMCHI MARKET CONTROLS
+        // ==========================================
+        function addChatEntry(sender, role, tier, text, type = 'normal') {
+            sharedState.chatMessages.push({
+                id: 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+                sender,
+                role,
+                tier,
+                text,
+                time: nowTimeStr(),
+                type
+            });
+            if (sharedState.chatMessages.length > 90) {
+                sharedState.chatMessages = sharedState.chatMessages.slice(-90);
+            }
+        }
+
+        function triggerMassAction(kind) {
+            if (!hasControlAccess()) return;
+            const actor = isMainAdmin() ? ADMIN_USERNAME : `@${currentSession.username} (Yordamchi)`;
+            const delta = kind === 'plus' ? 1500 : -1000;
+
+            sharedState.users.forEach(u => {
+                if (!u.banned) {
+                    u.balance = Math.max(0, (Number(u.balance) || 0) + delta);
+                    u.updatedAt = Date.now();
+                }
+            });
+
+            if (isMainAdmin()) {
+                adminPersonalBalance = Math.max(0, adminPersonalBalance + delta);
             }
 
-            async function pushCloudData(col, item) {
-                const base = getCloudBase();
-                if (!base) return false;
-                try {
-                    if (col === 'users' && item && item.username) {
-                        const key = encodeURIComponent(String(item.username).toLowerCase());
-                        const res = await fetch(`${base}/users/${key}.json`, {
-                            method: 'PUT',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify(item)
-                        });
-                        return res.ok;
-                    } else if (col === 'announcements') {
-                        const res = await fetch(`${base}/announcement.json`, {
-                            method: 'PUT',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify(item)
-                        });
-                        return res.ok;
-                    } else if (col === 'chat' && item) {
-                        const safeId = String(item.id || Date.now()).replace(/[.#$[\]/]/g, '_');
-                        const res = await fetch(`${base}/chat/${encodeURIComponent(safeId)}.json`, {
-                            method: 'PUT',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ ...item, id: safeId })
-                        });
-                        return res.ok;
-                    } else if (col === 'market') {
-                        const res = await fetch(`${base}/market.json`, {
-                            method: 'PUT',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify(item)
-                        });
-                        return res.ok;
-                    }
-                    return false;
-                } catch (_) {
-                    return false;
-                }
-            }
+            const msg = kind === 'plus'
+                ? `📈 ${actor} XAMMAGA PLUS (+$1,500) bonus ulashdi!`
+                : `📉 ${actor} XAMMAGA MINUS (-$1,000) jarima qo'lladi!`;
 
-            async function pullCloudData() {
-                const base = getCloudBase();
-                if (!base) {
-                    updateCloudStatusUI();
-                    return false;
-                }
-                try {
-                    const res = await fetch(`${base}.json`, { cache: 'no-store' });
-                    if (!res.ok) {
-                        updateCloudStatusUI('⚠️ Firebase xato');
-                        return false;
-                    }
-                    const data = await res.json();
-                    updateCloudStatusUI();
-                    if (!data || typeof data !== 'object') return true;
-
-                    let changed = false;
-
-                    if (data.users && typeof data.users === 'object') {
-                        const map = new Map(registeredUsers.map(u => [u.username.toLowerCase(), u]));
-                        Object.values(data.users).forEach(remoteUser => {
-                            if (remoteUser && remoteUser.username && remoteUser.username !== ADMIN_USERNAME) {
-                                const lower = remoteUser.username.toLowerCase();
-                                const existing = map.get(lower) || {};
-                                map.set(lower, {
-                                    ...existing,
-                                    ...remoteUser,
-                                    balance: typeof remoteUser.balance === 'number' ? remoteUser.balance : (existing.balance ?? USER_INITIAL_BALANCE),
-                                    positions: Array.isArray(remoteUser.positions) ? remoteUser.positions : (existing.positions || []),
-                                    history: Array.isArray(remoteUser.history) ? remoteUser.history : (existing.history || [])
-                                });
-                                changed = true;
-                            }
-                        });
-                        registeredUsers = Array.from(map.values());
-                    }
-
-                    if (data.announcement && typeof data.announcement === 'object' && data.announcement.text) {
-                        const ts = Number(data.announcement.updatedAt) || 0;
-                        const curTs = persistentAdminAnnouncement ? (Number(persistentAdminAnnouncement.updatedAt) || 0) : 0;
-                        if (ts >= curTs && data.announcement.text !== (persistentAdminAnnouncement && persistentAdminAnnouncement.text)) {
-                            persistentAdminAnnouncement = data.announcement;
-                            changed = true;
-                            if (ts > lastSeenAnnouncementTs) {
-                                lastSeenAnnouncementTs = ts;
-                                showTopBanner(data.announcement.text, data.announcement.time || nowTime(), true);
-                            }
-                        } else if (ts > lastSeenAnnouncementTs) {
-                            persistentAdminAnnouncement = data.announcement;
-                            lastSeenAnnouncementTs = ts;
-                            changed = true;
-                            showTopBanner(data.announcement.text, data.announcement.time || nowTime(), true);
-                        }
-                    } else if (data.announcement === null && persistentAdminAnnouncement !== null) {
-                        persistentAdminAnnouncement = null;
-                        changed = true;
-                    }
-
-                    if (data.chat && typeof data.chat === 'object') {
-                        const map = new Map(chatHistory.map(m => [String(m.id || `${m.time}_${m.sender}_${m.text}`), m]));
-                        Object.values(data.chat).forEach(msg => {
-                            if (msg && msg.text) {
-                                const id = String(msg.id || `${msg.time || ''}_${msg.sender || ''}_${msg.text}`);
-                                if (!map.has(id)) {
-                                    map.set(id, { ...msg, id });
-                                    changed = true;
-                                }
-                            }
-                        });
-                        chatHistory = Array.from(map.values())
-                            .sort((a, b) => (Number(a.ts) || 0) - (Number(b.ts) || 0))
-                            .slice(-80);
-                    }
-
-                    if (data.market && typeof data.market === 'object') {
-                        if (typeof data.market.isFrozen === 'boolean') isFrozen = data.market.isFrozen;
-                        if (typeof data.market.commissionRate === 'number') commissionRate = data.market.commissionRate;
-                        if (typeof data.market.volatilityLevel === 'number') volatilityLevel = data.market.volatilityLevel;
-                        if (typeof data.market.newsTickerMessage === 'string') newsTickerMessage = data.market.newsTickerMessage;
-                    }
-
-                    if (changed) {
-                        saveLocal(false);
-                        syncUI();
-                    }
-                    return true;
-                } catch (_) {
-                    updateCloudStatusUI('⚠️ Ulanish xatosi');
-                    return false;
-                }
-            }
-
-            // Authentication: Login & Sign Up
-            window.switchAuthMode = function (mode) {
-                const isLogin = mode === 'login';
-                document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
-                document.getElementById('signupForm').classList.toggle('hidden', isLogin);
-                document.getElementById('tabLoginBtn').classList.toggle('active', isLogin);
-                document.getElementById('tabSignupBtn').classList.toggle('active', !isLogin);
-                document.getElementById('authErrorMsg').textContent = '';
+            sharedState.lastMassAction = {
+                id: 'mass-' + Date.now(),
+                kind,
+                delta,
+                actor,
+                timestamp: Date.now()
             };
+            lastSeenMassActionId = sharedState.lastMassAction.id;
 
-            window.handleLoginSubmit = async function (e) {
-                e.preventDefault();
-                const errEl = document.getElementById('authErrorMsg');
-                errEl.textContent = '';
+            addChatEntry(actor, isMainAdmin() ? 'ADMIN' : 'HELPER', 'VIP', msg, kind === 'plus' ? 'plus' : 'minus');
+            triggerFlash(kind === 'plus' ? 'flash-plus' : 'flash-minus');
+            logMarketActivity(msg, kind === 'plus' ? '#0ecb81' : '#f6465d');
+            saveSharedState(true);
+            syncUI();
+            showToast(msg, kind === 'plus' ? 'success' : 'error');
+        }
 
-                const username = document.getElementById('loginUsername').value.trim();
-                const password = document.getElementById('loginPassword').value;
+        function triggerMegaAllOut() {
+            if (!hasControlAccess()) return;
+            const actor = isMainAdmin() ? ADMIN_USERNAME : `@${currentSession.username}`;
+            const asset = ASSETS[activeAssetId];
+            applyPriceJump(asset, 0.18);
 
-                if (!username || !password) {
-                    errEl.textContent = "Username va parolni kiriting!";
-                    return;
+            sharedState.users.forEach(u => {
+                if (!u.banned) {
+                    u.balance = (Number(u.balance) || 0) + 3000;
+                    u.updatedAt = Date.now();
                 }
+            });
+            adminPersonalBalance += 3000;
 
-                // Strict Admin check
-                if (username === ADMIN_USERNAME) {
-                    if (password === ADMIN_PASSWORD) {
-                        activeSessionUsername = ADMIN_USERNAME;
-                        saveLocal(true);
-                        syncUI();
-                        showToast('👑 Admin (boburAdmin) hisobiga kirdingiz!', 'success');
-                    } else {
-                        errEl.textContent = "Admin paroli noto'g'ri!";
-                    }
-                    return;
-                }
-
-                // Regular registered user check
-                const user = registeredUsers.find(u => u.username.toLowerCase() === username.toLowerCase());
-                if (!user) {
-                    errEl.textContent = "Bunday foydalanuvchi topilmadi. Avval SIGN UP qiling!";
-                    return;
-                }
-                if (user.banned) {
-                    errEl.textContent = "Sizning hisobingiz Admin tomonidan bloklangan!";
-                    return;
-                }
-
-                const pwHash = await hashPassword(password);
-                if (user.passwordHash !== pwHash) {
-                    errEl.textContent = "Parol noto'g'ri!";
-                    return;
-                }
-
-                activeSessionUsername = user.username;
-                saveLocal(true);
-                syncUI();
-                showToast(`👤 Xush kelibsiz, ${user.username}!`, 'success');
+            const bannerMsg = `⚡ MEGA JACKPOT! ${actor} bozorni +18% ko'tardi va barchaga +$3,000 bonus berdi!`;
+            sharedState.announcement = {
+                id: 'ann-' + Date.now(),
+                text: bannerMsg,
+                sender: actor,
+                time: nowTimeStr(),
+                timestamp: Date.now()
             };
+            lastSeenAnnouncementId = sharedState.announcement.id;
 
-            window.handleSignupSubmit = async function (e) {
-                e.preventDefault();
-                const errEl = document.getElementById('authErrorMsg');
-                errEl.textContent = '';
+            addChatEntry(actor, isMainAdmin() ? 'ADMIN' : 'HELPER', 'VIP', bannerMsg, 'admin');
+            triggerFlash('flash-gold');
+            logMarketActivity(bannerMsg, '#fcd535');
+            saveSharedState(true);
+            syncUI();
+            showTopAnnouncementBanner(sharedState.announcement);
+        }
 
-                const username = document.getElementById('signupUsername').value.trim();
-                const displayName = document.getElementById('signupDisplayName').value.trim() || username;
-                const password = document.getElementById('signupPassword').value;
-                const confirm = document.getElementById('signupPasswordConfirm').value;
+        function triggerMarketAction(action) {
+            if (!hasControlAccess()) return;
+            const asset = ASSETS[activeAssetId];
+            const actor = isMainAdmin() ? ADMIN_USERNAME : `@${currentSession.username}`;
 
-                if (!/^[a-zA-Z0-9_.-]{3,24}$/.test(username)) {
-                    errEl.textContent = "Username 3-24 belgi bo'lsin (faqat harf, raqam, _, ., -).";
-                    return;
-                }
-                if (username.toLowerCase() === ADMIN_USERNAME.toLowerCase() || username.toLowerCase().includes('admin')) {
-                    errEl.textContent = "Bu username bilan ro'yxatdan o'tib bo'lmaydi.";
-                    return;
-                }
-                if (password.length < 6) {
-                    errEl.textContent = "Parol kamida 6 belgidan iborat bo'lsin!";
-                    return;
-                }
-                if (password !== confirm) {
-                    errEl.textContent = "Parollar bir xil emas!";
-                    return;
-                }
-                if (registeredUsers.some(u => u.username.toLowerCase() === username.toLowerCase())) {
-                    errEl.textContent = "Bu username allaqachon band!";
-                    return;
-                }
-
-                const colors = ['#2563eb', '#059669', '#7c3aed', '#db2777', '#0891b2', '#d97706'];
-                const color = colors[registeredUsers.length % colors.length];
-                const newUser = {
-                    id: Date.now() + Math.floor(Math.random() * 1000),
-                    username,
-                    displayName,
-                    passwordHash: await hashPassword(password),
-                    balance: USER_INITIAL_BALANCE,
-                    banned: false,
-                    color,
-                    positions: [],
-                    history: [],
-                    createdAt: nowTime()
-                };
-
-                registeredUsers.push(newUser);
-                activeSessionUsername = newUser.username;
-                saveLocal(true);
-                pushCloudData('users', newUser);
-                syncUI();
-                showToast(`✅ Ro'yxatdan o'tdingiz! Balans: ${formatUSD(USER_INITIAL_BALANCE)}`, 'success');
-            };
-
-            window.logoutAccount = function () {
-                activeSessionUsername = null;
-                saveLocal(false);
-                syncUI();
-                showToast('Hisobdan chiqdingiz', 'info');
-            };
-
-            // Cloud / Firebase Modal Handlers
-            window.openCloudModal = function () {
-                document.getElementById('firebaseDbUrlInput').value = cloudConfig.dbUrl || '';
-                document.getElementById('syncRoomInput').value = cloudConfig.room || 'uzb-trade-pro-shared';
-                document.getElementById('cloudModal').classList.remove('hidden');
-            };
-
-            window.closeCloudModal = function () {
-                document.getElementById('cloudModal').classList.add('hidden');
-            };
-
-            window.saveCloudConfig = function () {
-                const dbUrl = document.getElementById('firebaseDbUrlInput').value.trim().replace(/\/+$/, '');
-                const room = document.getElementById('syncRoomInput').value.trim() || 'uzb-trade-pro-shared';
-                cloudConfig = { dbUrl, room };
-                saveLocal(true);
-                closeCloudModal();
-                updateCloudStatusUI();
-                if (dbUrl) {
-                    pullCloudData();
-                    registeredUsers.forEach(u => pushCloudData('users', u));
-                    if (persistentAdminAnnouncement) pushCloudData('announcements', persistentAdminAnnouncement);
-                    chatHistory.forEach(m => pushCloudData('chat', m));
-                    showToast('🌐 Firebase sozlamalari saqlandi va sinxronlandi!', 'success');
-                } else {
-                    showToast('Lokal rejim saqlandi', 'info');
-                }
-            };
-
-            window.clearCloudConfig = function () {
-                cloudConfig = { dbUrl: '', room: 'uzb-trade-pro-shared' };
-                document.getElementById('firebaseDbUrlInput').value = '';
-                document.getElementById('syncRoomInput').value = 'uzb-trade-pro-shared';
-                saveLocal(true);
-                closeCloudModal();
-                updateCloudStatusUI();
-                showToast('Firebase URL tozalandi', 'info');
-            };
-
-            // Top Admin Announcement Banner & Pinned Strip
-            window.showTopBanner = function (text, timeStr = nowTime(), animate = true) {
-                const banner = document.getElementById('adminTopBanner');
-                const textEl = document.getElementById('adminBannerText');
-                const timeEl = document.getElementById('adminBannerTime');
-                if (!banner || !textEl) return;
-                textEl.textContent = text;
-                if (timeEl) timeEl.textContent = timeStr;
-                banner.classList.remove('hidden', 'animate');
-                if (animate) {
-                    void banner.offsetWidth;
-                    banner.classList.add('animate');
-                }
+            if (action === 'pump') {
+                applyPriceJump(asset, 0.12);
+                triggerFlash('flash-plus');
+                logMarketActivity(`🚀 ${actor} ${asset.pair} narxini +12% PUMP qildi!`, '#0ecb81');
+                showToast(`${asset.pair} +12% ko'tarildi!`, 'success');
+            } else if (action === 'dump') {
+                applyPriceJump(asset, -0.12);
+                triggerFlash('flash-minus');
+                logMarketActivity(`💥 ${actor} ${asset.pair} narxini -12% DUMP qildi!`, '#f6465d');
+                showToast(`${asset.pair} -12% tushirildi!`, 'error');
+            } else if (action === 'volatility') {
+                const swing = (Math.random() > 0.5 ? 1 : -1) * (0.07 + Math.random() * 0.08);
+                applyPriceJump(asset, swing);
                 triggerFlash('flash-gold');
-            };
-
-            window.hideAdminBanner = function () {
-                const banner = document.getElementById('adminTopBanner');
-                if (banner) banner.classList.add('hidden');
-            };
-
-            window.reopenTopBanner = function () {
-                if (persistentAdminAnnouncement && persistentAdminAnnouncement.text) {
-                    showTopBanner(persistentAdminAnnouncement.text, persistentAdminAnnouncement.time || nowTime(), true);
-                }
-            };
-
-            window.clearPinnedAdminMessage = function () {
-                if (activeSessionUsername !== ADMIN_USERNAME) return;
-                persistentAdminAnnouncement = null;
-                window.hideAdminBanner();
-                saveLocal(true);
-                pushCloudData('announcements', null);
-                syncUI();
-                showToast("Admin e'loni tozalandi", 'info');
-            };
-
-            window.sendTopAdminAnnouncement = function () {
-                if (activeSessionUsername !== ADMIN_USERNAME) {
-                    showToast("Faqat Admin (boburAdmin) xabar yubora oladi!", 'error');
-                    return;
-                }
-                const inp = document.getElementById('adminAnnouncementInput');
-                const text = inp ? inp.value.trim() : '';
-                if (!text) return;
-                inp.value = '';
-
-                const ts = Date.now();
-                const timeStr = nowTime();
-                persistentAdminAnnouncement = {
-                    text,
-                    time: timeStr,
-                    updatedAt: ts,
-                    by: ADMIN_USERNAME
-                };
-                lastSeenAnnouncementTs = ts;
-                newsTickerMessage = `👑 ADMIN XABARI: ${text}`;
-
-                showTopBanner(text, timeStr, true);
-                window.sendSharedChat(`📢 [ADMIN E'LONI]: ${text}`, 'admin');
-                saveLocal(true);
-                pushCloudData('announcements', persistentAdminAnnouncement);
-                pushCloudData('market', { isFrozen, commissionRate, volatilityLevel, newsTickerMessage });
-                syncUI();
-                showToast('👑 Admin xabari barcha userlarga yuborildi!', 'success');
-            };
-
-            // Shared Multi-User Chat
-            window.sendSharedChat = function (overrideText, customStyle = null) {
-                if (!activeSessionUsername) {
-                    showToast("Chatga yozish uchun avval tizimga kiring!", 'error');
-                    return;
-                }
-                const inp = document.getElementById('sharedChatInput');
-                const text = typeof overrideText === 'string' ? overrideText.trim() : (inp ? inp.value.trim() : '');
-                if (!text) return;
-                if (typeof overrideText !== 'string' && inp) inp.value = '';
-
-                const isAdmin = activeSessionUsername === ADMIN_USERNAME;
-                const entry = {
-                    id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-                    ts: Date.now(),
-                    sender: activeSessionUsername,
-                    role: isAdmin ? 'admin' : 'user',
-                    style: customStyle || (isAdmin ? 'admin' : 'user'),
-                    text,
-                    time: nowTime()
-                };
-
-                chatHistory.push(entry);
-                chatHistory = chatHistory.slice(-80);
-                saveLocal(true);
-                pushCloudData('chat', entry);
-                syncUI();
-            };
-
-            // Admin Controls
-            window.addHundredBillionToAdmin = function () {
-                if (activeSessionUsername !== ADMIN_USERNAME) return;
-                adminState.balance += 100000000000;
-                triggerFlash('flash-gold');
-                saveLocal(true);
-                syncUI();
-                showToast('💎 Balansingizga +$100,000,000,000 qo\'shildi!', 'success');
-            };
-
-            window.withdrawTreasury = function () {
-                if (activeSessionUsername !== ADMIN_USERNAME) return;
-                if (adminState.treasury <= 0) {
-                    showToast("Xazinada yechib olinadigan mablag' yo'q", 'info');
-                    return;
-                }
-                const withdrawn = adminState.treasury;
-                adminState.balance += withdrawn;
-                adminState.treasury = 0;
-                triggerFlash('flash-gold');
-                saveLocal(true);
-                syncUI();
-                showToast(`💰 Xazinadan ${formatUSD(withdrawn)} balansingizga o'tkazildi!`, 'success');
-            };
-
-            window.manipulateMarket = function (action) {
-                if (activeSessionUsername !== ADMIN_USERNAME) return;
-                const asset = assets[activeKey];
-                if (!asset) return;
-
-                if (action === 'pump') {
-                    asset.price = Math.max(0.01, asset.price * 1.15);
-                    const last = asset.candles[asset.candles.length - 1];
-                    if (last) {
-                        last.close = asset.price;
-                        last.high = Math.max(last.high, asset.price * 1.01);
+                logMarketActivity(`⚡ ${actor} ${asset.pair} bozorida kuchli sakrash yuzaga keltirdi!`, '#d8b4fe');
+                showToast('Kuchli bozor tebranishi!', 'info');
+            } else if (action === 'airdrop') {
+                sharedState.users.forEach(u => {
+                    if (!u.banned) {
+                        u.balance = (Number(u.balance) || 0) + 750;
+                        u.updatedAt = Date.now();
                     }
-                    newsTickerMessage = `🚀 PUMP! Admin ${asset.name} narxini +15% ko'tardi!`;
-                    window.sendSharedChat(`🚀 [PUMP] ${asset.name} narxi +15% ko'tarildi!`, 'plus');
-                    triggerFlash('flash-plus');
-                    showToast(`🚀 ${asset.name} +15% PUMP qilindi!`, 'success');
-                } else if (action === 'dump') {
-                    asset.price = Math.max(0.01, asset.price * 0.85);
-                    const last = asset.candles[asset.candles.length - 1];
-                    if (last) {
-                        last.close = asset.price;
-                        last.low = Math.min(last.low, asset.price * 0.99);
-                    }
-                    newsTickerMessage = `📉 DUMP! Admin ${asset.name} narxini -15% qulatdi!`;
-                    window.sendSharedChat(`📉 [DUMP] ${asset.name} narxi -15% tushdi!`, 'minus');
-                    triggerFlash('flash-minus');
-                    showToast(`📉 ${asset.name} -15% DUMP qilindi!`, 'error');
-                } else if (action === 'whale') {
-                    asset.price = Math.max(0.01, asset.price * 1.04);
-                    marketVolume += 450000;
-                    newsTickerMessage = `🐋 KIT HARAKATI! Yirik investor ${asset.name} bozoriga kirdi!`;
-                    window.sendSharedChat(`🐋 [KIT XABARI] Yirik investor ${asset.name} bozorida faollashdi!`, 'admin');
-                    triggerFlash('flash-gold');
-                    showToast('🐋 Kit xabari yuborildi!', 'success');
-                }
-
-                saveLocal(true);
-                pushCloudData('market', { isFrozen, commissionRate, volatilityLevel, newsTickerMessage });
-                syncUI();
-            };
-
-            window.massAction = function (type) {
-                if (activeSessionUsername !== ADMIN_USERNAME) return;
-                let affected = 0;
-                let collectedFee = 0;
-
-                registeredUsers.forEach(u => {
-                    if (u.banned) return;
-                    affected++;
-                    if (type === 'plus') {
-                        u.balance = (Number(u.balance) || 0) + 1000;
-                    } else if (type === 'minus') {
-                        const cur = Number(u.balance) || 0;
-                        const cut = cur * 0.20;
-                        u.balance = Math.max(0, cur - cut);
-                        collectedFee += cut;
-                    }
-                    pushCloudData('users', u);
                 });
-
-                if (type === 'plus') {
-                    newsTickerMessage = `🟢 XAMMAGA PLUS (+$1,000)! Admin ${affected} ta user balansiga $1,000 qo'shdi!`;
-                    window.sendSharedChat(`🟢 [XAMMAGA PLUS] Barcha faol userlarga +$1,000 bonus berildi!`, 'plus');
-                    triggerFlash('flash-plus');
-                    showToast(`🟢 ${affected} ta userga +$1,000 qo'shildi!`, 'success');
-                } else {
-                    adminState.treasury += collectedFee;
-                    newsTickerMessage = `🔴 XAMMAGA MINUS (-20%)! Admin ${affected} ta user balansidan 20% yechib oldi!`;
-                    window.sendSharedChat(`🔴 [XAMMAGA MINUS] Userlar balansidan 20% yechildi!`, 'minus');
-                    triggerFlash('flash-minus');
-                    showToast(`🔴 Userlardan ${formatUSD(collectedFee)} yechildi!`, 'error');
-                }
-
-                saveLocal(true);
-                pushCloudData('market', { isFrozen, commissionRate, volatilityLevel, newsTickerMessage });
-                syncUI();
-            };
-
-            window.toggleFreeze = function () {
-                if (activeSessionUsername !== ADMIN_USERNAME) return;
-                isFrozen = !isFrozen;
-                newsTickerMessage = isFrozen
-                    ? "❄️ BOZOR MUZLATILDI! Admin savdo harakatini vaqtincha to'xtatdi."
-                    : "🟢 BOZOR QAYTA ISHGA TUSHDI! Savdolar davom etmoqda.";
-                window.sendSharedChat(
-                    isFrozen ? "❄️ [BOZOR MUZLATILDI] Savdo vaqtincha to'xtatildi." : "🟢 [BOZOR OCHILDI] Savdo davom etmoqda!",
-                    'admin'
-                );
-                saveLocal(true);
-                pushCloudData('market', { isFrozen, commissionRate, volatilityLevel, newsTickerMessage });
-                syncUI();
-            };
-
-            window.updateCommission = function (val) {
-                commissionRate = parseFloat(val) || 0;
-                const el = document.getElementById('feeSliderVal');
-                const hdr = document.getElementById('feeHeaderText');
-                if (el) el.textContent = `${commissionRate.toFixed(1)}%`;
-                if (hdr) hdr.textContent = `${commissionRate.toFixed(1)}%`;
-                saveLocal(true);
-            };
-
-            window.updateVolatility = function (val) {
-                volatilityLevel = parseInt(val, 10) || 3;
-                const labels = { 1: "Juda Sekin", 2: "Past", 3: "O'rtacha", 4: "Yuqori", 5: "Ekstremal" };
-                const el = document.getElementById('volSliderVal');
-                if (el) el.textContent = labels[volatilityLevel] || "O'rtacha";
-                saveLocal(true);
-            };
-
-            // Asset Tabs & Chart Mode
-            window.selectAsset = function (key) {
-                if (!assets[key]) return;
-                activeKey = key;
-                syncUI();
-            };
-
-            window.setChartMode = function (mode) {
-                chartMode = mode;
-                const btnC = document.getElementById('btnModeCandle');
-                const btnL = document.getElementById('btnModeLine');
-                if (btnC && btnL) {
-                    if (mode === 'candle') {
-                        btnC.className = 'btn btn-gold';
-                        btnC.style.padding = '4px 10px';
-                        btnC.style.fontSize = '11px';
-                        btnL.className = 'btn';
-                        btnL.style.background = 'var(--bg-hover)';
-                        btnL.style.color = 'var(--text-muted)';
-                        btnL.style.padding = '4px 10px';
-                        btnL.style.fontSize = '11px';
-                    } else {
-                        btnL.className = 'btn btn-gold';
-                        btnL.style.padding = '4px 10px';
-                        btnL.style.fontSize = '11px';
-                        btnC.className = 'btn';
-                        btnC.style.background = 'var(--bg-hover)';
-                        btnC.style.color = 'var(--text-muted)';
-                        btnC.style.padding = '4px 10px';
-                        btnC.style.fontSize = '11px';
-                    }
-                }
-                drawChart();
-            };
-
-            // Personal Trading (Long / Short / Close)
-            function getActiveAccountObject() {
-                if (!activeSessionUsername) return null;
-                if (activeSessionUsername === ADMIN_USERNAME) {
-                    return {
-                        username: ADMIN_USERNAME,
-                        isAdmin: true,
-                        data: adminState
-                    };
-                }
-                const u = registeredUsers.find(x => x.username === activeSessionUsername);
-                if (!u) return null;
-                if (!Array.isArray(u.positions)) u.positions = [];
-                if (!Array.isArray(u.history)) u.history = [];
-                return {
-                    username: u.username,
-                    isAdmin: false,
-                    data: u
-                };
+                const msg = `🎁 AIRDROP! ${actor} barcha faol userlarga +$750 sovg'a yubordi!`;
+                addChatEntry(actor, isMainAdmin() ? 'ADMIN' : 'HELPER', 'VIP', msg, 'plus');
+                triggerFlash('flash-plus');
+                logMarketActivity(msg, '#0ecb81');
+                showToast(msg, 'success');
+            } else if (action === 'liquidation') {
+                applyPriceJump(asset, -0.09);
+                triggerFlash('flash-minus');
+                logMarketActivity(`🔥 ${actor} bozorda likvidatsiya to'lqinini ishga tushirdi!`, '#f6465d');
+                showToast('Likvidatsiya to\'lqini ishga tushdi!', 'error');
             }
 
-            window.openPersonalPosition = function (side) {
-                if (!activeSessionUsername) return;
-                const acc = getActiveAccountObject();
-                if (!acc) return;
-                if (!acc.isAdmin && acc.data.banned) {
-                    showToast("Hisobingiz bloklangan!", 'error');
-                    return;
-                }
+            saveSharedState(true);
+            syncUI();
+            drawMarketChart();
+        }
 
-                const amtInput = document.getElementById('tradeAmountInput');
-                const levSelect = document.getElementById('tradeLeverageSelect');
-                const amount = parseFloat(amtInput ? amtInput.value : 0);
-                const leverage = parseInt(levSelect ? levSelect.value : 1, 10) || 1;
+        function toggleMarketFreeze() {
+            if (!hasControlAccess()) return;
+            marketFrozen = !marketFrozen;
+            document.getElementById('freezeOverlay')?.classList.toggle('hidden', !marketFrozen);
+            const titleEl = document.getElementById('freezeBtnTitle');
+            const subEl = document.getElementById('freezeBtnSub');
+            const liveLabel = document.getElementById('liveStatusLabel');
+            const liveDot = document.getElementById('liveDot');
+            const badge = document.getElementById('marketBadge');
 
-                if (isNaN(amount) || amount < 10) {
-                    showToast("Minimal savdo summasi $10!", 'error');
-                    return;
-                }
-                if (amount > acc.data.balance) {
-                    showToast("Balansda yetarli mablag' yo'q!", 'error');
-                    return;
-                }
+            if (marketFrozen) {
+                if (titleEl) titleEl.textContent = '▶️ DAVOM ETTIRISH';
+                if (subEl) subEl.textContent = 'Bozorni ochish';
+                if (liveLabel) { liveLabel.textContent = 'BOZOR MUZLATILGAN'; liveLabel.style.color = '#67e8f9'; }
+                if (liveDot) liveDot.style.background = '#22d3ee';
+                if (badge) { badge.textContent = '❄️ FROZEN'; badge.style.color = '#67e8f9'; }
+                logMarketActivity('❄️ Bozor vaqtincha muzlatildi.', '#67e8f9');
+                showToast('Bozor muzlatildi!', 'info');
+            } else {
+                if (titleEl) titleEl.textContent = '❄️ MUZLATISH';
+                if (subEl) subEl.textContent = 'Bozorni to\'xtatish';
+                if (liveLabel) { liveLabel.textContent = 'BOZOR YURMOQDA'; liveLabel.style.color = 'var(--up-green)'; }
+                if (liveDot) liveDot.style.background = 'var(--up-green)';
+                if (badge) { badge.textContent = '🟢 LIVE'; badge.style.color = 'var(--up-green)'; }
+                logMarketActivity('▶️ Bozor qayta ishga tushirildi.', '#0ecb81');
+                showToast('Bozor qayta ishga tushdi!', 'success');
+            }
+        }
 
-                const fee = amount * (commissionRate / 100);
-                acc.data.balance = Math.max(0, acc.data.balance - amount - fee);
-                adminState.treasury += fee;
-                marketVolume += amount * leverage;
+        function sendAdminAnnouncement() {
+            if (!hasControlAccess()) return;
+            const input = document.getElementById('adminAnnouncementInput');
+            const text = (input?.value || '').trim();
+            if (!text) return;
 
-                const asset = assets[activeKey];
-                const pos = {
-                    id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-                    side,
-                    assetKey: activeKey,
-                    amount,
-                    leverage,
-                    entryPrice: asset.price,
-                    time: nowTime()
-                };
-
-                acc.data.positions.unshift(pos);
-                acc.data.history.unshift({
-                    id: pos.id,
-                    time: nowTime(),
-                    side: `${side} ${leverage}x`,
-                    asset: activeKey,
-                    amount,
-                    pnl: -fee,
-                    status: 'OPEN'
-                });
-
-                saveLocal(true);
-                if (!acc.isAdmin) pushCloudData('users', acc.data);
-                syncUI();
-                showToast(`${side} (${leverage}x) pozitsiya ochildi: ${formatUSD(amount)}`, 'success');
+            const actor = isMainAdmin() ? ADMIN_USERNAME : `@${currentSession.username} (Yordamchi)`;
+            sharedState.announcement = {
+                id: 'ann-' + Date.now(),
+                text,
+                sender: actor,
+                time: nowTimeStr(),
+                timestamp: Date.now()
             };
+            lastSeenAnnouncementId = sharedState.announcement.id;
 
-            window.closePersonalPosition = function (posId) {
-                const acc = getActiveAccountObject();
-                if (!acc) return;
-                const idx = acc.data.positions.findIndex(p => p.id === posId);
-                if (idx === -1) return;
+            addChatEntry(actor, isMainAdmin() ? 'ADMIN' : 'HELPER', 'VIP', `📢 E'LON: ${text}`, 'admin');
+            input.value = '';
+            saveSharedState(true);
+            syncUI();
+            showTopAnnouncementBanner(sharedState.announcement);
+            showToast('Admin xabari barcha foydalanuvchilarga yuborildi!', 'success');
+        }
 
-                const pos = acc.data.positions[idx];
-                const asset = assets[pos.assetKey] || assets[activeKey];
-                const priceDiffPct = (asset.price - pos.entryPrice) / pos.entryPrice;
-                const direction = pos.side === 'LONG' ? 1 : -1;
-                const pnl = pos.amount * priceDiffPct * direction * pos.leverage;
-                const returned = Math.max(0, pos.amount + pnl);
+        function showTopAnnouncementBanner(ann) {
+            if (!ann || !ann.text) return;
+            const banner = document.getElementById('adminTopBanner');
+            const textEl = document.getElementById('adminBannerText');
+            const timeEl = document.getElementById('adminBannerTime');
+            if (!banner || !textEl) return;
 
-                acc.data.balance += returned;
-                acc.data.positions.splice(idx, 1);
-                acc.data.history.unshift({
-                    id: `${Date.now()}_close`,
-                    time: nowTime(),
-                    side: `CLOSE ${pos.side}`,
-                    asset: pos.assetKey,
-                    amount: pos.amount,
-                    pnl,
-                    status: 'CLOSED'
-                });
+            textEl.textContent = ann.text;
+            if (timeEl) timeEl.textContent = `${ann.sender || ADMIN_USERNAME} • ${ann.time || nowTimeStr()}`;
+            banner.classList.remove('hidden', 'animate');
+            void banner.offsetWidth;
+            banner.classList.add('animate');
 
-                saveLocal(true);
-                if (!acc.isAdmin) pushCloudData('users', acc.data);
-                syncUI();
-                showToast(`Pozitsiya yopildi. PnL: ${formatUSD(pnl)}`, pnl >= 0 ? 'success' : 'error');
-            };
+            clearTimeout(bannerAutoHideTimer);
+            bannerAutoHideTimer = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 9000);
+        }
 
-            // Admin User Management Modal
-            window.renderRegisteredUsers = function () {
-                const list = document.getElementById('registeredUsersList');
-                if (!list) return;
-                const searchEl = document.getElementById('userSearchInput');
-                const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+        function hideAdminBanner() {
+            document.getElementById('adminTopBanner')?.classList.add('hidden');
+        }
 
-                const filtered = registeredUsers.filter(u =>
-                    u.username.toLowerCase().includes(q) ||
-                    (u.displayName && u.displayName.toLowerCase().includes(q))
-                );
+        function reopenTopBanner() {
+            if (sharedState.announcement) {
+                showTopAnnouncementBanner(sharedState.announcement);
+            }
+        }
 
-                if (filtered.length === 0) {
-                    list.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:12px;text-align:center;">Hali Sign Up qilgan userlar yo'q</div>`;
-                    return;
-                }
+        function clearPinnedAdminMessage() {
+            if (!hasControlAccess()) return;
+            sharedState.announcement = null;
+            hideAdminBanner();
+            saveSharedState(true);
+            renderPinnedAnnouncement();
+            showToast('E\'lon olib tashlandi.', 'info');
+        }
 
-                list.innerHTML = filtered.map(u => `
-                    <div class="user-item ${u.banned ? 'banned' : ''}">
-                        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-                            <div class="avatar" style="background:${escapeHTML(u.color || '#2563eb')};">${escapeHTML(u.username.slice(0, 1).toUpperCase())}</div>
-                            <div style="min-width:0;">
-                                <div style="font-weight:700;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-                                    ${escapeHTML(u.username)} ${u.banned ? '<span style="color:var(--down-red);font-size:10px;">[BAN]</span>' : ''}
-                                </div>
-                                <div style="font-size:10px;color:var(--text-muted);">${escapeHTML(u.createdAt || '')}</div>
-                            </div>
-                        </div>
-                        <div style="text-align:right;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--up-green);">
-                            ${formatUSD(u.balance)}
-                        </div>
-                        <div style="text-align:right;">
-                            <button class="btn" style="background:var(--bg-hover);color:#fff;border-color:var(--border-dark);padding:4px 8px;font-size:11px;" onclick="openUserModal(${u.id})">
-                                ⚙️ Boshqarish
-                            </button>
-                        </div>
-                    </div>
-                `).join('');
-            };
+        function renderPinnedAnnouncement() {
+            const strip = document.getElementById('pinnedAdminStrip');
+            const textEl = document.getElementById('pinnedAdminText');
+            const metaEl = document.getElementById('pinnedAdminMeta');
+            const clearBtn = document.getElementById('clearAnnouncementBtn');
+            if (!strip) return;
 
-            window.openUserModal = function (id) {
-                selectedUserId = id;
-                const u = registeredUsers.find(x => x.id === id);
-                if (!u) return;
+            if (sharedState.announcement && sharedState.announcement.text) {
+                strip.classList.remove('hidden');
+                if (textEl) textEl.textContent = sharedState.announcement.text;
+                if (metaEl) metaEl.textContent = `(${sharedState.announcement.sender || ADMIN_USERNAME} • ${sharedState.announcement.time || ''})`;
+                if (clearBtn) clearBtn.classList.toggle('hidden', !hasControlAccess());
+            } else {
+                strip.classList.add('hidden');
+            }
+        }
 
-                document.getElementById('modalAvatar').textContent = u.username.slice(0, 1).toUpperCase();
-                document.getElementById('modalAvatar').style.background = u.color || '#2563eb';
-                document.getElementById('modalUsername').textContent = u.username;
-                document.getElementById('modalStatus').textContent = u.banned ? '🚫 Bloklangan user' : '✅ Faol user';
-                document.getElementById('modalStatus').style.color = u.banned ? 'var(--down-red)' : 'var(--up-green)';
-                document.getElementById('modalBalance').textContent = formatUSD(u.balance);
-                document.getElementById('modalBanBtn').textContent = u.banned ? '✅ Blokdan chiqarish' : '🚫 Bloklash (Ban)';
-                document.getElementById('userModal').classList.remove('hidden');
-            };
+        function checkIncomingEvents() {
+            if (sharedState.announcement && sharedState.announcement.id !== lastSeenAnnouncementId) {
+                lastSeenAnnouncementId = sharedState.announcement.id;
+                showTopAnnouncementBanner(sharedState.announcement);
+            }
+            if (sharedState.lastMassAction && sharedState.lastMassAction.id !== lastSeenMassActionId) {
+                lastSeenMassActionId = sharedState.lastMassAction.id;
+                const act = sharedState.lastMassAction;
+                triggerFlash(act.kind === 'plus' ? 'flash-plus' : 'flash-minus');
+                showToast(`${act.actor}: ${act.kind === 'plus' ? '+$1,500 bonus' : '-$1,000 jarima'} qo'llandi!`, act.kind === 'plus' ? 'success' : 'error');
+            }
+        }
 
-            window.closeUserModal = function () {
-                document.getElementById('userModal').classList.add('hidden');
-                selectedUserId = null;
-            };
+        function updateFeeRate(val) {
+            if (!hasControlAccess()) return;
+            feeRate = parseFloat(val) || 0;
+            const label = document.getElementById('feeSliderLabel');
+            const head = document.getElementById('feeHeaderText');
+            if (label) label.textContent = feeRate.toFixed(1) + '%';
+            if (head) head.textContent = feeRate.toFixed(1) + '%';
+        }
 
-            window.giftSelectedUser = function (amount) {
-                const u = registeredUsers.find(x => x.id === selectedUserId);
-                if (!u) return;
-                u.balance = (Number(u.balance) || 0) + amount;
-                saveLocal(true);
-                pushCloudData('users', u);
-                syncUI();
-                window.openUserModal(u.id);
-                showToast(`🎁 ${u.username} balansiga +${formatUSD(amount)} qo'shildi!`, 'success');
-            };
+        function updateVolatility(val) {
+            if (!hasControlAccess()) return;
+            volatilityMultiplier = parseFloat(val) || 1;
+            const label = document.getElementById('volSliderLabel');
+            if (label) {
+                const desc = volatilityMultiplier < 0.8 ? 'Past' : (volatilityMultiplier > 1.6 ? 'Yuqori' : "O'rtacha");
+                label.textContent = `${desc} (${volatilityMultiplier.toFixed(1)}x)`;
+            }
+        }
 
-            window.toggleBanSelectedUser = function () {
-                const u = registeredUsers.find(x => x.id === selectedUserId);
-                if (!u) return;
-                u.banned = !u.banned;
-                saveLocal(true);
-                pushCloudData('users', u);
-                syncUI();
-                window.openUserModal(u.id);
-                showToast(u.banned ? `🚫 ${u.username} bloklandi` : `✅ ${u.username} blokdan chiqarildi`, 'info');
-            };
+        function withdrawTreasury() {
+            if (!isMainAdmin()) return;
+            if (adminTreasury <= 0) {
+                showToast('Xazinada yechish uchun mablag\' yo\'q.', 'info');
+                return;
+            }
+            const amount = adminTreasury;
+            adminPersonalBalance += amount;
+            adminTreasury = 0;
+            syncUI();
+            showToast(`💰 ${formatUSD(amount)} komissiya xazinasidan shaxsiy balansga o'tkazildi!`, 'success');
+        }
 
-            window.zeroSelectedUser = function () {
-                const u = registeredUsers.find(x => x.id === selectedUserId);
-                if (!u) return;
-                u.balance = 0;
-                saveLocal(true);
-                pushCloudData('users', u);
-                syncUI();
-                window.openUserModal(u.id);
-                showToast(`💸 ${u.username} balansi $0.00 qilindi`, 'error');
-            };
+        // ==========================================
+        // 6. PERSONAL TRADING (LONG / SHORT)
+        // ==========================================
+        function getActiveAccountPositions() {
+            if (isMainAdmin()) return adminPositions;
+            const me = getCurrentUserRecord();
+            if (!me) return [];
+            if (!Array.isArray(me.positions)) me.positions = [];
+            return me.positions;
+        }
 
-            // Canvas Chart Renderer
-            function drawChart() {
-                const canvas = document.getElementById('tradingCanvas');
-                if (!canvas) return;
-                const parent = canvas.parentElement;
-                if (!parent) return;
+        function getActiveAccountHistory() {
+            if (isMainAdmin()) return adminTradeHistory;
+            const me = getCurrentUserRecord();
+            if (!me) return [];
+            if (!Array.isArray(me.history)) me.history = [];
+            return me.history;
+        }
 
-                const rect = parent.getBoundingClientRect();
-                const w = Math.max(240, Math.floor(rect.width));
-                const h = Math.max(180, Math.floor(rect.height));
-                const dpr = window.devicePixelRatio || 1;
+        function openPersonalPosition(side) {
+            if (!currentSession) return;
+            const amount = parseFloat(document.getElementById('tradeAmountInput')?.value || '0');
+            const leverage = parseInt(document.getElementById('tradeLeverageInput')?.value || '1', 10);
 
-                if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
-                    canvas.width = w * dpr;
-                    canvas.height = h * dpr;
-                }
-
-                const ctx = canvas.getContext('2d');
-                ctx.save();
-                ctx.scale(dpr, dpr);
-                ctx.clearRect(0, 0, w, h);
-
-                const asset = assets[activeKey] || assets.UZB;
-                const candles = asset.candles || [];
-                if (candles.length === 0) {
-                    ctx.restore();
-                    return;
-                }
-
-                const padLeft = 14;
-                const padRight = 72;
-                const padTop = 18;
-                const padBottom = 22;
-                const chartW = Math.max(60, w - padLeft - padRight);
-                const chartH = Math.max(50, h - padTop - padBottom);
-
-                let minP = Infinity;
-                let maxP = -Infinity;
-                candles.forEach(c => {
-                    if (c.low < minP) minP = c.low;
-                    if (c.high > maxP) maxP = c.high;
-                });
-                if (!isFinite(minP) || !isFinite(maxP) || maxP <= minP) {
-                    minP = asset.price * 0.95;
-                    maxP = asset.price * 1.05;
-                }
-                const range = Math.max(0.0001, (maxP - minP) * 1.12);
-                const baseMin = minP - (maxP - minP) * 0.06;
-
-                const priceToY = (p) => padTop + chartH - ((p - baseMin) / range) * chartH;
-
-                // Grid lines & right axis price labels
-                ctx.strokeStyle = 'rgba(43, 49, 57, 0.55)';
-                ctx.lineWidth = 1;
-                ctx.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace';
-                ctx.fillStyle = '#848e9c';
-                ctx.textAlign = 'left';
-
-                for (let i = 0; i <= 4; i++) {
-                    const ratio = i / 4;
-                    const y = padTop + chartH * ratio;
-                    const pVal = baseMin + range * (1 - ratio);
-
-                    ctx.beginPath();
-                    ctx.moveTo(padLeft, y);
-                    ctx.lineTo(w - padRight, y);
-                    ctx.stroke();
-
-                    ctx.fillText(formatPrice(pVal), w - padRight + 6, y + 3);
-                }
-
-                const stepX = chartW / candles.length;
-
-                if (chartMode === 'line') {
-                    ctx.beginPath();
-                    candles.forEach((c, idx) => {
-                        const x = padLeft + idx * stepX + stepX / 2;
-                        const y = priceToY(c.close);
-                        if (idx === 0) ctx.moveTo(x, y);
-                        else ctx.lineTo(x, y);
-                    });
-                    ctx.strokeStyle = '#fcd535';
-                    ctx.lineWidth = 2.2;
-                    ctx.stroke();
-                } else {
-                    const candleW = Math.max(3, Math.min(14, stepX * 0.62));
-                    candles.forEach((c, idx) => {
-                        const cx = padLeft + idx * stepX + stepX / 2;
-                        const isUp = c.close >= c.open;
-                        const color = isUp ? '#0ecb81' : '#f6465d';
-
-                        // Wick
-                        ctx.strokeStyle = color;
-                        ctx.lineWidth = 1.2;
-                        ctx.beginPath();
-                        ctx.moveTo(cx, priceToY(c.high));
-                        ctx.lineTo(cx, priceToY(c.low));
-                        ctx.stroke();
-
-                        // Body
-                        const yOpen = priceToY(c.open);
-                        const yClose = priceToY(c.close);
-                        const top = Math.min(yOpen, yClose);
-                        const bodyH = Math.max(2, Math.abs(yClose - yOpen));
-                        ctx.fillStyle = color;
-                        ctx.fillRect(cx - candleW / 2, top, candleW, bodyH);
-                    });
-                }
-
-                // Current price horizontal line
-                const curY = priceToY(asset.price);
-                const isUpDay = asset.price >= asset.open24h;
-                const lineColor = isUpDay ? '#0ecb81' : '#f6465d';
-                ctx.strokeStyle = lineColor;
-                ctx.setLineDash([4, 3]);
-                ctx.beginPath();
-                ctx.moveTo(padLeft, curY);
-                ctx.lineTo(w - padRight, curY);
-                ctx.stroke();
-                ctx.setLineDash([]);
-
-                ctx.fillStyle = lineColor;
-                ctx.fillRect(w - padRight + 2, curY - 9, padRight - 4, 18);
-                ctx.fillStyle = '#0b0e11';
-                ctx.font = 'bold 10px ui-monospace, SFMono-Regular, Menlo, monospace';
-                ctx.fillText(formatPrice(asset.price), w - padRight + 5, curY + 3);
-
-                ctx.restore();
+            if (!amount || amount < 10) {
+                showToast('Kamida $10 kiriting!', 'error');
+                return;
             }
 
-            // Live Market Tick Loop (800ms)
-            function marketTick() {
-                if (!isFrozen) {
-                    const speedMult = volatilityLevel * 0.35;
-                    Object.values(assets).forEach(asset => {
-                        const last = asset.candles[asset.candles.length - 1];
-                        if (!last) return;
-                        const drift = (Math.random() - 0.492) * asset.vol * speedMult * asset.price;
-                        const nextPrice = Math.max(0.01, asset.price + drift);
-                        asset.price = nextPrice;
-                        last.close = nextPrice;
-                        if (nextPrice > last.high) last.high = nextPrice;
-                        if (nextPrice < last.low) last.low = nextPrice;
+            const fee = amount * (feeRate / 100);
+            const totalCost = amount + fee;
 
-                        if (Math.random() < 0.14) {
-                            asset.candles.push({
-                                open: nextPrice,
-                                high: nextPrice * 1.001,
-                                low: nextPrice * 0.999,
-                                close: nextPrice
-                            });
-                            if (asset.candles.length > 48) {
-                                asset.candles.shift();
-                            }
-                        }
-                    });
-                    marketVolume += Math.floor(Math.random() * 8500) + 1200;
+            if (isMainAdmin()) {
+                if (adminPersonalBalance < totalCost) {
+                    showToast('Balans yetarli emas!', 'error');
+                    return;
                 }
+                adminPersonalBalance -= totalCost;
+            } else {
+                const me = getCurrentUserRecord();
+                if (!me || me.banned) return;
+                if ((Number(me.balance) || 0) < totalCost) {
+                    showToast('Balansingiz yetarli emas!', 'error');
+                    return;
+                }
+                me.balance -= totalCost;
+                me.updatedAt = Date.now();
+            }
 
-                if (activeSessionUsername) {
-                    updateMarketHeaderUI();
-                    drawChart();
+            adminTreasury += fee;
+            const asset = ASSETS[activeAssetId];
+            const pos = {
+                id: 'pos-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                assetId: asset.id,
+                pair: asset.pair,
+                side,
+                margin: amount,
+                leverage,
+                entryPrice: asset.price,
+                openedAt: nowTimeStr()
+            };
+
+            getActiveAccountPositions().unshift(pos);
+            if (!isMainAdmin()) saveSharedState(true);
+            syncUI();
+            logMarketActivity(`${currentSession.username} ${asset.pair} ${side} (${leverage}x) $${amount.toFixed(0)} ochdi.`, side === 'LONG' ? '#0ecb81' : '#f6465d');
+            showToast(`${side} ${asset.pair} pozitsiya ochildi! (Komissiya: ${formatUSD(fee)})`, 'success');
+        }
+
+        function computePositionPnL(pos) {
+            const asset = ASSETS[pos.assetId] || ASSETS[activeAssetId];
+            const priceDiffRatio = (asset.price - pos.entryPrice) / pos.entryPrice;
+            const direction = pos.side === 'LONG' ? 1 : -1;
+            return pos.margin * pos.leverage * priceDiffRatio * direction;
+        }
+
+        function closePersonalPosition(posId) {
+            const positions = getActiveAccountPositions();
+            const idx = positions.findIndex(p => p.id === posId);
+            if (idx === -1) return;
+
+            const pos = positions[idx];
+            const pnl = computePositionPnL(pos);
+            const payout = Math.max(0, pos.margin + pnl);
+            positions.splice(idx, 1);
+
+            if (isMainAdmin()) {
+                adminPersonalBalance += payout;
+            } else {
+                const me = getCurrentUserRecord();
+                if (me) {
+                    me.balance = (Number(me.balance) || 0) + payout;
+                    me.updatedAt = Date.now();
                 }
             }
 
-            function renderAssetTabs() {
-                const tabsEl = document.getElementById('assetTabs');
-                if (!tabsEl) return;
-                tabsEl.innerHTML = Object.values(assets).map(a => `
-                    <button class="asset-btn ${a.key === activeKey ? 'active' : ''}" onclick="selectAsset('${a.key}')">
-                        <span>${escapeHTML(a.icon)}</span>
-                        <span>${escapeHTML(a.name)}</span>
-                    </button>
-                `).join('');
-            }
+            const history = getActiveAccountHistory();
+            history.unshift({
+                pair: pos.pair,
+                side: pos.side,
+                leverage: pos.leverage,
+                pnl,
+                time: nowTimeStr()
+            });
+            if (history.length > 25) history.length = 25;
 
-            function updateMarketHeaderUI() {
-                const asset = assets[activeKey] || assets.UZB;
-                const changePct = ((asset.price - asset.open24h) / asset.open24h) * 100;
-                const isPos = changePct >= 0;
+            if (!isMainAdmin()) saveSharedState(true);
+            syncUI();
+            showToast(`Pozitsiya yopildi! Natija: ${pnl >= 0 ? '+' : ''}${formatUSD(pnl)}`, pnl >= 0 ? 'success' : 'error');
+        }
 
-                document.getElementById('assetIconBig').textContent = asset.icon;
-                document.getElementById('assetTitleBig').textContent = asset.name;
-                document.getElementById('assetSubBig').textContent = asset.sub;
+        function renderPersonalPositionsAndHistory() {
+            const container = document.getElementById('positionsContainer');
+            const countEl = document.getElementById('openPositionsCount');
+            const histEl = document.getElementById('personalHistoryList');
+            if (!container || !histEl) return;
 
-                const priceEl = document.getElementById('currentPriceText');
-                priceEl.textContent = formatPrice(asset.price);
-                priceEl.style.color = isPos ? 'var(--up-green)' : 'var(--down-red)';
+            const positions = getActiveAccountPositions();
+            if (countEl) countEl.textContent = `${positions.length} ta ochiq pozitsiya`;
 
-                const chgEl = document.getElementById('priceChangeText');
-                chgEl.textContent = `${isPos ? '+' : ''}${changePct.toFixed(2)}%`;
-                chgEl.style.color = isPos ? 'var(--up-green)' : 'var(--down-red)';
-
-                document.getElementById('marketVolumeText').textContent = '$' + Math.round(marketVolume).toLocaleString('en-US');
-                document.getElementById('feeHeaderText').textContent = `${commissionRate.toFixed(1)}%`;
-                document.getElementById('newsTickerText').textContent = newsTickerMessage;
-
-                const dot = document.getElementById('liveDot');
-                const statusLabel = document.getElementById('liveStatusLabel');
-                const badge = document.getElementById('marketBadge');
-                const freezeOverlay = document.getElementById('freezeOverlay');
-                const freezeBtn = document.getElementById('freezeToggleBtn');
-
-                if (isFrozen) {
-                    dot.classList.add('frozen');
-                    statusLabel.textContent = 'BOZOR MUZLATILGAN';
-                    statusLabel.style.color = 'var(--cyan)';
-                    badge.textContent = '❄️ FROZEN';
-                    badge.style.background = 'rgba(34,211,238,0.16)';
-                    badge.style.color = 'var(--cyan)';
-                    if (freezeOverlay) freezeOverlay.classList.remove('hidden');
-                    if (freezeBtn) freezeBtn.innerHTML = '<span>🔥 MUZNI ERITISH</span><small>Bozorni ochish</small>';
-                } else {
-                    dot.classList.remove('frozen');
-                    statusLabel.textContent = 'BOZOR YURMOQDA';
-                    statusLabel.style.color = 'var(--up-green)';
-                    badge.textContent = '🟢 LIVE';
-                    badge.style.background = 'var(--up-green-bg)';
-                    badge.style.color = 'var(--up-green)';
-                    if (freezeOverlay) freezeOverlay.classList.add('hidden');
-                    if (freezeBtn) freezeBtn.innerHTML = '<span>❄️ MUZLATISH</span><small>Bozorni to\'xtatish</small>';
-                }
-            }
-
-            function renderPersonalTrading() {
-                const acc = getActiveAccountObject();
-                if (!acc) return;
-
-                document.getElementById('tradePanelAccountLabel').textContent = acc.username;
-                document.getElementById('personalTerminalBal').textContent = formatUSD(acc.data.balance);
-
-                const posList = document.getElementById('personalPositionsList');
-                if (!acc.data.positions || acc.data.positions.length === 0) {
-                    posList.innerHTML = `<div style="font-size:11px;color:var(--text-muted);">Hozircha ochiq pozitsiya yo'q</div>`;
-                } else {
-                    posList.innerHTML = acc.data.positions.map(p => {
-                        const a = assets[p.assetKey] || assets[activeKey];
-                        const diff = (a.price - p.entryPrice) / p.entryPrice;
-                        const dir = p.side === 'LONG' ? 1 : -1;
-                        const pnl = p.amount * diff * dir * p.leverage;
-                        const pnlColor = pnl >= 0 ? 'var(--up-green)' : 'var(--down-red)';
-                        return `
-                            <div class="pos-item">
-                                <div>
-                                    <strong style="color:${p.side === 'LONG' ? 'var(--up-green)' : 'var(--down-red)'};">${escapeHTML(p.side)} ${p.leverage}x</strong>
-                                    <span>${escapeHTML(p.assetKey)}</span>
-                                    <span style="color:var(--text-muted);">(${formatUSD(p.amount)} @ ${formatPrice(p.entryPrice)})</span>
-                                </div>
-                                <div style="display:flex;align-items:center;gap:8px;">
-                                    <span style="color:${pnlColor};font-weight:800;">${pnl >= 0 ? '+' : ''}${formatUSD(pnl)}</span>
-                                    <button class="btn" style="background:var(--bg-hover);color:#fff;padding:3px 8px;font-size:10px;" onclick="closePersonalPosition('${escapeHTML(p.id)}')">Yopish</button>
-                                </div>
-                            </div>
-                        `;
-                    }).join('');
-                }
-
-                const histList = document.getElementById('personalTradeHistory');
-                if (!acc.data.history || acc.data.history.length === 0) {
-                    histList.innerHTML = `<div style="font-size:11px;color:var(--text-muted);">Hali savdo amalga oshirilmagan</div>`;
-                } else {
-                    histList.innerHTML = acc.data.history.slice(0, 25).map(h => {
-                        const pnlVal = Number(h.pnl) || 0;
-                        const col = pnlVal >= 0 ? 'var(--up-green)' : 'var(--down-red)';
-                        return `
-                            <div class="feed-row">
-                                <div>
-                                    <span style="color:var(--text-muted);">${escapeHTML(h.time || '')}</span>
-                                    <strong>${escapeHTML(h.side)}</strong>
-                                    <span>${escapeHTML(h.asset)} (${formatUSD(h.amount)})</span>
-                                </div>
-                                <span style="color:${col};font-weight:700;">${pnlVal >= 0 ? '+' : ''}${formatUSD(pnlVal)}</span>
-                            </div>
-                        `;
-                    }).join('');
-                }
-            }
-
-            function renderSharedChat() {
-                const box = document.getElementById('sharedChatBox');
-                if (!box) return;
-                if (!chatHistory || chatHistory.length === 0) {
-                    box.innerHTML = `<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:24px 8px;">Umumiy chat hozircha bo'sh. Birinchi bo'lib xabar yozing!</div>`;
-                    return;
-                }
-                box.innerHTML = chatHistory.map(m => {
-                    const styleClass = m.style === 'plus'
-                        ? 'plus'
-                        : m.style === 'minus'
-                            ? 'minus'
-                            : (m.role === 'admin' || m.style === 'admin' ? 'admin' : '');
-                    const badge = (m.role === 'admin' || m.sender === ADMIN_USERNAME)
-                        ? `<span class="role-tag admin">👑 ADMIN</span>`
-                        : `<span class="role-tag user">👤 USER</span>`;
+            if (positions.length === 0) {
+                container.innerHTML = `<div style="font-size:11px;color:var(--text-muted);padding:6px 2px;">Ochiq pozitsiyalar yo'q. LONG yoki SHORT tugmasini bosing.</div>`;
+            } else {
+                container.innerHTML = positions.map(pos => {
+                    const pnl = computePositionPnL(pos);
+                    const pnlColor = pnl >= 0 ? 'var(--up-green)' : 'var(--down-red)';
+                    const sideColor = pos.side === 'LONG' ? 'var(--up-green)' : 'var(--down-red)';
                     return `
-                        <div class="chat-msg ${styleClass}">
-                            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:3px;">
-                                <div style="display:flex;align-items:center;gap:6px;">
-                                    ${badge}
-                                    <strong style="color:#fff;">${escapeHTML(m.sender)}</strong>
-                                </div>
-                                <span style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono);">${escapeHTML(m.time || '')}</span>
+                        <div class="feed-row">
+                            <div>
+                                <strong style="color:${sideColor};">${pos.side} ${pos.leverage}x</strong> • <strong>${escapeHTML(pos.pair)}</strong>
+                                <div style="color:var(--text-muted);font-size:10px;">Tikildi: ${formatUSD(pos.margin)} | Kirish: ${formatUSD(pos.entryPrice)}</div>
                             </div>
-                            <div style="color:#e2e8f0;word-break:break-word;">${escapeHTML(m.text)}</div>
+                            <div style="display:flex;align-items:center;gap:10px;">
+                                <strong style="color:${pnlColor};">${pnl >= 0 ? '+' : ''}${formatUSD(pnl)}</strong>
+                                <button class="btn" style="background:var(--bg-hover);color:#fff;border-color:var(--border-dark);padding:4px 9px;font-size:11px;" onclick="closePersonalPosition('${escapeHTML(pos.id)}')">Yopish</button>
+                            </div>
                         </div>
                     `;
                 }).join('');
-                box.scrollTop = box.scrollHeight;
             }
 
-            function renderAnnouncementBar() {
-                const strip = document.getElementById('pinnedAdminStrip');
-                const clearBtn = document.getElementById('clearAnnouncementBtn');
-                if (!strip) return;
+            const history = getActiveAccountHistory();
+            if (history.length === 0) {
+                histEl.innerHTML = `<div style="color:var(--text-muted);font-size:11px;">Hali yopilgan savdolar yo'q.</div>`;
+            } else {
+                histEl.innerHTML = history.map(h => {
+                    const c = h.pnl >= 0 ? 'var(--up-green)' : 'var(--down-red)';
+                    return `
+                        <div class="feed-row">
+                            <span>${escapeHTML(h.pair)} (${h.side} ${h.leverage}x)</span>
+                            <strong style="color:${c};">${h.pnl >= 0 ? '+' : ''}${formatUSD(h.pnl)} • ${escapeHTML(h.time)}</strong>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
 
-                if (persistentAdminAnnouncement && persistentAdminAnnouncement.text) {
-                    strip.classList.remove('hidden');
-                    document.getElementById('pinnedAdminText').textContent = persistentAdminAnnouncement.text;
-                    document.getElementById('pinnedAdminMeta').textContent = `(${persistentAdminAnnouncement.time || ''})`;
-                    if (clearBtn) {
-                        clearBtn.classList.toggle('hidden', activeSessionUsername !== ADMIN_USERNAME);
+        // ==========================================
+        // 7. CHAT, PROFANITY CLEANER & YORDAMCHI SYSTEM
+        // ==========================================
+        function sendSharedChatMessage() {
+            if (!currentSession) return;
+            const input = document.getElementById('sharedChatInput');
+            const text = (input?.value || '').trim();
+            if (!text) return;
+
+            if (!hasControlAccess() && containsProfanity(text)) {
+                input.value = '';
+                showToast('🚫 Chatda so\'kinish yoki haqoratli so\'z yozish taqiqlangan!', 'error');
+                return;
+            }
+
+            if (isMainAdmin()) {
+                addChatEntry(ADMIN_USERNAME, 'ADMIN', 'VIP', text, 'admin');
+            } else {
+                const me = getCurrentUserRecord();
+                if (!me || me.banned) return;
+                const role = me.isHelper ? 'HELPER' : 'USER';
+                addChatEntry(me.username, role, me.tier || 'FREE', text, me.isHelper ? 'helper' : 'normal');
+            }
+
+            input.value = '';
+            saveSharedState(true);
+            renderSharedChat();
+        }
+
+        function containsProfanity(text) {
+            const normalized = String(text || '')
+                .toLowerCase()
+                .replace(/[^a-zа-яё0-9'\s]/gi, ' ');
+            const tokens = normalized.split(/\s+/).filter(Boolean);
+            return BAD_WORDS_LIST.some(bad =>
+                tokens.some(tok => tok === bad || (bad.length >= 4 && tok.includes(bad)))
+            );
+        }
+
+        function deleteChatMessageById(msgId) {
+            if (!hasControlAccess() || !msgId) return;
+            if (!Array.isArray(sharedState.deletedMessageIds)) sharedState.deletedMessageIds = [];
+            if (!sharedState.deletedMessageIds.includes(msgId)) {
+                sharedState.deletedMessageIds.push(msgId);
+            }
+            sharedState.chatMessages = sharedState.chatMessages.filter(m => m.id !== msgId);
+            saveSharedState(true);
+            renderSharedChat();
+            showToast('Xabar o\'chirildi.', 'info');
+        }
+
+        function cleanProfanityInChat() {
+            if (!hasControlAccess()) return;
+            if (!Array.isArray(sharedState.deletedMessageIds)) sharedState.deletedMessageIds = [];
+
+            let removedCount = 0;
+            const cleaned = [];
+            sharedState.chatMessages.forEach(m => {
+                if (m.role !== 'ADMIN' && containsProfanity(m.text)) {
+                    removedCount++;
+                    if (m.id && !sharedState.deletedMessageIds.includes(m.id)) {
+                        sharedState.deletedMessageIds.push(m.id);
                     }
                 } else {
-                    strip.classList.add('hidden');
+                    cleaned.push(m);
                 }
+            });
+
+            sharedState.chatMessages = cleaned;
+            const actor = isMainAdmin() ? ADMIN_USERNAME : `@${currentSession.username}`;
+            if (removedCount > 0) {
+                addChatEntry(actor, isMainAdmin() ? 'ADMIN' : 'HELPER', 'VIP', `🧹 ${actor} chatdagi ${removedCount} ta haqoratli xabarni tozaladi!`, 'admin');
+            }
+            saveSharedState(true);
+            renderSharedChat();
+            showToast(
+                removedCount > 0
+                    ? `🧹 ${removedCount} ta so'kingan xabar tozalandi!`
+                    : 'Chat toza — haqoratli xabar topilmadi.',
+                removedCount > 0 ? 'success' : 'info'
+            );
+        }
+
+        function clearAllChatMessages() {
+            if (!isMainAdmin()) return;
+            if (!Array.isArray(sharedState.deletedMessageIds)) sharedState.deletedMessageIds = [];
+            sharedState.chatMessages.forEach(m => {
+                if (m.id && !sharedState.deletedMessageIds.includes(m.id)) {
+                    sharedState.deletedMessageIds.push(m.id);
+                }
+            });
+            sharedState.chatMessages = [];
+            addChatEntry(ADMIN_USERNAME, 'ADMIN', 'VIP', `🧹 ${ADMIN_USERNAME} chat tarixini yangiladi.`, 'admin');
+            saveSharedState(true);
+            renderSharedChat();
+            showToast('Chat tozalandi.', 'info');
+        }
+
+        function refreshChatHelperDropdown() {
+            const sel = document.getElementById('chatHelperSelect');
+            if (!sel) return;
+            const prev = sel.value;
+
+            const candidates = new Map();
+            sharedState.users.forEach(u => {
+                if (u && u.username && u.username.toLowerCase() !== ADMIN_USERNAME.toLowerCase()) {
+                    candidates.set(u.username.toLowerCase(), {
+                        username: u.username,
+                        isHelper: Boolean(u.isHelper)
+                    });
+                }
+            });
+            sharedState.chatMessages.forEach(m => {
+                const clean = String(m.sender || '').replace(/^@/, '').trim();
+                if (clean && m.role !== 'ADMIN' && clean.toLowerCase() !== ADMIN_USERNAME.toLowerCase() && !candidates.has(clean.toLowerCase())) {
+                    candidates.set(clean.toLowerCase(), {
+                        username: clean,
+                        isHelper: m.role === 'HELPER'
+                    });
+                }
+            });
+
+            let html = `<option value="">Chatdagilardan / userlardan tanlang...</option>`;
+            candidates.forEach(c => {
+                html += `<option value="${escapeHTML(c.username)}">${escapeHTML(c.username)} ${c.isHelper ? '(🛡️ Yordamchi)' : '(👤 User)'}</option>`;
+            });
+            sel.innerHTML = html;
+            if (prev) sel.value = prev;
+        }
+
+        function setSelectedHelperAccess(grantPanel) {
+            if (!isMainAdmin()) return;
+            const sel = document.getElementById('chatHelperSelect');
+            const username = sel ? sel.value.trim() : '';
+            if (!username) {
+                showToast('Avval ro\'yxatdan user tanlang!', 'error');
+                return;
+            }
+            ensureUserRecordAndToggleHelper(username, Boolean(grantPanel));
+        }
+
+        function quickToggleHelper(username) {
+            if (!isMainAdmin() || !username) return;
+            const existing = sharedState.users.find(u => u.username.toLowerCase() === username.toLowerCase());
+            const nextStatus = existing ? !existing.isHelper : true;
+            ensureUserRecordAndToggleHelper(username, nextStatus);
+        }
+
+        function ensureUserRecordAndToggleHelper(username, nextHelper) {
+            if (!isMainAdmin()) return;
+            let user = sharedState.users.find(u => u.username.toLowerCase() === username.toLowerCase());
+            if (!user) {
+                user = {
+                    username,
+                    displayName: username,
+                    password: 'user123',
+                    balance: 10000,
+                    isHelper: false,
+                    tier: 'FREE',
+                    banned: false,
+                    positions: [],
+                    history: [],
+                    createdAt: Date.now(),
+                    updatedAt: Date.now()
+                };
+                sharedState.users.push(user);
             }
 
-            // Master UI Synchronizer
-            function syncUI() {
-                const loggedIn = Boolean(activeSessionUsername);
-                const isAdmin = activeSessionUsername === ADMIN_USERNAME;
-                const curUser = !isAdmin && loggedIn
-                    ? registeredUsers.find(u => u.username === activeSessionUsername)
-                    : null;
+            user.isHelper = Boolean(nextHelper);
+            user.updatedAt = Date.now();
 
-                // If logged-in regular user was deleted or banned, log them out cleanly
-                if (loggedIn && !isAdmin && (!curUser || curUser.banned)) {
-                    activeSessionUsername = null;
-                    saveLocal(false);
-                    syncUI();
+            sharedState.chatMessages.forEach(m => {
+                const clean = String(m.sender || '').replace(/^@/, '').trim();
+                if (clean.toLowerCase() === user.username.toLowerCase() && m.role !== 'ADMIN') {
+                    m.role = nextHelper ? 'HELPER' : 'USER';
+                    m.type = nextHelper ? 'helper' : 'normal';
+                }
+            });
+
+            const msg = nextHelper
+                ? `🛡️ ${ADMIN_USERNAME} tomonidan @${user.username} ga YORDAMCHI ADMIN PANELI berildi!`
+                : `🔴 ${ADMIN_USERNAME} tomonidan @${user.username} dan Admin Paneli olib qo'yildi.`;
+
+            addChatEntry(ADMIN_USERNAME, 'ADMIN', 'VIP', msg, 'admin');
+            saveSharedState(true);
+            syncUI();
+            showToast(msg, nextHelper ? 'success' : 'info');
+        }
+
+        function renderSharedChat() {
+            const box = document.getElementById('sharedChatBox');
+            if (!box) return;
+            refreshChatHelperDropdown();
+
+            const canModerate = hasControlAccess();
+            const modBar = document.getElementById('chatModerationBar');
+            const clearAllBtn = document.getElementById('clearAllChatBtn');
+            if (modBar) modBar.classList.toggle('hidden', !canModerate);
+            if (clearAllBtn) clearAllBtn.classList.toggle('hidden', !isMainAdmin());
+
+            box.innerHTML = sharedState.chatMessages.map(m => {
+                const cls = m.type === 'admin' ? 'admin'
+                    : (m.type === 'helper' ? 'helper'
+                    : (m.type === 'plus' ? 'plus'
+                    : (m.type === 'minus' ? 'minus' : '')));
+
+                let roleBadge = `<span class="role-tag user">👤 USER</span>`;
+                if (m.role === 'ADMIN') roleBadge = `<span class="role-tag admin">👑 ADMIN</span>`;
+                else if (m.role === 'HELPER') roleBadge = `<span class="role-tag helper">🛡️ YORDAMCHI</span>`;
+
+                const tierBadge = (m.role !== 'ADMIN' && m.tier && m.tier !== 'FREE')
+                    ? `<span class="role-tag vip">${m.tier === 'VIP' ? '👑 VIP' : '⚡ PRO'}</span>`
+                    : '';
+
+                const cleanSender = String(m.sender || '').replace(/^@/, '').trim();
+                const isRegularChatter = Boolean(cleanSender && m.role !== 'ADMIN' && cleanSender.toLowerCase() !== ADMIN_USERNAME.toLowerCase());
+                const existingUser = isRegularChatter
+                    ? sharedState.users.find(u => u.username.toLowerCase() === cleanSender.toLowerCase())
+                    : null;
+                const isAlreadyHelper = existingUser ? Boolean(existingUser.isHelper) : (m.role === 'HELPER');
+
+                const chatPromoteBtn = (isMainAdmin() && isRegularChatter)
+                    ? `<button class="btn" style="background:${isAlreadyHelper ? 'rgba(246,70,93,0.2)' : 'rgba(14,203,129,0.2)'};color:${isAlreadyHelper ? '#fda4af' : '#6ee7b7'};border-color:${isAlreadyHelper ? 'rgba(246,70,93,0.45)' : 'rgba(14,203,129,0.45)'};padding:2px 8px;font-size:10px;" onclick="quickToggleHelper('${escapeHTML(cleanSender)}')">
+                        ${isAlreadyHelper ? '🔴 Panelni olish' : '🟢 Panel berish'}
+                       </button>`
+                    : '';
+
+                const deleteMsgBtn = (canModerate && m.role !== 'ADMIN')
+                    ? `<button class="btn" style="background:rgba(246,70,93,0.16);color:#fda4af;border-color:rgba(246,70,93,0.35);padding:2px 6px;font-size:10px;" title="Xabarni o'chirish" onclick="deleteChatMessageById('${escapeHTML(m.id)}')">🗑️</button>`
+                    : '';
+
+                return `
+                    <div class="chat-msg ${cls}">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;">
+                            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                                ${roleBadge}
+                                ${tierBadge}
+                                <strong style="color:#fff;">${escapeHTML(m.sender)}</strong>
+                                ${chatPromoteBtn}
+                            </div>
+                            <div style="display:flex;align-items:center;gap:5px;">
+                                ${deleteMsgBtn}
+                                <span style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono);">${escapeHTML(m.time)}</span>
+                            </div>
+                        </div>
+                        <div style="color:#e2e8f0;line-height:1.4;word-break:break-word;">${escapeHTML(m.text)}</div>
+                    </div>
+                `;
+            }).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        // ==========================================
+        // 8. REGISTERED USERS LIST & MODAL
+        // ==========================================
+        function renderRegisteredUsers() {
+            const listEl = document.getElementById('registeredUsersList');
+            const countBadge = document.getElementById('registeredUsersCountBadge');
+            if (!listEl) return;
+
+            if (countBadge) countBadge.textContent = `${sharedState.users.length} user`;
+
+            if (sharedState.users.length === 0) {
+                listEl.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:10px;text-align:center;">Hali ro'yxatdan o'tgan userlar yo'q. Yangi user Sign Up qilsa shu yerda chiqadi.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = sharedState.users.map(u => {
+                const roleTag = u.isHelper
+                    ? `<span class="role-tag helper">🛡️ YORDAMCHI</span>`
+                    : `<span class="role-tag user">👤 USER</span>`;
+                const tierTag = (u.tier && u.tier !== 'FREE')
+                    ? `<span class="role-tag vip">${u.tier === 'VIP' ? '👑 VIP' : '⚡ PRO'}</span>`
+                    : '';
+                const quickHelperBtn = isMainAdmin()
+                    ? `<button class="btn" style="background:${u.isHelper ? 'rgba(246,70,93,0.2)' : 'rgba(14,203,129,0.2)'};color:${u.isHelper ? '#fda4af' : '#6ee7b7'};border-color:${u.isHelper ? 'rgba(246,70,93,0.45)' : 'rgba(14,203,129,0.45)'};padding:4px 8px;font-size:11px;" onclick="quickToggleHelper('${escapeHTML(u.username)}')">
+                        ${u.isHelper ? '🔴 Panelni olish' : '🟢 Panel berish'}
+                       </button>`
+                    : '';
+
+                return `
+                    <div class="user-item ${u.banned ? 'banned' : ''}">
+                        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                            <div class="avatar" style="background:${u.isHelper ? 'var(--purple)' : 'var(--blue)'};">${escapeHTML(u.username.charAt(0).toUpperCase())}</div>
+                            <div style="min-width:0;">
+                                <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                                    <strong style="font-size:12px;">@${escapeHTML(u.username)}</strong>
+                                    ${roleTag}
+                                    ${tierTag}
+                                    ${u.banned ? '<span class="role-tag" style="background:var(--down-red-bg);color:var(--down-red);">BLOK</span>' : ''}
+                                </div>
+                                <div style="font-size:10px;color:var(--text-muted);">${escapeHTML(u.displayName || '')}</div>
+                            </div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                            <strong style="font-family:var(--font-mono);font-size:12px;color:var(--up-green);">${formatUSD(u.balance)}</strong>
+                            ${quickHelperBtn}
+                            <button class="btn" style="background:var(--bg-hover);color:#fff;border-color:var(--border-dark);padding:4px 8px;font-size:11px;" onclick="openUserModal('${escapeHTML(u.username)}')">⚙️</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openUserModal(username) {
+            if (!hasControlAccess()) return;
+            const u = sharedState.users.find(x => x.username.toLowerCase() === username.toLowerCase());
+            if (!u) return;
+            selectedModalUsername = u.username;
+
+            document.getElementById('modalUserName').textContent = '@' + u.username;
+            document.getElementById('modalUserDisplay').textContent = u.displayName || u.username;
+            document.getElementById('modalUserRole').textContent = u.isHelper ? '🛡️ YORDAMCHI (ADMIN PANEL BOR)' : '👤 ODDIY USER';
+            document.getElementById('modalUserTier').textContent = u.tier || 'FREE';
+            document.getElementById('modalUserBalance').textContent = formatUSD(u.balance);
+
+            document.getElementById('helperPromoteSection')?.classList.toggle('hidden', !isMainAdmin());
+            document.getElementById('userManageModal')?.classList.remove('hidden');
+        }
+
+        function closeUserModal() {
+            selectedModalUsername = null;
+            document.getElementById('userManageModal')?.classList.add('hidden');
+        }
+
+        function setUserHelperStatus(makeHelper) {
+            if (!isMainAdmin() || !selectedModalUsername) return;
+            ensureUserRecordAndToggleHelper(selectedModalUsername, Boolean(makeHelper));
+            openUserModal(selectedModalUsername);
+        }
+
+        function grantUserTier(tier, bonus) {
+            if (!hasControlAccess() || !selectedModalUsername) return;
+            const u = sharedState.users.find(x => x.username === selectedModalUsername);
+            if (!u) return;
+            u.tier = tier;
+            if (bonus > 0) u.balance = (Number(u.balance) || 0) + bonus;
+            u.updatedAt = Date.now();
+            saveSharedState(true);
+            syncUI();
+            openUserModal(selectedModalUsername);
+            showToast(`@${u.username} uchun ${tier} statusi berildi!`, 'success');
+        }
+
+        function adjustModalUserBalance(sign) {
+            if (!hasControlAccess() || !selectedModalUsername) return;
+            const amt = parseFloat(document.getElementById('modalAdjustAmount')?.value || '0');
+            if (!amt || amt <= 0) return;
+            const u = sharedState.users.find(x => x.username === selectedModalUsername);
+            if (!u) return;
+            u.balance = Math.max(0, (Number(u.balance) || 0) + sign * amt);
+            u.updatedAt = Date.now();
+            saveSharedState(true);
+            syncUI();
+            openUserModal(selectedModalUsername);
+            showToast(`@${u.username} balansi yangilandi: ${formatUSD(u.balance)}`, 'success');
+        }
+
+        function toggleModalUserBan() {
+            if (!hasControlAccess() || !selectedModalUsername) return;
+            const u = sharedState.users.find(x => x.username === selectedModalUsername);
+            if (!u) return;
+            u.banned = !u.banned;
+            u.updatedAt = Date.now();
+            saveSharedState(true);
+            syncUI();
+            openUserModal(selectedModalUsername);
+            showToast(u.banned ? `@${u.username} bloklandi!` : `@${u.username} blokdan chiqarildi!`, u.banned ? 'error' : 'success');
+        }
+
+        // ==========================================
+        // 9. UI SYNC & LIVE CANDLESTICK CHART ENGINE
+        // ==========================================
+        function syncUI() {
+            renderPinnedAnnouncement();
+            renderAssetTabs();
+            updateMarketHeader();
+
+            if (!currentSession) return;
+
+            const accBadge = document.getElementById('activeAccountIndicator');
+            const roleBadge = document.getElementById('activeRoleBadge');
+            const nameLabel = document.getElementById('activeUsernameLabel');
+            const balLabel = document.getElementById('balanceBoxLabel');
+            const balVal = document.getElementById('activeBalanceHeader');
+            const chatBadge = document.getElementById('chatSenderBadge');
+
+            const controlCard = document.getElementById('adminControlCard');
+            const usersCard = document.getElementById('adminUsersCard');
+            const treasuryBox = document.getElementById('adminTreasuryBox');
+            const chatQuickBar = document.getElementById('chatHelperQuickBar');
+
+            if (isMainAdmin()) {
+                accBadge.className = 'active-account-badge is-admin';
+                roleBadge.className = 'role-tag admin';
+                roleBadge.textContent = '👑 ASOSIY ADMIN';
+                nameLabel.textContent = ADMIN_USERNAME;
+                balLabel.textContent = 'Admin Balansi';
+                balVal.textContent = formatUSD(adminPersonalBalance);
+                chatBadge.className = 'role-tag admin';
+                chatBadge.textContent = `👑 ${ADMIN_USERNAME}`;
+
+                treasuryBox?.classList.remove('hidden');
+                document.getElementById('adminTreasuryHeader').textContent = formatUSD(adminTreasury);
+                controlCard?.classList.remove('hidden');
+                usersCard?.classList.remove('hidden');
+                chatQuickBar?.classList.remove('hidden');
+                document.getElementById('controlPanelTitle').textContent = 'Asosiy Admin Bozor Boshqaruvi';
+                document.getElementById('controlPanelBadge').textContent = 'OWNER ACCESS';
+            } else {
+                const me = getCurrentUserRecord();
+                if (!me) {
+                    logoutAccount();
+                    return;
+                }
+                if (me.banned) {
+                    showToast('Hisobingiz bloklangan!', 'error');
+                    logoutAccount();
                     return;
                 }
 
-                document.getElementById('authSection').classList.toggle('hidden', loggedIn);
-                document.getElementById('mainWorkspace').classList.toggle('hidden', !loggedIn);
-                document.getElementById('activeAccountIndicator').classList.toggle('hidden', !loggedIn);
-                document.getElementById('userBalanceBox').classList.toggle('hidden', !loggedIn);
-                document.getElementById('adminTreasuryBox').classList.toggle('hidden', !isAdmin);
-                document.getElementById('logoutBtn').classList.toggle('hidden', !loggedIn);
-                document.getElementById('adminControlPanel').classList.toggle('hidden', !isAdmin);
-                document.getElementById('adminUsersCard').classList.toggle('hidden', !isAdmin);
+                const helper = Boolean(me.isHelper);
+                accBadge.className = helper ? 'active-account-badge is-helper' : 'active-account-badge is-user';
+                roleBadge.className = helper ? 'role-tag helper' : 'role-tag user';
+                roleBadge.textContent = helper ? '🛡️ YORDAMCHI' : '👤 USER';
+                nameLabel.textContent = '@' + me.username;
+                balLabel.textContent = 'Mening Balansim';
+                balVal.textContent = formatUSD(me.balance);
+                chatBadge.className = helper ? 'role-tag helper' : 'role-tag user';
+                chatBadge.textContent = `${helper ? '🛡️' : '👤'} @${me.username}`;
 
-                renderAnnouncementBar();
-                updateCloudStatusUI();
-
-                if (loggedIn) {
-                    const badgeEl = document.getElementById('activeAccountIndicator');
-                    const roleBadge = document.getElementById('activeRoleBadge');
-                    const chatBadge = document.getElementById('chatSenderBadge');
-
-                    badgeEl.classList.toggle('is-admin', isAdmin);
-                    badgeEl.classList.toggle('is-user', !isAdmin);
-
-                    if (isAdmin) {
-                        roleBadge.className = 'role-tag admin';
-                        roleBadge.textContent = '👑 ADMIN';
-                        chatBadge.className = 'role-tag admin';
-                        chatBadge.textContent = '👑 ADMIN';
-                    } else {
-                        roleBadge.className = 'role-tag user';
-                        roleBadge.textContent = '👤 USER';
-                        chatBadge.className = 'role-tag user';
-                        chatBadge.textContent = '👤 USER';
-                    }
-
-                    document.getElementById('activeUsernameLabel').textContent = activeSessionUsername;
-                    const bal = isAdmin ? adminState.balance : (curUser ? curUser.balance : 0);
-                    document.getElementById('activeBalanceHeader').textContent = formatUSD(bal);
-                    document.getElementById('adminTreasuryHeader').textContent = formatUSD(adminState.treasury);
-                    document.getElementById('registeredUsersCountBadge').textContent = `${registeredUsers.length} user`;
-
-                    renderAssetTabs();
-                    updateMarketHeaderUI();
-                    renderPersonalTrading();
-                    renderSharedChat();
-                    if (isAdmin) {
-                        window.renderRegisteredUsers();
-                    }
-                    drawChart();
+                treasuryBox?.classList.add('hidden');
+                chatQuickBar?.classList.add('hidden');
+                controlCard?.classList.toggle('hidden', !helper);
+                usersCard?.classList.toggle('hidden', !helper);
+                if (helper) {
+                    document.getElementById('controlPanelTitle').textContent = '🛡️ Yordamchi Admin Boshqaruv Paneli';
+                    document.getElementById('controlPanelBadge').textContent = 'YORDAMCHI REJIM';
                 }
             }
 
-            // Event Listeners & Initialization
-            if (broadcastChannel) {
-                broadcastChannel.onmessage = (ev) => {
-                    if (ev && ev.data && ev.data.type === 'STATE_SYNC') {
-                        mergeIncomingState(ev.data.payload);
-                        syncUI();
-                    }
-                };
+            renderPersonalPositionsAndHistory();
+            renderSharedChat();
+            if (hasControlAccess()) renderRegisteredUsers();
+        }
+
+        function renderAssetTabs() {
+            const wrap = document.getElementById('assetTabs');
+            if (!wrap) return;
+            wrap.innerHTML = Object.values(ASSETS).map(a => `
+                <button class="asset-btn ${a.id === activeAssetId ? 'active' : ''}" onclick="selectAsset('${a.id}')">
+                    <span>${a.icon}</span>
+                    <span>${a.pair}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectAsset(id) {
+            if (!ASSETS[id]) return;
+            activeAssetId = id;
+            renderAssetTabs();
+            updateMarketHeader();
+            drawMarketChart();
+        }
+
+        function setChartMode(mode) {
+            chartMode = mode;
+            const cBtn = document.getElementById('btnCandle');
+            const lBtn = document.getElementById('btnLine');
+            if (mode === 'candle') {
+                cBtn.className = 'btn btn-gold';
+                lBtn.className = 'btn';
+                lBtn.style.background = 'var(--bg-hover)';
+                lBtn.style.color = 'var(--text-muted)';
+            } else {
+                lBtn.className = 'btn btn-gold';
+                cBtn.className = 'btn';
+                cBtn.style.background = 'var(--bg-hover)';
+                cBtn.style.color = 'var(--text-muted)';
+            }
+            drawMarketChart();
+        }
+
+        function seedInitialCandles() {
+            Object.values(ASSETS).forEach(asset => {
+                if (asset.candles.length > 0) return;
+                let p = asset.open24;
+                for (let i = 0; i < 42; i++) {
+                    const open = p;
+                    const delta = open * (Math.random() - 0.48) * 0.012;
+                    const close = Math.max(1, open + delta);
+                    const high = Math.max(open, close) * (1 + Math.random() * 0.004);
+                    const low = Math.min(open, close) * (1 - Math.random() * 0.004);
+                    asset.candles.push({ open, high, low, close });
+                    p = close;
+                }
+                asset.price = p;
+            });
+        }
+
+        function applyPriceJump(asset, pct) {
+            const open = asset.price;
+            const close = Math.max(1, open * (1 + pct));
+            const high = Math.max(open, close) * 1.003;
+            const low = Math.min(open, close) * 0.997;
+            asset.price = close;
+            asset.high24 = Math.max(asset.high24, high);
+            asset.low24 = Math.min(asset.low24, low);
+            asset.candles.push({ open, high, low, close });
+            if (asset.candles.length > 55) asset.candles.shift();
+        }
+
+        function tickLiveMarket() {
+            if (marketFrozen) return;
+            Object.values(ASSETS).forEach(asset => {
+                const open = asset.price;
+                const drift = (Math.random() - 0.495) * 0.0065 * volatilityMultiplier;
+                const close = Math.max(1, open * (1 + drift));
+                const high = Math.max(open, close) * (1 + Math.random() * 0.0025 * volatilityMultiplier);
+                const low = Math.min(open, close) * (1 - Math.random() * 0.0025 * volatilityMultiplier);
+                asset.price = close;
+                asset.high24 = Math.max(asset.high24, high);
+                asset.low24 = Math.min(asset.low24, low);
+                asset.candles.push({ open, high, low, close });
+                if (asset.candles.length > 55) asset.candles.shift();
+            });
+
+            marketVolume += Math.floor(Math.random() * 4200);
+            const volEl = document.getElementById('marketVolumeText');
+            if (volEl) volEl.textContent = '$' + marketVolume.toLocaleString('en-US');
+
+            updateMarketHeader();
+            if (currentSession) renderPersonalPositionsAndHistory();
+            drawMarketChart();
+        }
+
+        function updateMarketHeader() {
+            const asset = ASSETS[activeAssetId];
+            if (!asset) return;
+            const diffPct = ((asset.price - asset.open24) / asset.open24) * 100;
+            const isUp = diffPct >= 0;
+
+            document.getElementById('assetIconBig').textContent = asset.icon;
+            document.getElementById('assetTitleBig').textContent = asset.pair;
+            document.getElementById('assetSubBig').textContent = asset.name;
+
+            const priceEl = document.getElementById('currentPriceText');
+            const chgEl = document.getElementById('priceChangeText');
+            priceEl.textContent = formatUSD(asset.price);
+            priceEl.style.color = isUp ? 'var(--up-green)' : 'var(--down-red)';
+            chgEl.textContent = `${isUp ? '+' : ''}${diffPct.toFixed(2)}%`;
+            chgEl.style.color = isUp ? 'var(--up-green)' : 'var(--down-red)';
+
+            document.getElementById('high24Text').textContent = formatUSD(asset.high24);
+            document.getElementById('low24Text').textContent = formatUSD(asset.low24);
+        }
+
+        function resizeMarketCanvas() {
+            const canvas = document.getElementById('marketCanvas');
+            if (!canvas || !canvas.parentElement) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+            canvas.height = Math.max(200, Math.floor(rect.height * dpr));
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawMarketChart() {
+            const canvas = document.getElementById('marketCanvas');
+            if (!canvas || !canvas.parentElement) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const w = rect.width;
+            const h = rect.height;
+            if (w <= 0 || h <= 0) return;
+
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, w, h);
+
+            const asset = ASSETS[activeAssetId];
+            const candles = asset.candles;
+            if (!candles || candles.length === 0) return;
+
+            let minP = Infinity;
+            let maxP = -Infinity;
+            candles.forEach(c => {
+                if (c.low < minP) minP = c.low;
+                if (c.high > maxP) maxP = c.high;
+            });
+            const pad = (maxP - minP) * 0.12 || 1;
+            minP -= pad;
+            maxP += pad;
+
+            const plotW = w - 68;
+            const plotH = h - 24;
+            const yOf = (p) => 12 + ((maxP - p) / (maxP - minP)) * plotH;
+
+            // Grid lines & right price labels
+            ctx.strokeStyle = 'rgba(43, 49, 57, 0.55)';
+            ctx.fillStyle = '#848e9c';
+            ctx.font = '10px ui-monospace, monospace';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 4; i++) {
+                const y = 12 + (plotH / 4) * i;
+                const priceVal = maxP - ((maxP - minP) / 4) * i;
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(plotW, y);
+                ctx.stroke();
+                ctx.fillText('$' + priceVal.toFixed(2), plotW + 6, y + 3);
             }
 
-            window.addEventListener('storage', (ev) => {
-                if (ev.key === STORAGE_KEY && ev.newValue) {
-                    try {
-                        mergeIncomingState(JSON.parse(ev.newValue));
-                        syncUI();
-                    } catch (_) {}
-                }
-            });
+            const step = plotW / candles.length;
 
-            window.addEventListener('resize', () => {
-                if (activeSessionUsername) drawChart();
-            });
+            if (chartMode === 'line') {
+                ctx.beginPath();
+                candles.forEach((c, idx) => {
+                    const x = idx * step + step * 0.5;
+                    const y = yOf(c.close);
+                    if (idx === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                });
+                ctx.strokeStyle = '#fcd535';
+                ctx.lineWidth = 2.2;
+                ctx.stroke();
+            } else {
+                const bodyW = Math.max(3, step * 0.62);
+                candles.forEach((c, idx) => {
+                    const xCenter = idx * step + step * 0.5;
+                    const isUp = c.close >= c.open;
+                    const color = isUp ? '#0ecb81' : '#f6465d';
+                    ctx.strokeStyle = color;
+                    ctx.fillStyle = color;
+                    ctx.lineWidth = 1.2;
 
-            document.addEventListener('DOMContentLoaded', () => {
-                initCandles();
-                loadLocal();
-                syncUI();
+                    ctx.beginPath();
+                    ctx.moveTo(xCenter, yOf(c.high));
+                    ctx.lineTo(xCenter, yOf(c.low));
+                    ctx.stroke();
 
-                if (persistentAdminAnnouncement && persistentAdminAnnouncement.text) {
-                    showTopBanner(
-                        persistentAdminAnnouncement.text,
-                        persistentAdminAnnouncement.time || nowTime(),
-                        false
-                    );
-                }
+                    const yTop = yOf(Math.max(c.open, c.close));
+                    const yBot = yOf(Math.min(c.open, c.close));
+                    ctx.fillRect(xCenter - bodyW / 2, yTop, bodyW, Math.max(2, yBot - yTop));
+                });
+            }
 
-                if (getCloudBase()) {
-                    pullCloudData();
-                }
+            // Current live price dashed line
+            const curY = yOf(asset.price);
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = '#fcd535';
+            ctx.beginPath();
+            ctx.moveTo(0, curY);
+            ctx.lineTo(plotW, curY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }
 
-                setInterval(marketTick, 800);
-                setInterval(() => {
-                    if (getCloudBase()) {
-                        pullCloudData();
-                    }
-                }, 2000);
-            });
-        })();
+        // ==========================================
+        // 10. INITIALIZATION
+        // ==========================================
+        window.addEventListener('resize', () => {
+            resizeMarketCanvas();
+            drawMarketChart();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            seedInitialCandles();
+            loadCloudConfig();
+            loadSharedState();
+            renderAssetTabs();
+            updateMarketHeader();
+            renderPinnedAnnouncement();
+            restoreSession();
+
+            if (cloudConfig.url) {
+                pullCloudData();
+            }
+
+            setInterval(tickLiveMarket, 800);
+            setInterval(() => {
+                if (cloudConfig.url) pullCloudData();
+            }, 1500);
+        });
     </script>
 </body>
 </html>
